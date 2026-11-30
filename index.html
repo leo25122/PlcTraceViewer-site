@@ -28,7 +28,7 @@
   "name":"PlcTraceViewer",
   "applicationCategory":"EngineeringApplication",
   "operatingSystem":"Windows 10, Windows 11 (64-bit); Windows 7 SP1 (32/64-bit, separate setup)",
-  "softwareVersion":"2.1.16",
+  "softwareVersion":"2.1.17",
   "author":{"@type":"Person","name":"Leonardo Dogariu"},
   "description":"Signal recorder and analyser for S7-300, 400, 1200 and 1500 PLCs: acquisition over PUT/GET, OPC UA and S7comm-Plus, recording with the real read time of every sample, analysis with markers, statistics and 94 functions for computed signals.",
   "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"Free edition; PRO features enabled by a licence file, activated without internet"}
@@ -39,7 +39,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/img/ptv-mark-64.png" width="30" height="30" alt=""><span>PlcTraceViewer</span><small>2.1.16</small></a>
+    <a class="brand" href="index.html"><img src="assets/img/ptv-mark-64.png" width="30" height="30" alt=""><span>PlcTraceViewer</span><small>2.1.17</small></a>
     <nav>
       <a href="#prodotto" data-it>Prodotto</a><a href="#prodotto" data-en>Product</a>
       <a href="#analisi" data-it>Analisi</a><a href="#analisi" data-en>Analysis</a>
@@ -121,7 +121,7 @@
 <section class="plate-sec">
   <div class="wrap">
     <dl class="plate">
-      <div class="id"><img src="assets/img/ptv-mark-64.png" alt=""><div><b>PlcTraceViewer</b><span><span data-it>versione</span><span data-en>version</span> 2.1.16</span></div></div>
+      <div class="id"><img src="assets/img/ptv-mark-64.png" alt=""><div><b>PlcTraceViewer</b><span><span data-it>versione</span><span data-en>version</span> 2.1.17</span></div></div>
       <div><dt>CPU</dt><dd>S7-300 · 400 · 1200 · 1500</dd></div>
       <div><dt data-it>Collegamento</dt><dt data-en>Connection</dt><dd>PUT/GET · OPC UA · S7comm-Plus</dd></div>
       <div><dt data-it>Progetti TIA</dt><dt data-en>TIA projects</dt><dd>V16 → V21</dd></div>
@@ -607,6 +607,10 @@
         </div>
         <p style="color:var(--ink-2);margin-top:14px" data-it>I tre blocchi li genera il programma e si caricano con la CPU in RUN: nessun tipo di dato utente, nessun caricamento completo. PTV trova il blocco da solo, anche con Enable ancora a FALSE, e parte quando Enable diventa TRUE.</p>
         <p style="color:var(--ink-2);margin-top:14px" data-en>The program generates the three blocks and they load with the CPU in RUN: no user data type, no full download. PTV finds the block by itself, even while Enable is still FALSE, and starts when Enable goes TRUE.</p>
+        <p style="color:var(--ink-2);margin-top:14px" data-it>I nomi veri dei segnali arrivano dal programma: tasto destro sul nodo <b>PTV FastCapture</b> dell'albero → <em>Take the signal names from TIA</em>. PTV legge nel progetto aperto in TIA Portal che cosa è stato messo su ogni slot — in tutto il programma, in un blocco o in un file esportato — in SCL, LAD e FBD, e dà ai canali quel nome. Vince l'ultimo appoggio che il PLC esegue, nell'ordine di esecuzione (gli OB rete dopo rete, ogni FC e FB nel punto in cui è chiamato); uno slot scritto in più posti è segnalato, con il percorso di chiamata.</p>
+        <p style="color:var(--ink-2);margin-top:14px" data-en>The real names of the signals come from the program: right-click the <b>PTV FastCapture</b> node of the browser → <em>Take the signal names from TIA</em>. PTV reads in the project open in TIA Portal what was put on every slot — in the whole program, in one block or in an exported file — in SCL, LAD and FBD, and gives the channels that name. The last write the PLC executes wins, in the order of execution (the OBs network after network, every FC and FB at the place it is called); a slot written in more than one place is marked, with its call path.</p>
+        <p style="color:var(--ink-2);margin-top:14px" data-it>Le finestre di dettaglio Live tengono <strong>ogni campione</strong> di un canale FastCapture all'istante del PLC, come il file registrato, fin da quando il canale è aggiunto — non da quando la finestra si apre — per quanto la memoria dei grafici permette (512 MB predefiniti). Un passo di 0,75 ms nel PLC è un punto ogni 0,75 ms, a qualunque ingrandimento. Le corsie della vista Chart restano una vista d'insieme a 50 punti al secondo.</p>
+        <p style="color:var(--ink-2);margin-top:14px" data-en>The Live detail windows hold <strong>every sample</strong> of a FastCapture channel at the PLC's own instant, like the recorded file, from the moment the channel is added — not from the moment the window opens — for as long as the chart memory allows (512 MB by default). A 0.75 ms step in the PLC is a point every 0.75 ms, however far you zoom in. The Chart view lanes stay an overview at 50 points a second.</p>
       </div>
       <div>
         <figure class="schema">
@@ -881,21 +885,21 @@
         </li>
       </ol>
       <div class="dl-card">
-        <h3>PlcTraceViewer 2.1.16</h3>
+        <h3>PlcTraceViewer 2.1.17</h3>
         <p style="color:var(--ink-3);margin:0" data-it>Programma di installazione per Windows</p>
         <p style="color:var(--ink-3);margin:0" data-en>Windows installer</p>
         <dl class="meta">
-          <dt>File</dt><dd>PlcTraceViewer_Setup_v2.1.16.exe</dd>
-          <dt data-it>Dimensione</dt><dt data-en>Size</dt><dd><span data-it>86,5 MB</span><span data-en>86.5 MB</span></dd>
+          <dt>File</dt><dd>PlcTraceViewer_Setup_v2.1.17.exe</dd>
+          <dt data-it>Dimensione</dt><dt data-en>Size</dt><dd><span data-it>86,6 MB</span><span data-en>86.6 MB</span></dd>
           <dt data-it>Sistema</dt><dt data-en>System</dt><dd><span data-it>Windows 10 / 11, 64 bit · porta 102 verso la CPU</span><span data-en>Windows 10 / 11, 64-bit · port 102 to the CPU</span></dd>
         </dl>
-        <a class="btn" href="https://github.com/leo25122/PlcTraceViewer-site/releases/download/v2.1.16/PlcTraceViewer_Setup_v2.1.16.exe">
+        <a class="btn" href="https://github.com/leo25122/PlcTraceViewer-site/releases/download/v2.1.17/PlcTraceViewer_Setup_v2.1.17.exe">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
           <span data-it>Scarica per Windows</span><span data-en>Download for Windows</span>
         </a>
         <p style="margin:12px 0 0;font-size:.92rem;text-align:center">
-          <a href="https://github.com/leo25122/PlcTraceViewer-site/releases/download/v2.1.16/PlcTraceViewer_Setup_v2.1.16_Windows7.exe"><span data-it>Per Windows 7 SP1 (32 e 64 bit)</span><span data-en>For Windows 7 SP1 (32 and 64-bit)</span></a> ·
-          <span data-it>137,4 MB, installa .NET Framework 4.8 se manca</span><span data-en>137.4 MB, installs .NET Framework 4.8 if missing</span>
+          <a href="https://github.com/leo25122/PlcTraceViewer-site/releases/download/v2.1.17/PlcTraceViewer_Setup_v2.1.17_Windows7.exe"><span data-it>Per Windows 7 SP1 (32 e 64 bit)</span><span data-en>For Windows 7 SP1 (32 and 64-bit)</span></a> ·
+          <span data-it>137,5 MB, installa .NET Framework 4.8 se manca</span><span data-en>137.5 MB, installs .NET Framework 4.8 if missing</span>
         </p>
         <p style="margin:14px 0 0;font-size:.92rem;text-align:center">
           <a href="quickstart.html" data-it>Guida rapida</a><a href="quickstart.html" data-en>Quick start</a> ·
