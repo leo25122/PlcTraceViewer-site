@@ -27,7 +27,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/img/ptv-mark-64.png" width="26" height="26" alt=""><span>PlcTraceViewer</span><small>2.1.17</small></a>
+    <a class="brand" href="index.html"><img src="assets/img/ptv-mark-64.png" width="26" height="26" alt=""><span>PlcTraceViewer</span><small>2.1.18</small></a>
     <nav>
       <a href="index.html">Home</a>
       <a href="quickstart.html" data-it>Guida rapida</a><a href="quickstart.html" data-en>Quick start</a>
@@ -67,7 +67,7 @@
 
     <table class="doc-meta">
       <tr><th data-it>Documento</th><th data-en>Document</th><td>DS-PTV-21</td></tr>
-      <tr><th data-it>Versione del programma</th><th data-en>Program version</th><td>2.1.17</td></tr>
+      <tr><th data-it>Versione del programma</th><th data-en>Program version</th><td>2.1.18</td></tr>
       <tr><th data-it>Piattaforma</th><th data-en>Platform</th><td><span data-it>Windows 10 / 11, 64 bit · Windows 7 SP1, 32 / 64 bit (setup a parte)</span><span data-en>Windows 10 / 11, 64-bit · Windows 7 SP1, 32 / 64-bit (separate setup)</span></td></tr>
       <tr><th data-it>Controllori</th><th data-en>Controllers</th><td>S7-300 / 400 / 1200 / 1500</td></tr>
     </table>
@@ -320,10 +320,10 @@
             The program generates the blocks to import into the TIA project: a small block stores one sample of every signal each time it runs, with the PLC's clock to 0.1 µs. It is called in a cyclic interrupt OB, in OB1 (every scan) or inside an FC (every execution); the recording follows the real cycle, and the Cycle_us channel gives that block's cycle time sample by sample. Types BOOL, BYTE, INT, DINT, WORD, DWORD, REAL, LREAL; PLC memory, seconds of buffer and KB a second to read are shown before generating. The buffer covers the seconds of interruption chosen and, when needed, spreads over several DBs (up to 8). The block measures what it costs the CPU (run time, CPU share, bytes a second); PTV shows it with its own traffic, the PLC port's traffic over SNMP and the verdict “guaranteed” or why it is not. Up to 100 signals. S7-1500 (firmware 2.5+) and S7-1200 (firmware 4.2+).
           </p>
           <p data-it>
-            I nomi veri dei segnali si leggono dal programma (tasto destro su PTV FastCapture → <em>Take the signal names from TIA</em>): dal progetto aperto in TIA Portal, tutto il programma, un blocco o un file esportato, in SCL, LAD e FBD; vince l'ultimo appoggio nell'ordine di esecuzione del PLC e uno slot scritto in più posti è segnalato. Le finestre di dettaglio Live tengono ogni campione all'istante del PLC fin da quando il canale è aggiunto, per quanto la memoria dei grafici permette (512 MB predefiniti).
+            I nomi veri dei segnali si leggono dal programma (tasto destro su PTV FastCapture → <em>Take the signal names from TIA</em>): dal progetto aperto in TIA Portal, tutto il programma, un blocco o un file esportato, in SCL, LAD e FBD; vince l'ultimo appoggio nell'ordine di esecuzione del PLC e uno slot scritto in più posti è segnalato. Le finestre di dettaglio Live tengono ogni campione all'istante del PLC fin da quando il canale è aggiunto, per quanto la memoria dei grafici permette (512 MB predefiniti). Le corsie della vista Chart mostrano il campione più basso e il più alto di ogni slot ai loro istanti; una formula su un canale FastCapture è calcolata a ogni passo anche a schermo.
           </p>
           <p data-en>
-            The real names of the signals are read from the program (right-click PTV FastCapture → <em>Take the signal names from TIA</em>): from the project open in TIA Portal, the whole program, one block or an exported file, in SCL, LAD and FBD; the last write in the PLC's order of execution wins and a slot written in more than one place is marked. The Live detail windows hold every sample at the PLC's own instant from the moment the channel is added, for as long as the chart memory allows (512 MB by default).
+            The real names of the signals are read from the program (right-click PTV FastCapture → <em>Take the signal names from TIA</em>): from the project open in TIA Portal, the whole program, one block or an exported file, in SCL, LAD and FBD; the last write in the PLC's order of execution wins and a slot written in more than one place is marked. The Live detail windows hold every sample at the PLC's own instant from the moment the channel is added, for as long as the chart memory allows (512 MB by default). The Chart view lanes show the lowest and the highest sample of every slot at their own instants; a formula on a FastCapture channel is computed at every step on screen too.
           </p>
           <figure class="shot" style="max-width:520px;margin-top:8px" data-zoom="assets/img/dialog-fastcapture.webp">
             <img src="assets/img/dialog-fastcapture.webp" width="624" height="910" loading="lazy" decoding="async"
