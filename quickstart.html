@@ -27,9 +27,10 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/img/ptv-mark-64.png" width="26" height="26" alt=""><span>PlcTraceViewer</span><small>2.1.18</small></a>
+    <a class="brand" href="index.html"><img src="assets/img/ptv-mark-64.png" width="26" height="26" alt=""><span>PlcTraceViewer</span><small>3.0.0</small></a>
     <nav>
       <a href="index.html">Home</a>
+      <a href="scada.html">SCADA</a>
       <a href="quickstart.html" class="here" data-it>Guida rapida</a><a href="quickstart.html" class="here" data-en>Quick start</a>
       <a href="datasheet.html" data-it>Scheda tecnica</a><a href="datasheet.html" data-en>Datasheet</a>
       <a href="faq.html">FAQ</a>
@@ -97,10 +98,10 @@
         <article class="doc-sec" id="installa">
           <h2 data-it>1. Installazione</h2><h2 data-en>1. Installation</h2>
           <p data-it>
-            Scarica <span class="mono">PlcTraceViewer_Setup_v2.1.18.exe</span> e avvialo. Se Windows SmartScreen segnala che l'editore non è riconosciuto, scegli <em>Ulteriori informazioni → Esegui comunque</em>: il file di installazione non è firmato con un certificato commerciale e si scarica dalla pagina delle release su GitHub.
+            Scarica <span class="mono">PTV_Setup_v3.0.0.exe</span> e avvialo: è il setup unico di PTV 3.0.0 e nella seconda pagina scegli <b>PlcTraceViewer</b> (2.1.18) ed eventualmente <b>PTV SCADA Server</b>, ognuno con la sua breve procedura. Se Windows SmartScreen segnala che l'editore non è riconosciuto, scegli <em>Ulteriori informazioni → Esegui comunque</em>: il file di installazione non è firmato con un certificato commerciale e si scarica dalla pagina delle release su GitHub.
           </p>
           <p data-en>
-            Download <span class="mono">PlcTraceViewer_Setup_v2.1.18.exe</span> and run it. If Windows SmartScreen reports that the publisher is not recognised, choose <em>More info → Run anyway</em>: the installer is not signed with a commercial certificate and is downloaded from the GitHub releases page.
+            Download <span class="mono">PTV_Setup_v3.0.0.exe</span> and run it: it is the single PTV 3.0.0 setup, and on its second page you choose <b>PlcTraceViewer</b> (2.1.18) and, if you want it, <b>PTV SCADA Server</b>, each with its own short wizard. If Windows SmartScreen reports that the publisher is not recognised, choose <em>More info → Run anyway</em>: the installer is not signed with a commercial certificate and is downloaded from the GitHub releases page.
           </p>
           <p data-it>
             Il runtime è incluso nell'installazione. Se scegli di installare la dashboard web, il servizio viene registrato e avviato automaticamente. Per un aggiornamento, chiudi prima la versione precedente.
@@ -108,6 +109,11 @@
           <p data-en>
             The runtime is included in the installer. If you choose to install the web dashboard, its service is registered and started automatically. When updating, close the previous version first.
           </p>
+          <div class="note">
+            <b data-it>Il server.</b><b data-en>The server.</b>
+            <span data-it> Questa guida riguarda PlcTraceViewer. I primi passi di PTV SCADA Server (servizio, primo accesso, linee e tag, pagine) sono nella <a href="scada.html#come">sua pagina</a> e nel manuale servito dal server stesso.</span>
+            <span data-en> This guide covers PlcTraceViewer. The first steps of PTV SCADA Server (service, first sign-in, lines and tags, pages) are on <a href="scada.html#come">its page</a> and in the manual served by the server itself.</span>
+          </div>
         </article>
 
         <article class="doc-sec" id="collega">

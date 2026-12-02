@@ -1,0 +1,45 @@
+PTV SCADA Server - Third-party components
+=========================================
+
+This product bundles the third-party components listed below. Each keeps its own
+licence; the notices here are provided to comply with those licences. The complete
+list of assemblies shipped is in PTVScada.Server.deps.json next to this file.
+
+--------------------------------------------------------------------------
+1) MIT licensed components
+--------------------------------------------------------------------------
+  S7netplus 0.20.0 - Copyright (c) S7.Net contributors
+  MathNet.Numerics 5.0.0, MathNet.Filtering 0.7.0 - Copyright (c) Math.NET contributors
+  Microsoft.Data.Sqlite 9.0.0 and Microsoft.Data.Sqlite.Core - Copyright (c) .NET Foundation and Contributors
+  Microsoft.Extensions.* 9.0.0 (Hosting, Hosting.WindowsServices, Logging, Configuration, DependencyInjection, ...)
+  System.Security.Cryptography.ProtectedData 9.0.0, System.Threading.AccessControl 9.0.0 - Copyright (c) .NET Foundation
+  ASP.NET Core and the .NET runtime (self-contained) - Copyright (c) .NET Foundation and Contributors
+  Full text: licenses\MIT.txt
+
+--------------------------------------------------------------------------
+2) Apache License 2.0
+--------------------------------------------------------------------------
+  SQLitePCLRaw (bundle_e_sqlite3, core, provider) - Copyright (c) Eric Sink
+  Full text: licenses\Apache-2.0.txt
+
+--------------------------------------------------------------------------
+3) Public domain
+--------------------------------------------------------------------------
+  SQLite - https://www.sqlite.org/copyright.html (licenses\SQLite-PublicDomain.html)
+
+--------------------------------------------------------------------------
+4) OPC Foundation OPC UA .NET Standard stack
+--------------------------------------------------------------------------
+  OPCFoundation.NetStandard.Opc.Ua.Client, .Configuration, .Core, .Security.Certificates, .Types 1.5.378.106
+  OPC Foundation MIT License 1.00 - Copyright (c) 2005-2025 OPC Foundation, Inc.
+  Full text: licenses\OPCFoundation-MIT-1.00.txt - https://opcfoundation.org/license/mit.html
+
+--------------------------------------------------------------------------
+5) LGPL components (separate, replaceable assemblies)
+--------------------------------------------------------------------------
+  TKH.S7Plus.Net 0.6.1 - GNU Lesser General Public License v3.0 (licenses\LGPL-3.0.txt, licenses\GPL-3.0.txt)
+  Shipped as a separate assembly (TKH.S7Plus.Net.dll) that you may replace with a modified version;
+  its source code is distributed with the product (TKH.S7Plus.Net-0.6.1-source.zip, also on request).
+
+Siemens, SIMATIC, S7, TIA Portal and PLCSIM are trademarks of Siemens AG. PTV SCADA Server is an
+independent product and is not affiliated with, sponsored or endorsed by Siemens AG.

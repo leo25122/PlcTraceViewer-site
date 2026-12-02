@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PTV SCADA Server · il server sempre acceso di PTV: PLC, storico, allarmi e pagine nel browser</title>
+<meta name="description" content="PTV SCADA Server legge i PLC S7 e OPC UA tutto il giorno, tiene uno storico che non perde nulla, gestisce gli allarmi e mostra le pagine di impianto in qualsiasi browser. Servizio Windows, nessuna installazione sui PC operatore.">
+<meta name="theme-color" content="#071f3c">
+<meta name="author" content="Leonardo Dogariu">
+<link rel="canonical" href="https://leo25122.github.io/PlcTraceViewer-site/scada.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PTV SCADA Server · plant pages, history and alarms in the browser">
+<meta property="og:description" content="The always-on server of PTV: reads S7 and OPC UA PLCs, keeps a history that never loses a point, handles alarms and serves plant pages to any browser.">
+<meta property="og:image" content="https://leo25122.github.io/PlcTraceViewer-site/assets/img/scada-pages.webp">
+<meta property="og:url" content="https://leo25122.github.io/PlcTraceViewer-site/scada.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="256x256" href="assets/favicon-256.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=20261202a">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"PTV SCADA Server",
+  "applicationCategory":"EngineeringApplication",
+  "operatingSystem":"Windows 10, Windows 11 (64-bit)",
+  "softwareVersion":"3.0.0",
+  "author":{"@type":"Person","name":"Leonardo Dogariu"},
+  "description":"Always-on supervision server for S7-300, 400, 1200 and 1500 PLCs and OPC UA servers: live values, plant pages drawn in the browser, a self-repairing history, alarms with notifications, protected writes to the PLC, users and roles, HTTPS.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"30-day evaluation with every function; then a licence per server by number of tags"}
+}
+</script>
+</head>
+<body data-title-it="PTV SCADA Server · il server sempre acceso di PTV" data-title-en="PTV SCADA Server · the always-on server of PTV"
+      data-desc-it="PTV SCADA Server legge i PLC S7 e OPC UA tutto il giorno, tiene uno storico che non perde nulla, gestisce gli allarmi e mostra le pagine di impianto in qualsiasi browser."
+      data-desc-en="PTV SCADA Server reads S7 and OPC UA PLCs all day, keeps a history that never loses a point, handles alarms and shows plant pages in any browser.">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/ptv-mark-64.png" width="30" height="30" alt=""><span>PlcTraceViewer</span><small>3.0.0</small></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="scada.html" class="here">SCADA</a>
+      <a href="#pagine" data-it>Pagine</a><a href="#pagine" data-en>Pages</a>
+      <a href="#storico" data-it>Storico</a><a href="#storico" data-en>History</a>
+      <a href="#allarmi" data-it>Allarmi</a><a href="#allarmi" data-en>Alarms</a>
+      <a href="#licenza" data-it>Licenza</a><a href="#licenza" data-en>Licence</a>
+      <a href="datasheet-scada.html" data-it>Scheda tecnica</a><a href="datasheet-scada.html" data-en>Datasheet</a>
+      <a href="faq.html#gruppo-s">FAQ</a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Lingua / Language">
+        <button type="button" data-lang-btn="it" aria-pressed="true">IT</button><span>/</span><button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-sm" href="index.html#download"><span data-it>Scarica</span><span data-en>Download</span></a>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false">Menu</button>
+    </div>
+  </div>
+  <div class="menu">
+    <a href="index.html">Home</a>
+    <a href="#come" data-it>Come funziona</a><a href="#come" data-en>How it works</a>
+    <a href="#pagine" data-it>Pagine</a><a href="#pagine" data-en>Pages</a>
+    <a href="#storico" data-it>Storico</a><a href="#storico" data-en>History</a>
+    <a href="#allarmi" data-it>Allarmi</a><a href="#allarmi" data-en>Alarms</a>
+    <a href="#comandi" data-it>Comandi al PLC</a><a href="#comandi" data-en>Commands to the PLC</a>
+    <a href="#sicurezza" data-it>Utenti e sicurezza</a><a href="#sicurezza" data-en>Users and security</a>
+    <a href="#limiti" data-it>Cosa non fa</a><a href="#limiti" data-en>What it does not do</a>
+    <a href="#licenza" data-it>Licenza</a><a href="#licenza" data-en>Licence</a>
+    <a href="index.html#download">Download</a>
+    <a href="datasheet-scada.html" data-it>Scheda tecnica</a><a href="datasheet-scada.html" data-en>Datasheet</a>
+    <a href="faq.html#gruppo-s">FAQ</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- Opening -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1 data-it>L'impianto, in qualsiasi browser</h1>
+        <h1 data-en>The plant, in any browser</h1>
+        <p class="tagline" data-it>PTV SCADA Server, il server sempre acceso di PTV per PLC S7 e OPC UA</p>
+        <p class="tagline" data-en>PTV SCADA Server, the always-on server of PTV for S7 and OPC UA PLCs</p>
+      </div>
+      <div>
+        <p class="lead" data-it>Un servizio di Windows legge i PLC tutto il giorno, scrive ogni cambiamento in uno storico che si ripara da solo, valuta gli allarmi e serve le pagine di impianto che il progettista disegna nel browser. Sui PC degli operatori non si installa nulla: si apre un indirizzo.</p>
+        <p class="lead" data-en>A Windows service reads the PLCs all day, writes every change into a history that repairs itself, evaluates the alarms and serves the plant pages the designer draws in the browser. Nothing is installed on the operators' PCs: they open an address.</p>
+        <div class="actions">
+          <a class="btn" href="index.html#download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
+            <span data-it>Scarica PTV 3.0.0</span><span data-en>Download PTV 3.0.0</span>
+          </a>
+          <a class="btn-line" href="datasheet-scada.html"><span data-it>Scheda tecnica</span><span data-en>Datasheet</span></a>
+        </div>
+        <p class="req" data-it>Windows 10 e 11 a 64 bit · servizio Windows · 30 giorni di valutazione con ogni funzione · nessun cloud</p>
+        <p class="req" data-en>Windows 10 and 11, 64-bit · Windows service · 30-day evaluation with every function · no cloud</p>
+      </div>
+    </div>
+    <div class="ruler" aria-hidden="true"></div>
+    <figure class="hero-shot">
+      <div class="win callouts">
+        <div class="win-bar"><img src="assets/img/ptv-mark-64.png" alt=""><span data-it>PTV SCADA Server · Pagine</span><span data-en>PTV SCADA Server · Pages</span><span class="c"><i></i><i></i><i></i></span></div>
+        <div style="position:relative" data-zoom="assets/img/scada-pages.webp">
+          <img src="assets/img/scada-pages.webp" width="1516" height="948" decoding="async"
+               alt="PTV SCADA Server in the browser: a published plant page with a motor symbol, values, a pressure gauge, a temperature bar, a trend, a table and the alarm list, alive with the PLC values.">
+          <button type="button" class="pin" data-pin="1" style="left:8%;top:22%" aria-label="1">1</button>
+          <button type="button" class="pin" data-pin="2" style="left:9%;top:52%" aria-label="2">2</button>
+          <button type="button" class="pin" data-pin="3" style="left:60%;top:20%" aria-label="3">3</button>
+          <button type="button" class="pin" data-pin="4" style="left:6%;top:76%" aria-label="4">4</button>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Rating plate -->
+<section class="plate-sec">
+  <div class="wrap">
+    <dl class="plate">
+      <div class="id"><img src="assets/img/ptv-mark-64.png" alt=""><div><b>PTV SCADA Server</b><span><span data-it>versione</span><span data-en>version</span> 3.0.0</span></div></div>
+      <div><dt>PLC</dt><dd>S7-300 · 400 · 1200 · 1500<small data-it>per indirizzo (PUT/GET) o OPC UA</small><small data-en>by address (PUT/GET) or OPC UA</small></dd></div>
+      <div><dt data-it>Tag</dt><dt data-en>Tags</dt><dd><span data-it>ciclo da 50 ms</span><span data-en>cycle from 50 ms</span><small data-it>a 1 ora, per tag; provato con 1 000 tag a 100 ms</small><small data-en>to 1 hour, per tag; tested with 1,000 tags at 100 ms</small></dd></div>
+      <div><dt data-it>Browser</dt><dt data-en>Browsers</dt><dd><span data-it>fino a 200 insieme</span><span data-en>up to 200 at once</span><small data-it>valori spinti in circa 0,25 s</small><small data-en>values pushed in about 0.25 s</small></dd></div>
+      <div><dt data-it>Storico</dt><dt data-en>History</dt><dd><span data-it>ogni cambiamento</span><span data-en>every change</span><small data-it>un anno, controllato, con seconda copia</small><small data-en>one year, checked, with a second copy</small></dd></div>
+      <div><dt data-it>Pagine</dt><dt data-en>Pages</dt><dd><span data-it>17 tipi di oggetto</span><span data-en>17 object types</span><small data-it>106 proprietà, livelli, versioni</small><small data-en>106 properties, layers, versions</small></dd></div>
+      <div><dt data-it>Sistema e licenza</dt><dt data-en>System and licence</dt><dd>Windows 10 / 11<small data-it>servizio, HTTPS, licenza a numero di tag</small><small data-en>service, HTTPS, licence by tag count</small></dd></div>
+    </dl>
+    <ol class="legend">
+      <li data-n="1"><b>1</b><span data-it>Simboli e lampade seguono i bit del PLC: verde in marcia, rosso in guasto.</span><span data-en>Symbols and lamps follow the PLC's bits: green while running, red on a fault.</span></li>
+      <li data-n="2"><b>2</b><span data-it>Indicatore con fasce di colore e barra: i limiti sono proprietà dell'oggetto.</span><span data-en>Gauge with colour bands and a bar: the limits are properties of the object.</span></li>
+      <li data-n="3"><b>3</b><span data-it>Trend incorporato nella pagina sugli ultimi dieci minuti, con i valori dal vivo che si aggiungono.</span><span data-en>Trend embedded in the page over the last ten minutes, with the live values being added.</span></li>
+      <li data-n="4"><b>4</b><span data-it>Lista degli allarmi attivi con il pulsante di conferma, filtrata per priorità e gruppo.</span><span data-en>Active alarm list with the acknowledge button, filtered by priority and group.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 01 What it is for -->
+<section class="sec" id="perche">
+  <div class="wrap">
+    <header class="sec-h">
+      <span class="sec-n">01</span>
+      <div>
+        <h2 data-it>Dopo la messa in servizio l'impianto va seguito tutti i giorni</h2>
+        <h2 data-en>After commissioning, the plant has to be watched every day</h2>
+      </div>
+      <p class="sec-lead" data-it>PlcTraceViewer registra e analizza i segnali quando c'è un problema da capire. PTV SCADA Server è l'altro lato dello stesso lavoro: un server che non si spegne mai, con le pagine che gli operatori guardano tutto il giorno, lo storico dell'anno e gli allarmi che avvisano. Sono due prodotti distinti dello stesso setup, e si parlano.</p>
+      <p class="sec-lead" data-en>PlcTraceViewer records and analyses signals when there is a problem to understand. PTV SCADA Server is the other side of the same work: a server that never switches off, with the pages the operators look at all day, the year's history and the alarms that call. They are two distinct products in the same setup, and they talk to each other.</p>
+    </header>
+    <div class="rows indent">
+      <div>
+        <h3 data-it>Un servizio, non una finestra</h3><h3 data-en>A service, not a window</h3>
+        <p data-it>Il server è un servizio di Windows: parte con il PC, riparte da solo dopo un arresto, legge anche quando nessuno è collegato. Le pagine si aprono da qualsiasi PC della rete di impianto, senza installare nulla.</p>
+        <p data-en>The server is a Windows service: it starts with the PC, restarts by itself after a crash, reads even when nobody is signed in. The pages open from any PC on the plant network, with nothing to install.</p>
+      </div>
+      <div>
+        <h3 data-it>Uno storico che non è una trappola</h3><h3 data-en>A history that is never a trap</h3>
+        <p data-it>Ogni cambiamento di ogni tag resta per un anno, in due copie se vuoi, controllato e riparato da solo. Si esporta in CSV o come registrazione di PTV, e il formato è documentato.</p>
+        <p data-en>Every change of every tag is kept for a year, in two copies if you want, checked and repaired by itself. It exports to CSV or as a PTV recording, and the format is documented.</p>
+      </div>
+      <div>
+        <h3 data-it>Pagine disegnate nel browser</h3><h3 data-en>Pages drawn in the browser</h3>
+        <p data-it>L'editor è nel server: un progettista disegna i sinottici con 17 tipi di oggetto, ogni proprietà spiegata, livelli, libreria e versioni. Pubblica, e ogni browser mostra la pagina nuova.</p>
+        <p data-en>The editor is in the server: a designer draws the synoptics with 17 object types, every property explained, layers, a library and versions. Publish, and every browser shows the new page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 How it works -->
+<section class="sec alt" id="come">
+  <div class="wrap">
+    <header class="sec-h">
+      <span class="sec-n">02</span>
+      <div>
+        <h2 data-it>Installi il servizio, scrivi i tag, disegni le pagine</h2>
+        <h2 data-en>Install the service, enter the tags, draw the pages</h2>
+      </div>
+      <p class="sec-lead" data-it>Il setup unico di PTV 3.0.0 installa il server e, se vuoi, il servizio di Windows. Tutto il resto si fa nel browser.</p>
+      <p class="sec-lead" data-en>The single PTV 3.0.0 setup installs the server and, if you want, the Windows service. Everything else is done in the browser.</p>
+    </header>
+    <ol class="process">
+      <li>
+        <div class="node">1</div>
+        <h3 data-it>Il servizio e il primo accesso</h3><h3 data-en>The service and the first sign-in</h3>
+        <p data-it>Nel setup scegli il componente PTV SCADA Server e spunta «Install and start the Windows service» (Windows chiede l'autorizzazione una volta). Apri <span class="mono">https://localhost:8086</span>: la prima pagina crea l'amministratore.</p>
+        <p data-en>In the setup choose the PTV SCADA Server component and tick "Install and start the Windows service" (Windows asks for permission once). Open <span class="mono">https://localhost:8086</span>: the first page creates the administrator.</p>
+        <figure class="thumb thumb-fit" data-zoom="assets/img/scada-login.webp">
+          <img src="assets/img/scada-login.webp" width="480" height="480" loading="lazy" decoding="async" alt="The sign-in page of PTV SCADA Server in the browser.">
+        </figure>
+      </li>
+      <li>
+        <div class="node">2</div>
+        <h3 data-it>Linee e tag</h3><h3 data-en>Lines and tags</h3>
+        <p data-it>Una linea è un PLC: indirizzo IP, rack e slot, oppure l'endpoint di un server OPC UA. Un tag è un valore: indirizzo o nodo, tipo, ciclo di lettura, unità, scala, banda morta, descrizione in ogni lingua. Si incollano da un foglio di calcolo o si scelgono dall'albero OPC UA; il server comincia a leggere subito.</p>
+        <p data-en>A line is one PLC: IP address, rack and slot, or the endpoint of an OPC UA server. A tag is one value: address or node, type, read cycle, unit, scale, deadband, a description in each language. Paste them from a spreadsheet or pick them from the OPC UA tree; the server starts reading at once.</p>
+        <figure class="thumb thumb-fit" data-zoom="assets/img/scada-tags.webp">
+          <img src="assets/img/scada-tags.webp" width="1516" height="644" loading="lazy" decoding="async" alt="The Tags view of PTV SCADA Server: two lines and their tags with address, type, cycle and unit.">
+        </figure>
+      </li>
+      <li>
+        <div class="node">3</div>
+        <h3 data-it>Le pagine</h3><h3 data-en>The pages</h3>
+        <p data-it>Nell'editor trascini valori, indicatori, serbatoi, lampade, simboli, pulsanti, trend e liste di allarmi; li colleghi ai tag; pubblichi. Chi non deve disegnare vede solo la versione pubblicata, viva con i valori del PLC.</p>
+        <p data-en>In the editor you drop values, gauges, tanks, lamps, symbols, buttons, trends and alarm lists; bind them to tags; publish. Whoever does not design sees only the published version, alive with the PLC values.</p>
+        <figure class="thumb thumb-fit" data-zoom="assets/img/scada-editor.webp">
+          <img src="assets/img/scada-editor.webp" width="1516" height="948" loading="lazy" decoding="async" alt="The page editor of PTV SCADA Server with a gauge selected and its property panel open.">
+        </figure>
+      </li>
+    </ol>
+
+    <figure class="fig">
+      <div class="win">
+        <div class="win-bar"><img src="assets/img/ptv-mark-64.png" alt=""><span data-it>PTV SCADA Server · Impianto</span><span data-en>PTV SCADA Server · Plant</span><span class="c"><i></i><i></i><i></i></span></div>
+        <img src="assets/img/scada-plant.webp" width="1516" height="531" loading="lazy" decoding="async" data-zoom="assets/img/scada-plant.webp" alt="The Plant view of PTV SCADA Server: every line with its tags, values and recent curves on one zoomable surface.">
+      </div>
+      <figcaption>
+        <span data-it>La vista Impianto esiste da sola, prima di qualunque pagina: tutte le linee e i tag su una superficie, con la rotella ci si avvicina fino alla curva recente di ogni tag.</span>
+        <span data-en>The Plant view is there by itself, before any page: every line and tag on one surface; the wheel takes you down to the recent curve of each tag.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 03 Pages and the editor -->
+<section class="sec" id="pagine">
+  <div class="wrap">
+    <header class="sec-h">
+      <span class="sec-n">03</span>
+      <div>
+        <h2 data-it>Ogni oggetto ha tutta la sua configurazione, e la spiega</h2>
+        <h2 data-en>Every object carries its whole configuration, and explains it</h2>
+      </div>
+      <p class="sec-lead" data-it>Il pannello delle proprietà nasce da uno schema: per ogni oggetto identità, geometria, aspetto, collegamento al tag, formato per lingua, dinamica, interazione, permessi per ruolo, script e aiuto. Un oggetto nuovo arriva già completo; passando sul punto interrogativo ogni proprietà dice cosa fa.</p>
+      <p class="sec-lead" data-en>The property panel is born from a schema: for every object identity, geometry, appearance, tag binding, format per language, dynamics, interaction, permissions per role, script and help. A new object comes complete; hovering the question mark, every property says what it does.</p>
+    </header>
+    <dl class="ruled">
+      <div>
+        <dt data-it>17 tipi di oggetto</dt><dt data-en>17 object types</dt>
+        <dd data-it>Testo, valore, rettangolo, ellisse, linea, immagine, barra, indicatore, serbatoio, lampada, pulsante, trend, simbolo (pompa, motore, valvola, ventola, riscaldatore, nastro, sensore), orologio, testo di stato, tabella, lista allarmi.</dd>
+        <dd data-en>Text, value, rectangle, ellipse, line, image, bar, gauge, tank, lamp, button, trend, symbol (pump, motor, valve, fan, heater, conveyor, sensor), clock, state text, table, alarm list.</dd>
+      </div>
+      <div>
+        <dt data-it>Dinamica</dt><dt data-en>Dynamics</dt>
+        <dd data-it>Fasce di colore con lampeggio e testo per intervallo di valore; regole di visibilità e abilitazione; rotazione e livello di riempimento guidati da un tag; «quando diventa vero → fai» sul fronte di una regola.</dd>
+        <dd data-en>Colour bands with blink and text per value range; rules for visibility and enabling; rotation and fill level driven by a tag; "when this becomes true → do" on the rising edge of a rule.</dd>
+      </div>
+      <div>
+        <dt data-it>Livelli e gruppi</dt><dt data-en>Layers and groups</dt>
+        <dd data-it>Fino a 32 livelli con nome per lingua, visibili, bloccati o riservati da un ruolo in su: un livello «manutenzione» che gli operatori non vedono. Gruppi, selezione di più oggetti con i valori «misti», copia dello stile.</dd>
+        <dd data-en>Up to 32 layers named per language, visible, locked or reserved from a role up: a "maintenance" layer the operators never see. Groups, multi-selection with "mixed" values, style copy.</dd>
+      </div>
+      <div>
+        <dt data-it>Versioni che non si perdono</dt><dt data-en>Versions that are never lost</dt>
+        <dd data-it>Ogni salvataggio è una versione con ora e autore; un salvataggio su una versione vecchia è rifiutato, mai sovrascritto; qualunque versione si rimette come nuova bozza. Pubblica rende una versione quella che tutti vedono.</dd>
+        <dd data-en>Every save is a version with time and author; a save on a stale version is refused, never overwritten; any version comes back as a new draft. Publish makes one version the one everybody sees.</dd>
+      </div>
+      <div>
+        <dt data-it>Libreria e copie</dt><dt data-en>Library and copies</dt>
+        <dd data-it>Una selezione con tutte le sue proprietà diventa un simbolo del server, da mettere su qualunque pagina. Una pagina si copia per un'altra linea con i tag ricollegati per nome; export e import in JSON.</dd>
+        <dd data-en>A selection with all its properties becomes a server symbol, to place on any page. A page is copied for another line with the tags re-bound by name; export and import as JSON.</dd>
+      </div>
+      <div>
+        <dt data-it>Script chiusi in una sandbox</dt><dt data-en>Scripts closed in a sandbox</dt>
+        <dd data-it>Un pulsante può eseguire JavaScript, ma solo dentro una sandbox: vede <span class="mono">scada.read, write, toggle, page, trend, log</span> e nulla del browser; ciò che chiede passa dalle stesse conferme di un clic.</dd>
+        <dd data-en>A button can run JavaScript, but only inside a sandbox: it sees <span class="mono">scada.read, write, toggle, page, trend, log</span> and nothing of the browser; what it asks for goes through the same confirmations as a click.</dd>
+      </div>
+    </dl>
+    <div class="pair">
+      <figure>
+        <div class="win flat">
+          <div class="win-bar"><img src="assets/img/ptv-mark-64.png" alt=""><span data-it>Editor · pulsante selezionato</span><span data-en>Editor · button selected</span><span class="c"><i></i><i></i><i></i></span></div>
+          <img src="assets/img/scada-editor-button.webp" width="1516" height="948" loading="lazy" decoding="async" data-zoom="assets/img/scada-editor-button.webp" alt="The editor with a button selected: its interaction properties, actions and confirmation.">
+        </div>
+        <figcaption><span data-it>Un pulsante: azioni al clic, conferma, limiti del valore, ruoli che possono usarlo.</span><span data-en>A button: actions on click, confirmation, value limits, the roles allowed to use it.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="win flat">
+          <div class="win-bar"><img src="assets/img/ptv-mark-64.png" alt=""><span data-it>Modalità aiuto</span><span data-en>Help mode</span><span class="c"><i></i><i></i><i></i></span></div>
+          <img src="assets/img/scada-help.webp" width="1516" height="948" loading="lazy" decoding="async" data-zoom="assets/img/scada-help.webp" alt="Help mode on a published page: pointing at a button shows what it does instead of doing it.">
+        </div>
+        <figcaption><span data-it>Con ? o F1 ogni comando spiega cosa fa invece di farlo; il progettista scrive l'aiuto di ogni oggetto nella lingua degli operatori.</span><span data-en>With ? or F1 every control explains what it does instead of doing it; the designer writes each object's help in the operators' language.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 04 History -->
+<section class="sec dark" id="storico">
+  <div class="wrap">
+    <header class="sec-h">
+      <span class="sec-n">04</span>
+      <div>
+        <h2 data-it>Uno storico che non perde nulla e si ripara da solo</h2>
+        <h2 data-en>A history that loses nothing and repairs itself</h2>
+      </div>
+      <p class="sec-lead" data-it>Ogni punto è scritto con un controllo, nella cartella principale e nella seconda copia insieme, e forzato su disco ogni secondo. Se un disco non risponde l'altro continua; se non risponde nessuno i punti aspettano in memoria, fino a due milioni, e vengono scritti appena si può. Ogni ora diventa un segmento per tag con indice e riassunti: il trend di un anno di un tag esce in mezzo secondo.</p>
+      <p class="sec-lead" data-en>Every point is written with a check, into the main folder and the second copy together, and forced to disk every second. If one disk does not answer the other goes on; if neither answers the points wait in memory, up to two million, and are written as soon as possible. Every hour becomes a per-tag segment with an index and summaries: a year's trend of a tag comes out in half a second.</p>
+    </header>
+    <div class="split indent">
+      <div>
+        <div class="readout">
+          <div><span data-it>Prova lunga</span><span data-en>Long test</span><b><span data-it>1 000</span><span data-en>1,000</span><small data-it>tag a 100 ms</small><small data-en>tags at 100 ms</small></b></div>
+          <div><span data-it>Punti scartati</span><span data-en>Points dropped</span><b>0</b></div>
+          <div><span data-it>Memoria in 8 ore</span><span data-en>Memory over 8 hours</span><b><span data-it>+0,3</span><span data-en>+0.3</span><small>MB/h</small></b></div>
+          <div><span data-it>Anno simulato riletto</span><span data-en>Simulated year read back</span><b><span data-it>13,1 M</span><span data-en>13.1 M</span><small data-it>punti, uguali al bit</small><small data-en>points, bit-identical</small></b></div>
+        </div>
+        <p class="readout-note" data-it>Banco di prova dall'esterno, con la CPU simulata e browser che entrano ed escono: 8 ore con 1 000 tag a 100 ms, storico compattato e controllato durante la prova, linea sempre collegata. Un anno simulato: ogni punto riletto identico.</p>
+        <p class="readout-note" data-en>Test bench from the outside, with the simulated CPU and browsers coming and going: 8 hours with 1,000 tags at 100 ms, history compacted and checked during the test, line always connected. A simulated year: every point read back identical.</p>
+      </div>
+      <div>
+        <ul class="checks" data-it style="color:#dbe4ee">
+          <li><h3 style="color:#fff">Ogni blocco ha il suo controllo</h3><p style="color:#b8c7d8">Un blocco rovinato è ricostruito dalla parità (uno ogni 16 blocchi) o dalla seconda copia; un file mancante è rimesso dall'altra copia; ogni giorno tutto lo storico viene riletto.</p></li>
+          <li><h3 style="color:#fff">Mai un valore sbagliato</h3><p style="color:#b8c7d8">Ciò che non si può riparare non viene mostrato come valore ed è scritto in chiaro nella pagina Salute. I lettori aprono un'istantanea: un trend non vede mai un pezzo a metà.</p></li>
+          <li><h3 style="color:#fff">Esportazioni aperte</h3><p style="color:#b8c7d8">CSV con ogni punto registrato (ora locale, UTC, tag, valore, qualità) e <strong>Export for PTV</strong>: una registrazione .drug che PlcTraceViewer apre con tutte le sue analisi, anche la versione Free.</p></li>
+          <li><h3 style="color:#fff">Conservazione e disco</h3><p style="color:#b8c7d8">Un anno di storico predefinito; sotto 2 GB liberi se ne vanno i giorni più vecchi, su entrambe le copie; la configurazione è controllata a ogni avvio e rimessa dall'ultima copia buona se rovinata.</p></li>
+        </ul>
+        <ul class="checks" data-en style="color:#dbe4ee">
+          <li><h3 style="color:#fff">Every block carries its check</h3><p style="color:#b8c7d8">A damaged block is rebuilt from parity (one every 16 blocks) or from the second copy; a missing file is put back from the other copy; once a day the whole history is read back.</p></li>
+          <li><h3 style="color:#fff">Never a wrong value</h3><p style="color:#b8c7d8">What cannot be repaired is never shown as a value and is written plainly on the Health page. Readers open a snapshot: a trend never sees a half-written piece.</p></li>
+          <li><h3 style="color:#fff">Open exports</h3><p style="color:#b8c7d8">CSV with every recorded point (local time, UTC, tag, value, quality) and <strong>Export for PTV</strong>: a .drug recording that PlcTraceViewer opens with all its analyses, the Free version too.</p></li>
+          <li><h3 style="color:#fff">Retention and disk</h3><p style="color:#b8c7d8">A year of history by default; under 2 GB free the oldest days go, on both copies; the configuration is checked at every start and restored from the newest good backup if damaged.</p></li>
+        </ul>
+      </div>
+    </div>
+    <figure class="fig">
+      <div class="win">
+        <div class="win-bar"><img src="assets/img/ptv-mark-64.png" alt=""><span data-it>PTV SCADA Server · Trend</span><span data-en>PTV SCADA Server · Trends</span><span class="c"><i></i><i></i><i></i></span></div>
+        <img src="assets/img/scada-trends.webp" width="1516" height="948" loading="lazy" decoding="async" data-zoom="assets/img/scada-trends.webp" alt="The Trends view: three tags over the last ten minutes with the cursor readout, follow-live, CSV export and Export for PTV.">
+      </div>
+      <figcaption>
+        <span data-it>Trend: fino a otto tag, da 10 minuti a 7 giorni, cursore su ogni traccia, bit su corsie sottili; Esporta CSV scarica ogni punto, mai ridotto.</span>
+        <span data-en>Trends: up to eight tags, from 10 minutes to 7 days, a cursor on every trace, bits on thin lanes; Export CSV downloads every point, never reduced.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 05 Alarms -->
+<section class="sec" id="allarmi">
+  <div class="wrap">
+    <header class="sec-h">
+      <span class="sec-n">05</span>
+      <div>
+        <h2 data-it>Allarmi che non fanno rumore per niente</h2>
+        <h2 data-en>Alarms that make no noise for nothing</h2>
+      </div>
+      <p class="sec-lead" data-it>Un allarme è una regola su un tag: sopra una soglia, sotto, fra due valori, un bit a uno, nessun valore valido. Ha una priorità (informazione, avviso, allarme, critico), testi in ogni lingua, un gruppo, un'isteresi e un ritardo, e dice se un operatore deve confermarlo. La condizione deve durare il ritardo prima di scattare; una soglia rientra solo oltre l'isteresi; un valore che balla sul limite non produce una tempesta.</p>
+      <p class="sec-lead" data-en>An alarm is a rule on a tag: above a threshold, below, between two values, a bit set, no valid value. It has a priority (information, warning, alarm, critical), texts in each language, a group, a hysteresis and a delay, and says whether an operator must acknowledge it. The condition must hold for the delay before it raises; a threshold clears only past the hysteresis; a value dancing on the limit never storms.</p>
+    </header>
+    <div class="split wide-l indent">
+      <div>
+        <div class="win flat">
+          <div class="win-bar"><img src="assets/img/ptv-mark-64.png" alt=""><span data-it>PTV SCADA Server · Allarmi</span><span data-en>PTV SCADA Server · Alarms</span><span class="c"><i></i><i></i><i></i></span></div>
+          <img src="assets/img/scada-alarms.webp" width="1516" height="436" loading="lazy" decoding="async" data-zoom="assets/img/scada-alarms.webp" alt="The Alarms view: active alarms with priority, group and acknowledge buttons, the history with its filters, the definitions.">
+        </div>
+      </div>
+      <div>
+        <dl class="ruled two" style="grid-template-columns:1fr">
+          <div>
+            <dt data-it>Dove si vedono</dt><dt data-en>Where you see them</dt>
+            <dd data-it>Il banner nella barra (quanti attivi, quanti da confermare, il colore della priorità più alta), la vista Allarmi con conferma singola o di tutti e un suono a scelta, l'oggetto lista allarmi nelle pagine, una pagina che si apre da sola su un bit di allarme.</dd>
+            <dd data-en>The banner in the top bar (how many active, how many to acknowledge, the colour of the highest priority), the Alarms view with single or all acknowledge and an optional sound, the alarm list object on the pages, a page that opens by itself on an alarm bit.</dd>
+          </div>
+          <div>
+            <dt data-it>Storico degli episodi</dt><dt data-en>Episode history</dt>
+            <dd data-it>Ogni episodio è una riga scritta dal server: inizio, fine, conferma con chi, quando e il commento, il valore all'inizio. Gli ultimi 200 000 episodi restano, con filtri ed esportazione CSV; ogni conferma è anche nell'audit.</dd>
+            <dd data-en>Every episode is one row written by the server: start, end, acknowledgement with who, when and the comment, the value at the start. The newest 200,000 episodes are kept, with filters and CSV export; every acknowledgement is in the audit too.</dd>
+          </div>
+          <div>
+            <dt data-it>Avvisi fuori dalla sala</dt><dt data-en>Notifications outside the room</dt>
+            <dd data-it><strong>Webhook</strong>: ogni evento dalla priorità scelta come POST JSON verso Teams, Telegram, un gateway SMS o un sistema di ticket (al massimo 60 al minuto, tre tentativi). <strong>Email</strong> con il client SMTP del server (STARTTLS, TLS o nessuno): al massimo tre messaggi al minuto, poi uno solo che elenca tutti gli eventi, così una tempesta non riempie la casella.</dd>
+            <dd data-en><strong>Webhook</strong>: every event from the chosen priority as a JSON POST to Teams, Telegram, an SMS gateway or a ticket system (at most 60 a minute, three attempts). <strong>Email</strong> through the server's own SMTP client (STARTTLS, TLS or none): at most three messages a minute, then a single one listing every event, so a storm never floods the inbox.</dd>
+          </div>
+          <div>
+            <dt data-it>Tag calcolati</dt><dt data-en>Calculated tags</dt>
+            <dd data-it>Un tag può essere una formula sugli altri, con le 175 funzioni di PTV, calcolata dal server al ciclo del tag e scritta nello storico come ogni tag: un allarme può stare su una media, una differenza, un filtro. Una formula sbagliata è rifiutata con il motivo.</dd>
+            <dd data-en>A tag can be a formula on the others, with PTV's 175 functions, computed by the server at the tag's cycle and written to the history like any tag: an alarm can sit on a mean, a difference, a filter. A wrong formula is refused with the reason.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 Writes -->
+<section class="sec alt" id="comandi">
+  <div class="wrap">
+    <header class="sec-h">
+      <span class="sec-n">06</span>
+      <div>
+        <h2 data-it>Comandi al PLC solo dove il progettista li permette</h2>
+        <h2 data-en>Commands to the PLC only where the designer allows them</h2>
+      </div>
+      <p class="sec-lead" data-it>Di base nessun tag si scrive. Il progettista segna un tag come scrivibile, con un minimo e un massimo; solo gli operatori e i ruoli superiori possono usarlo; il pulsante chiede conferma e il server controlla di nuovo i limiti. La scrittura la fa il thread della linea, la CPU la conferma e il tag è riletto subito: la pagina mostra ciò che il PLC ha davvero.</p>
+      <p class="sec-lead" data-en>By default no tag is written. The designer marks a tag writable, with a minimum and a maximum; only operators and the roles above may use it; the button asks for a confirmation and the server checks the limits again. The write is done by the line's thread, confirmed by the CPU and the tag is read back at once: the page shows what the PLC really has.</p>
+    </header>
+    <ul class="checks indent cols" data-it>
+      <li><h3>Comandi a due passi</h3><p>Un tag può richiedere arma → conferma entro 20 secondi, stesso utente e stesso valore, con il conto alla rovescia in finestra; una conferma tardiva o diversa è rifiutata e il PLC resta com'era.</p></li>
+      <li><h3>Un registro che non si cancella</h3><p>Ogni tentativo, accettato o rifiutato, va in un registro in sola aggiunta (vista Registro, manutentori in su) e nell'audit: chi, quando, quale tag, quale valore, l'esito.</p></li>
+      <li><h3>Ritirata se il PLC non risponde</h3><p>Una scrittura che il PLC non ha preso entro 4 secondi è ritirata e dichiarata tale, mai eseguita più tardi all'insaputa di chi l'ha chiesta.</p></li>
+      <li><h3>Non è un sistema di sicurezza</h3><p>Il PLC, il suo programma di sicurezza e le protezioni dell'impianto restano i soli responsabili di macchine e persone; la EULA lo dice in chiaro.</p></li>
+    </ul>
+    <ul class="checks indent cols" data-en>
+      <li><h3>Two-step commands</h3><p>A tag can require arm → confirm within 20 seconds, same user and same value, with a countdown in the window; a late or different confirmation is refused and the PLC stays as it was.</p></li>
+      <li><h3>A register that is never erased</h3><p>Every attempt, accepted or refused, goes to an append-only register (Register view, maintainers and above) and to the audit: who, when, which tag, which value, the outcome.</p></li>
+      <li><h3>Withdrawn when the PLC does not answer</h3><p>A write the PLC has not taken within 4 seconds is withdrawn and said so, never carried out later behind the back of the person who asked.</p></li>
+      <li><h3>Not a safety system</h3><p>The PLC, its safety program and the plant's own protections stay solely responsible for machines and people; the EULA says so plainly.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 07 Users and security -->
+<section class="sec" id="sicurezza">
+  <div class="wrap">
+    <header class="sec-h">
+      <span class="sec-n">07</span>
+      <div>
+        <h2 data-it>Utenti, ruoli, HTTPS: fatto per una rete di impianto</h2>
+        <h2 data-en>Users, roles, HTTPS: made for a plant network</h2>
+      </div>
+    </header>
+    <div class="split indent">
+      <div>
+        <dl class="ruled two" style="grid-template-columns:1fr">
+          <div>
+            <dt data-it>Cinque ruoli</dt><dt data-en>Five roles</dt>
+            <dd data-it>Visualizzatore (guarda), Operatore (usa i pulsanti, conferma), Manutentore (legge anche il log), Progettista (linee, tag, pagine, allarmi), Amministratore (tutto, utenti e impostazioni). Un oggetto della pagina può nascondersi o disabilitarsi secondo il ruolo.</dd>
+            <dd data-en>Viewer (looks), Operator (uses the buttons, acknowledges), Maintainer (reads the log too), Designer (lines, tags, pages, alarms), Administrator (everything, users and settings). A page object can hide or disable itself by role.</dd>
+          </div>
+          <div>
+            <dt data-it>Accessi</dt><dt data-en>Sign-ins</dt>
+            <dd data-it>Password di almeno 8 caratteri, conservate con PBKDF2; cinque password sbagliate su un nome fermano quel nome per un minuto, senza bloccare la sala controllo dietro un solo indirizzo; un utente disattivato è fuori all'istante. Le sessioni durano 12 ore dall'ultimo uso.</dd>
+            <dd data-en>Passwords of at least 8 characters, kept with PBKDF2; five wrong passwords on one name stop that name for a minute, without locking the control room behind one address; a disabled user is out at once. Sessions last 12 hours from the last use.</dd>
+          </div>
+          <div>
+            <dt data-it>Audit</dt><dt data-en>Audit</dt>
+            <dd data-it>Chi ha fatto cosa e quando: accessi riusciti e falliti, ogni modifica a linee, tag, utenti, pagine e impostazioni, esportazioni, conferme di allarme, scritture. Le ultime 100 000 voci restano.</dd>
+            <dd data-en>Who did what and when: successful and failed sign-ins, every change to lines, tags, users, pages and settings, exports, alarm acknowledgements, writes. The newest 100,000 entries are kept.</dd>
+          </div>
+          <div>
+            <dt>HTTPS</dt>
+            <dd data-it>Acceso dal primo avvio del servizio: il server crea un certificato per il PC (5 anni, rinnovato da solo un mese prima della fine) oppure usa il tuo .pfx. «Scarica il certificato» lo porta sui PC operatore, che smettono di avvisare. Cookie solo HTTP e stretti al sito; il canale dal vivo rifiuta pagine di altri siti.</dd>
+            <dd data-en>On from the service's first start: the server makes a certificate for the PC (5 years, renewed by itself a month before the end) or uses your own .pfx. "Download the certificate" takes it to the operator PCs, which stop warning. HttpOnly cookies strict to the site; the live channel refuses pages of other sites.</dd>
+          </div>
+        </dl>
+      </div>
+      <div>
+        <figure>
+          <div class="win flat">
+            <div class="win-bar"><img src="assets/img/ptv-mark-64.png" alt=""><span data-it>PTV SCADA Server · Salute</span><span data-en>PTV SCADA Server · Health</span><span class="c"><i></i><i></i><i></i></span></div>
+            <img src="assets/img/scada-health.webp" width="1516" height="242" loading="lazy" decoding="async" data-zoom="assets/img/scada-health.webp" alt="The Health view: memory, handles and threads, the history queue and the points written, each line's read time, the second copy, HTTPS, the licence.">
+          </div>
+          <figcaption><span data-it>Salute: memoria, handle e thread (non devono crescere), coda e punti dello storico, tempo di lettura di ogni linea, seconda copia, HTTPS, licenza, avvisi via webhook ed email.</span><span data-en>Health: memory, handles and threads (they must not grow), history queue and points, each line's read time, second copy, HTTPS, licence, webhook and email notifications.</span></figcaption>
+        </figure>
+        <div class="note warn">
+          <b data-it>Dentro la rete di impianto.</b><b data-en>Inside the plant network.</b>
+          <span data-it> Su una rete chiusa HTTP è accettabile; su qualunque rete che altri raggiungono usa HTTPS. Il server non va mai esposto a internet senza una VPN. Non ci sono servizi cloud: i dati restano sul PC del server.</span>
+          <span data-en> On a closed network HTTP is acceptable; on any network other people can reach, use HTTPS. The server must never be exposed to the internet without a VPN. There are no cloud services: the data stays on the server PC.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 Languages and help -->
+<section class="sec alt" id="lingue">
+  <div class="wrap">
+    <header class="sec-h">
+      <span class="sec-n">08</span>
+      <div>
+        <h2 data-it>Nella lingua di chi lo usa, con l'aiuto dentro</h2>
+        <h2 data-en>In the language of whoever uses it, with the help inside</h2>
+      </div>
+      <p class="sec-lead" data-it>Nessun testo è scritto nel codice: ogni parola viene da un pacchetto di lingua. Il server esce in inglese e in italiano; la scelta resta nell'account e segue l'utente su ogni PC. Un cliente aggiunge una lingua o corregge un testo con un file JSON nella cartella dei dati, letto senza riavvio e conservato dagli aggiornamenti. Descrizioni dei tag, etichette, testi degli allarmi e aiuto degli oggetti si scrivono in ogni lingua installata.</p>
+      <p class="sec-lead" data-en>No text is written in the code: every word comes from a language pack. The server ships in English and Italian; the choice stays with the account and follows the user to every PC. A customer adds a language or corrects a text with a JSON file in the data folder, read without a restart and kept across updates. Tag descriptions, labels, alarm texts and object help are entered in every installed language.</p>
+    </header>
+    <div class="pair" style="margin-top:0">
+      <figure>
+        <div class="win flat">
+          <div class="win-bar"><img src="assets/img/ptv-mark-64.png" alt=""><span data-it>Manuale</span><span data-en>Manual</span><span class="c"><i></i><i></i><i></i></span></div>
+          <img src="assets/img/scada-manual.webp" width="1516" height="948" loading="lazy" decoding="async" data-zoom="assets/img/scada-manual.webp" alt="The user manual served by the server: chapters, search and the editor chapter open.">
+        </div>
+        <figcaption><span data-it>Il manuale è servito dal server (pulsante Manuale, Maiusc+F1): 14 capitoli in inglese e italiano, tre scritti dal programma stesso — ogni comando, ogni oggetto con le sue proprietà, azioni e regole — quindi sempre completi.</span><span data-en>The manual is served by the server (Manual button, Shift+F1): 14 chapters in English and Italian, three written by the program itself — every control, every object with its properties, actions and rules — so always complete.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="win flat">
+          <div class="win-bar"><img src="assets/img/ptv-mark-64.png" alt=""><span data-it>Pagina chiara</span><span data-en>Light theme</span><span class="c"><i></i><i></i><i></i></span></div>
+          <img src="assets/img/scada-pages-light.webp" width="1516" height="948" loading="lazy" decoding="async" data-zoom="assets/img/scada-pages-light.webp" alt="The same plant page with the light theme of the browser pages.">
+        </div>
+        <figcaption><span data-it>Tema chiaro o scuro per browser; con ? o F1 ogni comando, campo e scheda spiega cosa fa: 364 spiegazioni, controllate dalla prova automatica a ogni versione.</span><span data-en>Light or dark theme per browser; with ? or F1 every control, field and card explains what it does: 364 explanations, checked by the automatic test at every version.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 09 With PlcTraceViewer -->
+<section class="sec" id="insieme">
+  <div class="wrap">
+    <header class="sec-h">
+      <span class="sec-n">09</span>
+      <div>
+        <h2 data-it>Con PlcTraceViewer: lo storico diventa una registrazione da analizzare</h2>
+        <h2 data-en>With PlcTraceViewer: the history becomes a recording to analyse</h2>
+      </div>
+      <p class="sec-lead" data-it>I due prodotti restano distinti: PlcTraceViewer campiona fino a ogni scan del PLC quando serve capire un guasto; il server tiene l'impianto sotto controllo tutto l'anno. Il ponte è il file: dalla vista Trend <strong>Export for PTV</strong> scrive i tag e il tempo scelti come registrazione .drug, con il codice di registrazione di PTV, e PlcTraceViewer la apre con marker, statistiche, formule e confronti. Nella pagina principale di PlcTraceViewer il pulsante <strong>SCADA</strong> apre le pagine del server.</p>
+      <p class="sec-lead" data-en>The two products stay distinct: PlcTraceViewer samples down to every PLC scan when a fault has to be understood; the server keeps the plant under watch all year. The bridge is the file: from the Trends view <strong>Export for PTV</strong> writes the chosen tags and time as a .drug recording, with PTV's own recording code, and PlcTraceViewer opens it with markers, statistics, formulas and comparisons. On PlcTraceViewer's main page the <strong>SCADA</strong> button opens the server's pages.</p>
+    </header>
+    <div class="tbl indent">
+      <table>
+        <thead><tr><th></th><th>PlcTraceViewer 2.1.18</th><th>PTV SCADA Server 3.0.0</th></tr></thead>
+        <tbody>
+          <tr><td><span data-it>Per che cosa</span><span data-en>What for</span></td><td><span data-it>messa in servizio, ricerca guasti, misure</span><span data-en>commissioning, fault finding, measurements</span></td><td><span data-it>supervisione quotidiana, storico dell'anno, allarmi, comandi</span><span data-en>daily supervision, the year's history, alarms, commands</span></td></tr>
+          <tr><td><span data-it>Dove gira</span><span data-en>Where it runs</span></td><td><span data-it>applicazione Windows sul PC del tecnico (anche con il servizio registratore)</span><span data-en>Windows application on the engineer's PC (also with the recorder service)</span></td><td><span data-it>servizio Windows sul PC server; pagine in qualsiasi browser della rete</span><span data-en>Windows service on the server PC; pages in any browser on the network</span></td></tr>
+          <tr><td><span data-it>Velocità</span><span data-en>Speed</span></td><td><span data-it>da 1 ms via rete, ogni scan con PTV FastCapture</span><span data-en>from 1 ms over the network, every scan with PTV FastCapture</span></td><td><span data-it>da 50 ms per tag: valori, storico e allarmi, non ogni scan</span><span data-en>from 50 ms per tag: values, history and alarms, not every scan</span></td></tr>
+          <tr><td><span data-it>Scrive nel PLC</span><span data-en>Writes to the PLC</span></td><td><span data-it>no, legge soltanto</span><span data-en>no, it only reads</span></td><td><span data-it>sì, solo i tag segnati scrivibili, con limiti, conferma, due passi e registro</span><span data-en>yes, only the tags marked writable, with limits, confirmation, two steps and a register</span></td></tr>
+          <tr><td><span data-it>Licenza</span><span data-en>Licence</span></td><td><span data-it>Free (analisi) o PRO per PC</span><span data-en>Free (analysis) or PRO per PC</span></td><td><span data-it>30 giorni di valutazione, poi per server a numero di tag; i browser non contano</span><span data-en>30-day evaluation, then per server by tag count; browsers do not count</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 10 Limitations -->
+<section class="sec alt" id="limiti">
+  <div class="wrap">
+    <header class="sec-h">
+      <span class="sec-n">10</span>
+      <div>
+        <h2 data-it>Cosa non fa</h2><h2 data-en>What it does not do</h2>
+      </div>
+      <p class="sec-lead" data-it>Meglio saperlo prima di metterlo in sala controllo.</p>
+      <p class="sec-lead" data-en>Worth knowing before it goes into the control room.</p>
+    </header>
+    <ul class="checks minus indent cols" data-it>
+      <li><h3>Non è un sistema di sicurezza</h3><p>Non è certificato per funzioni di sicurezza: il PLC, il suo programma di sicurezza e le protezioni dell'impianto restano i soli responsabili di macchine e persone.</p></li>
+      <li><h3>Non legge ogni scan</h3><p>Il ciclo di un tag va da 50 ms a un'ora. Per vedere ogni scan o campionare a 1 ms c'è PlcTraceViewer con PTV FastCapture.</p></li>
+      <li><h3>Solo S7 e OPC UA</h3><p>Linee S7-300/400/1200/1500 per indirizzo (PUT/GET) e qualunque server OPC UA, compreso quello delle CPU S7-1200/1500. Altre famiglie di PLC arriveranno con PlcTraceViewer.</p></li>
+      <li><h3>Un server per cartella di dati</h3><p>Nessuna ridondanza fra due server: la protezione è la seconda copia dello storico su un altro disco e il riavvio automatico del servizio.</p></li>
+      <li><h3>Non è un database relazionale</h3><p>Lo storico ha un formato proprio, documentato, con riassunti per ora e per tag; si esporta in CSV e come registrazione PTV. Non espone SQL né report stampati.</p></li>
+      <li><h3>Non va su internet</h3><p>È fatto per la rete di impianto, con HTTPS; dall'esterno si entra con una VPN. Nessun cloud, nessun accesso remoto del fornitore.</p></li>
+      <li><h3>Senza UPS un'interruzione di corrente può costare l'ultimo secondo</h3><p>I punti sono forzati su disco ogni secondo; nulla d'altro si perde, e ciò che è su disco si ripara da solo.</p></li>
+    </ul>
+    <ul class="checks minus indent cols" data-en>
+      <li><h3>It is not a safety system</h3><p>It is not certified for safety functions: the PLC, its safety program and the plant's own protections stay solely responsible for machines and people.</p></li>
+      <li><h3>It does not read every scan</h3><p>A tag's cycle goes from 50 ms to an hour. To see every scan or sample at 1 ms there is PlcTraceViewer with PTV FastCapture.</p></li>
+      <li><h3>S7 and OPC UA only</h3><p>S7-300/400/1200/1500 lines by address (PUT/GET) and any OPC UA server, the one of S7-1200/1500 CPUs included. Other PLC families will come together with PlcTraceViewer.</p></li>
+      <li><h3>One server per data folder</h3><p>No redundancy between two servers: the protection is the second copy of the history on another disk and the automatic restart of the service.</p></li>
+      <li><h3>It is not a relational database</h3><p>The history has its own documented format with hourly per-tag summaries; it exports to CSV and as a PTV recording. It exposes no SQL and prints no reports.</p></li>
+      <li><h3>It does not go on the internet</h3><p>It is made for the plant network, with HTTPS; from outside you come in through a VPN. No cloud, no remote access by the supplier.</p></li>
+      <li><h3>Without a UPS a power cut can cost the last second</h3><p>Points are forced to disk every second; nothing else is lost, and what is on disk repairs itself.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 11 Licence -->
+<section class="sec dark" id="licenza">
+  <div class="wrap">
+    <header class="sec-h">
+      <span class="sec-n">11</span>
+      <div>
+        <h2 data-it>Trenta giorni con tutto, poi una licenza per server</h2>
+        <h2 data-en>Thirty days with everything, then one licence per server</h2>
+      </div>
+      <p class="sec-lead" data-it>Senza licenza il server funziona 30 giorni dal primo avvio con ogni funzione e senza limiti di tag. Poi serve una licenza, legata al codice macchina del server e a un numero di tag; i browser collegati non contano e non hanno bisogno di nulla. Quando la valutazione o la licenza finiscono si fermano la lettura dei PLC e le scritture: storico, trend, esportazioni, storico degli allarmi e pagine continuano a funzionare. I dati non sono mai tenuti in ostaggio.</p>
+      <p class="sec-lead" data-en>Without a licence the server runs for 30 days from its first start with every function and no tag limit. Then a licence is needed, bound to the server's machine code and to a number of tags; the connected browsers do not count and need nothing. When the evaluation or the licence ends, the reading of the PLCs and the writes stop: history, trends, exports, alarm history and pages keep working. The data is never held hostage.</p>
+    </header>
+    <div class="lic indent-m" style="margin-top:0">
+      <div>
+        <h3 data-it>Come si richiede</h3><h3 data-en>How to request it</h3>
+        <ol data-it>
+          <li>Nel server apri <em>Salute → Licenza</em> e copia il <em>codice macchina</em> (è lo stesso della finestra About di PlcTraceViewer sullo stesso PC).</li>
+          <li>Invia la richiesta dal portale licenze con il codice, i tuoi dati e, nelle note, «PTV SCADA Server» e il numero di tag che ti serve. Ogni richiesta viene verificata personalmente.</li>
+          <li>Ricevuto il testo della licenza, un amministratore lo incolla in <em>Salute → Licenza → Enter a licence…</em>: vale subito, senza riavvio e senza internet.</li>
+        </ol>
+        <ol data-en>
+          <li>In the server open <em>Health → Licence</em> and copy the <em>machine code</em> (the same one as PlcTraceViewer's About window on that PC).</li>
+          <li>Send the request from the licence portal with the code, your details and, in the notes, "PTV SCADA Server" and the number of tags you need. Every request is checked personally.</li>
+          <li>With the licence text received, an administrator pastes it in <em>Health → Licence → Enter a licence…</em>: it applies at once, without a restart and without internet.</li>
+        </ol>
+        <p class="host">forgepi.tail50ae29.ts.net:8443</p>
+      </div>
+      <div class="lic-btns">
+        <a class="btn" href="https://forgepi.tail50ae29.ts.net:8443/" target="_blank" rel="noopener"><span data-it>Richiedi la licenza</span><span data-en>Request a licence</span></a>
+        <a class="btn-line" href="https://forgepi.tail50ae29.ts.net:8443/Public/Check" target="_blank" rel="noopener"><span data-it>Stato della richiesta</span><span data-en>Request status</span></a>
+      </div>
+    </div>
+    <div class="note indent-m" style="margin-top:28px">
+      <b data-it>Tagli a numero di tag.</b><b data-en>Tiers by number of tags.</b>
+      <span data-it> La licenza indica quanti tag il server può leggere (per esempio 250, 1 000, 5 000 o senza limite): oltre quel numero i primi tag leggono e gli altri restano senza valore, e aggiungerne è rifiutato con il numero permesso. Prezzi e durata si concordano con la richiesta; la licenza può essere a tempo o senza scadenza.</span>
+      <span data-en> The licence states how many tags the server may read (for example 250, 1,000, 5,000 or unlimited): over that number the first tags read and the others stay without a value, and adding more is refused with the number allowed. Prices and term are agreed with the request; a licence can be time-limited or perpetual.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 12 Download -->
+<section class="sec" id="download">
+  <div class="wrap">
+    <header class="sec-h">
+      <span class="sec-n">12</span>
+      <div>
+        <h2 data-it>Un setup per tutto</h2><h2 data-en>One setup for everything</h2>
+      </div>
+      <p class="sec-lead" data-it>PTV 3.0.0 è un solo file di installazione che contiene PlcTraceViewer 2.1.18 e PTV SCADA Server 3.0.0: nella seconda pagina scegli quali installare, poi ognuno ha la sua breve procedura. Il server chiede se installare e avviare il servizio di Windows (diritti di amministratore). Ogni prodotto si disinstalla da solo da «App installate».</p>
+      <p class="sec-lead" data-en>PTV 3.0.0 is one installer that holds PlcTraceViewer 2.1.18 and PTV SCADA Server 3.0.0: on its second page you choose which to install, then each has its own short wizard. The server asks whether to install and start the Windows service (administrator rights). Each product uninstalls by itself from "Installed apps".</p>
+    </header>
+    <div class="split wide-l indent">
+      <div>
+        <h3 data-it>Dopo l'installazione del server</h3><h3 data-en>After installing the server</h3>
+        <ol data-it>
+          <li>Apri <span class="mono">https://localhost:8086</span>. Il browser avvisa una volta sul certificato del server: continua, poi da <em>Salute → Sicurezza della connessione</em> scarica il certificato e installalo come attendibile sui PC operatore, oppure imposta il tuo.</li>
+          <li>Crea l'amministratore (nome e password di almeno 8 caratteri).</li>
+          <li><em>Tag → Nuova linea</em>: un PLC S7 per indirizzo IP, rack e slot, o un server OPC UA per endpoint; poi i tag, le pagine nell'Editor, gli allarmi, gli utenti.</li>
+          <li>Dagli altri PC apri <span class="mono">https://&lt;nome-del-server&gt;:8086</span>: il setup apre la porta 8086 nel firewall di Windows per le reti private e di dominio.</li>
+        </ol>
+        <ol data-en>
+          <li>Open <span class="mono">https://localhost:8086</span>. The browser warns once about the server's certificate: continue, then from <em>Health → Connection security</em> download the certificate and install it as trusted on the operator PCs, or set your own.</li>
+          <li>Create the administrator (name and a password of at least 8 characters).</li>
+          <li><em>Tags → New line</em>: an S7 PLC by IP address, rack and slot, or an OPC UA server by endpoint; then the tags, the pages in the Editor, the alarms, the users.</li>
+          <li>From the other PCs open <span class="mono">https://&lt;server-name&gt;:8086</span>: the setup opens port 8086 in the Windows firewall for private and domain networks.</li>
+        </ol>
+        <p style="color:var(--ink-2)" data-it>I dati (configurazione, storico, certificati, licenza) stanno in <span class="mono">C:\ProgramData\PTVScada</span>. Per aggiornare si avvia il setup nuovo: il servizio viene fermato, i file sostituiti, il servizio riavviato; i dati restano.</p>
+        <p style="color:var(--ink-2)" data-en>The data (configuration, history, certificates, licence) lives in <span class="mono">C:\ProgramData\PTVScada</span>. To update, run the new setup: the service is stopped, the files replaced, the service started again; the data stays.</p>
+      </div>
+      <div class="dl-card" style="box-shadow:0 14px 34px -22px rgba(4,18,38,.45);border:1px solid var(--line)">
+        <h3>PTV 3.0.0</h3>
+        <p style="color:var(--ink-3);margin:0" data-it>PlcTraceViewer 2.1.18 + PTV SCADA Server 3.0.0</p>
+        <p style="color:var(--ink-3);margin:0" data-en>PlcTraceViewer 2.1.18 + PTV SCADA Server 3.0.0</p>
+        <dl class="meta">
+          <dt>File</dt><dd>PTV_Setup_v3.0.0.exe</dd>
+          <dt data-it>Dimensione</dt><dt data-en>Size</dt><dd><span data-it>127,6 MB</span><span data-en>127.6 MB</span></dd>
+          <dt data-it>Sistema</dt><dt data-en>System</dt><dd><span data-it>Windows 10 / 11, 64 bit · porta 102 verso le CPU, 4840 per OPC UA, 8086 per i browser</span><span data-en>Windows 10 / 11, 64-bit · port 102 to the CPUs, 4840 for OPC UA, 8086 for the browsers</span></dd>
+        </dl>
+        <a class="btn" href="https://github.com/leo25122/PlcTraceViewer-site/releases/download/v3.0.0/PTV_Setup_v3.0.0.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
+          <span data-it>Scarica per Windows</span><span data-en>Download for Windows</span>
+        </a>
+        <p style="margin:14px 0 0;font-size:.92rem;text-align:center">
+          <a href="datasheet-scada.html" data-it>Scheda tecnica</a><a href="datasheet-scada.html" data-en>Datasheet</a> ·
+          <a href="EULA_SCADA.txt">EULA</a> ·
+          <a href="THIRD-PARTY-NOTICES-SCADA.txt" data-it>componenti di terze parti</a><a href="THIRD-PARTY-NOTICES-SCADA.txt" data-en>third-party components</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 FAQ -->
+<section class="sec alt" id="faq">
+  <div class="wrap">
+    <header class="sec-h">
+      <span class="sec-n">13</span>
+      <div>
+        <h2 data-it>Domande frequenti</h2><h2 data-en>Frequently asked questions</h2>
+      </div>
+    </header>
+    <div class="faq indent">
+      <details>
+        <summary><span data-it>Cosa si installa sui PC degli operatori?</span><span data-en>What is installed on the operators' PCs?</span></summary>
+        <div class="a">
+          <span data-it>Niente. Si apre l'indirizzo del server in un browser recente (Edge, Chrome, Firefox) e si entra con nome e password. La lingua, il tema e la disposizione dell'impianto restano in quel browser; la lingua anche nell'account.</span>
+          <span data-en>Nothing. You open the server's address in a recent browser (Edge, Chrome, Firefox) and sign in with name and password. Language, theme and the plant layout stay in that browser; the language also in the account.</span>
+        </div>
+      </details>
+      <details>
+        <summary><span data-it>Quanti tag e quanti browser regge?</span><span data-en>How many tags and browsers does it take?</span></summary>
+        <div class="a">
+          <span data-it>Il banco lo prova con 1 000 tag a 100 ms per ore, con browser che entrano ed escono: memoria, handle e thread restano piatti e nessun punto viene scartato; cinquanta browser insieme ricevono una modifica del PLC entro 0,3 secondi. Il limite dei browser collegati insieme è 200. Il vero limite dei tag è il PLC: quanti valori riesce a servire al ciclo chiesto; il server mostra il tempo di lettura di ogni linea in Salute.</span>
+          <span data-en>The bench runs it with 1,000 tags at 100 ms for hours, with browsers coming and going: memory, handles and threads stay flat and no point is dropped; fifty browsers together receive a PLC change within 0.3 seconds. The limit of browsers connected at once is 200. The real tag limit is the PLC: how many values it can serve at the requested cycle; the server shows each line's read time in Health.</span>
+        </div>
+      </details>
+      <details>
+        <summary><span data-it>Interferisce con il PLC in produzione?</span><span data-en>Does it interfere with a PLC in production?</span></summary>
+        <div class="a">
+          <span data-it>Legge in modo ciclico e raggruppa i tag dello stesso blocco dati in una richiesta; il ciclo di ogni tag lo scegli tu, da 50 ms in su. Scrive solo i tag che il progettista ha segnato scrivibili, entro i limiti, dopo una conferma. Una CPU muta è riconosciuta in pochi secondi: i valori perdono la qualità e la linea torna da sola quando la CPU risponde.</span>
+          <span data-en>It reads cyclically and packs the tags of one data block into one request; you choose each tag's cycle, from 50 ms up. It writes only the tags the designer marked writable, within the limits, after a confirmation. A silent CPU is recognised within seconds: the values lose their quality and the line comes back by itself when the CPU answers.</span>
+        </div>
+      </details>
+      <details>
+        <summary><span data-it>Che succede se il PC server si spegne o il disco si rompe?</span><span data-en>What happens if the server PC goes down or the disk breaks?</span></summary>
+        <div class="a">
+          <span data-it>Il servizio riparte con Windows e da solo dopo un arresto; lo storico riapre controllando ogni file, toglie l'ultimo record a metà e riprende. Con la seconda copia su un altro disco (Salute → Cambia…), un disco rotto non porta via nulla: ciò che manca viene ricostruito dall'altra copia. Senza UPS un'interruzione di corrente può costare l'ultimo secondo.</span>
+          <span data-en>The service restarts with Windows and by itself after a crash; the history reopens checking every file, drops the last half-written record and carries on. With the second copy on another disk (Health → Change…), a broken disk takes nothing away: what is missing is rebuilt from the other copy. Without a UPS a power cut can cost the last second.</span>
+        </div>
+      </details>
+      <details>
+        <summary><span data-it>Posso aprire lo storico con PlcTraceViewer?</span><span data-en>Can I open the history with PlcTraceViewer?</span></summary>
+        <div class="a">
+          <span data-it>Sì: dalla vista Trend, <em>Export for PTV</em> scrive i tag sul grafico e il tempo mostrato come registrazione .drug, su una griglia del ciclo più piccolo, senza inventare valori dove un tag non ne aveva. PlcTraceViewer la apre anche nella versione Free. Un'esportazione sopra i 50 milioni di valori è rifiutata con la griglia da chiedere.</span>
+          <span data-en>Yes: from the Trends view, <em>Export for PTV</em> writes the tags on the chart and the time shown as a .drug recording, on a grid of the smallest cycle, inventing no value where a tag had none. PlcTraceViewer opens it in the Free version too. An export above 50 million values is refused with the grid to ask for.</span>
+        </div>
+      </details>
+      <details>
+        <summary><span data-it>Serve internet?</span><span data-en>Does it need internet?</span></summary>
+        <div class="a">
+          <span data-it>No, né per l'uso né per la licenza: la licenza è un testo incollato nella pagina Salute. Il server non parla con nessun servizio esterno, salvo i tuoi: il server di posta e il webhook che imposti tu per gli avvisi.</span>
+          <span data-en>No, neither for use nor for the licence: the licence is a text pasted in the Health page. The server talks to no external service except yours: the mail server and the webhook you set for the notifications.</span>
+        </div>
+      </details>
+    </div>
+    <p class="indent" style="margin-top:24px"><a href="faq.html#gruppo-s" style="font-weight:600"><span data-it>Le altre domande su licenza, servizio e aggiornamenti →</span><span data-en>The other questions on licence, service and updates →</span></a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/img/ptv-mark-64.png" width="26" height="26" alt=""><span>PlcTraceViewer</span></a>
+        <p data-it>Registratore e analizzatore di segnali per PLC S7, e il suo server sempre acceso.</p>
+        <p data-en>Signal recorder and analyser for S7 PLCs, and its always-on server.</p>
+      </div>
+      <div>
+        <h4 data-it>PTV SCADA Server</h4><h4 data-en>PTV SCADA Server</h4>
+        <ul>
+          <li><a href="#come" data-it>Come funziona</a><a href="#come" data-en>How it works</a></li>
+          <li><a href="#pagine" data-it>Pagine</a><a href="#pagine" data-en>Pages</a></li>
+          <li><a href="#storico" data-it>Storico</a><a href="#storico" data-en>History</a></li>
+          <li><a href="#allarmi" data-it>Allarmi</a><a href="#allarmi" data-en>Alarms</a></li>
+          <li><a href="#licenza" data-it>Licenza</a><a href="#licenza" data-en>Licence</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-it>Documentazione</h4><h4 data-en>Documentation</h4>
+        <ul>
+          <li><a href="datasheet-scada.html" data-it>Scheda tecnica del server</a><a href="datasheet-scada.html" data-en>Server datasheet</a></li>
+          <li><a href="datasheet.html" data-it>Scheda tecnica di PlcTraceViewer</a><a href="datasheet.html" data-en>PlcTraceViewer datasheet</a></li>
+          <li><a href="quickstart.html" data-it>Guida rapida</a><a href="quickstart.html" data-en>Quick start</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="EULA_SCADA.txt">EULA</a> · <a href="THIRD-PARTY-NOTICES-SCADA.txt" data-it>terze parti</a><a href="THIRD-PARTY-NOTICES-SCADA.txt" data-en>third parties</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Download</h4>
+        <ul>
+          <li><a href="https://github.com/leo25122/PlcTraceViewer-site/releases/latest" data-it>Ultima versione</a><a href="https://github.com/leo25122/PlcTraceViewer-site/releases/latest" data-en>Latest version</a></li>
+          <li><a href="https://github.com/leo25122/PlcTraceViewer-site">GitHub</a></li>
+          <li><a href="https://github.com/leo25122/PlcTraceViewer-site/issues" data-it>Segnala un problema</a><a href="https://github.com/leo25122/PlcTraceViewer-site/issues" data-en>Report an issue</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>© <span data-year>2026</span> Leonardo Dogariu</p>
+      <p data-it>Siemens, SIMATIC, S7, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. PTV SCADA Server e PLC Trace Viewer sono prodotti indipendenti e non sono affiliati, sponsorizzati né approvati da Siemens AG. OPC UA è un marchio della OPC Foundation.</p>
+      <p data-en>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PTV SCADA Server and PLC Trace Viewer are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lb" id="lightbox">
+  <button class="x" type="button"><span data-it>Chiudi</span><span data-en>Close</span></button>
+  <img alt="">
+  <p class="cap"></p>
+</dialog>
+
+<script src="assets/js/site.js?v=20261202a"></script>
+</body>
+</html>

@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=20261011d">
+<link rel="stylesheet" href="assets/css/site.css?v=20261202a">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -39,12 +39,12 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/img/ptv-mark-64.png" width="30" height="30" alt=""><span>PlcTraceViewer</span><small>2.1.18</small></a>
+    <a class="brand" href="index.html"><img src="assets/img/ptv-mark-64.png" width="30" height="30" alt=""><span>PlcTraceViewer</span><small>3.0.0</small></a>
     <nav>
       <a href="#prodotto" data-it>Prodotto</a><a href="#prodotto" data-en>Product</a>
       <a href="#analisi" data-it>Analisi</a><a href="#analisi" data-en>Analysis</a>
-      <a href="#collegamento" data-it>Collegamento</a><a href="#collegamento" data-en>Connection</a>
       <a href="#fastcapture">FastCapture</a>
+      <a href="scada.html">SCADA</a>
       <a href="#edizioni" data-it>Edizioni</a><a href="#edizioni" data-en>Editions</a>
       <a href="quickstart.html" data-it>Guida rapida</a><a href="quickstart.html" data-en>Quick start</a>
       <a href="datasheet.html" data-it>Scheda tecnica</a><a href="datasheet.html" data-en>Datasheet</a>
@@ -65,6 +65,7 @@
     <a href="#calcolati" data-it>Segnali calcolati</a><a href="#calcolati" data-en>Computed signals</a>
     <a href="#collegamento" data-it>Collegamento</a><a href="#collegamento" data-en>Connection</a>
       <a href="#fastcapture">FastCapture</a>
+    <a href="#scada" data-it>PTV SCADA Server</a><a href="#scada" data-en>PTV SCADA Server</a>
     <a href="#limiti" data-it>Cosa non fa</a><a href="#limiti" data-en>What it does not do</a>
     <a href="#edizioni" data-it>Edizioni</a><a href="#edizioni" data-en>Editions</a>
     <a href="#download">Download</a>
@@ -783,11 +784,52 @@
   </div>
 </section>
 
-<!-- 10 Limitations -->
-<section class="sec alt" id="limiti">
+<!-- 10 PTV SCADA Server -->
+<section class="sec dark" id="scada">
   <div class="wrap">
     <header class="sec-h">
       <span class="sec-n">10</span>
+      <div>
+        <h2 data-it>PTV SCADA Server: l'impianto, tutto il giorno, in qualsiasi browser</h2>
+        <h2 data-en>PTV SCADA Server: the plant, all day, in any browser</h2>
+      </div>
+      <p class="sec-lead" data-it>PlcTraceViewer serve quando c'è un guasto da capire. Per il resto dell'anno c'è il suo server sempre acceso, nello stesso setup: un servizio di Windows legge i PLC S7 e OPC UA, scrive ogni cambiamento in uno storico che si ripara da solo, valuta gli allarmi e serve le pagine di impianto disegnate nel browser. Sui PC degli operatori non si installa nulla.</p>
+      <p class="sec-lead" data-en>PlcTraceViewer is for when a fault has to be understood. For the rest of the year there is its always-on server, in the same setup: a Windows service reads the S7 and OPC UA PLCs, writes every change into a history that repairs itself, evaluates the alarms and serves the plant pages drawn in the browser. Nothing is installed on the operators' PCs.</p>
+    </header>
+    <figure class="fig" style="margin-top:0">
+      <div class="win">
+        <div class="win-bar"><img src="assets/img/ptv-mark-64.png" alt=""><span data-it>PTV SCADA Server · Pagine</span><span data-en>PTV SCADA Server · Pages</span><span class="c"><i></i><i></i><i></i></span></div>
+        <img src="assets/img/scada-pages.webp" width="1516" height="948" loading="lazy" decoding="async" data-zoom="assets/img/scada-pages.webp" alt="PTV SCADA Server in the browser: a published plant page with symbols, values, a gauge, a bar, a trend, a table and the alarm list, alive with the PLC values.">
+      </div>
+      <figcaption>
+        <span data-it>Una pagina pubblicata, viva con i valori del PLC: simboli, valori, indicatore, barra, trend, tabella e lista allarmi, disegnati nell'editor del server.</span>
+        <span data-en>A published page, alive with the PLC values: symbols, values, gauge, bar, trend, table and alarm list, drawn in the server's editor.</span>
+      </figcaption>
+    </figure>
+    <ul class="checks indent cols" data-it style="margin-top:48px;color:#dbe4ee">
+      <li><h3 style="color:#fff">Pagine disegnate nel browser</h3><p style="color:#b8c7d8">17 tipi di oggetto con 106 proprietà spiegate, livelli, libreria, versioni mai sovrascritte; pubblica, e ogni browser mostra la pagina nuova.</p></li>
+      <li><h3 style="color:#fff">Storico che non perde nulla</h3><p style="color:#b8c7d8">Ogni cambiamento per un anno, controllato, in seconda copia, riparato da solo; esportazione CSV e come registrazione .drug che PlcTraceViewer apre.</p></li>
+      <li><h3 style="color:#fff">Allarmi e comandi con le protezioni</h3><p style="color:#b8c7d8">Allarmi con priorità, isteresi, conferme, email e webhook; scritture nel PLC solo sui tag permessi, con limiti, conferma, due passi e registro.</p></li>
+      <li><h3 style="color:#fff">Fatto per la rete di impianto</h3><p style="color:#b8c7d8">Cinque ruoli, audit, HTTPS dal primo avvio, inglese e italiano con l'aiuto dentro; 30 giorni di valutazione con tutto, poi una licenza per server a numero di tag.</p></li>
+    </ul>
+    <ul class="checks indent cols" data-en style="margin-top:48px;color:#dbe4ee">
+      <li><h3 style="color:#fff">Pages drawn in the browser</h3><p style="color:#b8c7d8">17 object types with 106 explained properties, layers, a library, versions never overwritten; publish, and every browser shows the new page.</p></li>
+      <li><h3 style="color:#fff">A history that loses nothing</h3><p style="color:#b8c7d8">Every change for a year, checked, in a second copy, repaired by itself; export as CSV and as a .drug recording that PlcTraceViewer opens.</p></li>
+      <li><h3 style="color:#fff">Alarms and commands with protections</h3><p style="color:#b8c7d8">Alarms with priorities, hysteresis, acknowledgements, email and webhook; writes to the PLC only on the allowed tags, with limits, confirmation, two steps and a register.</p></li>
+      <li><h3 style="color:#fff">Made for the plant network</h3><p style="color:#b8c7d8">Five roles, audit, HTTPS from the first start, English and Italian with the help inside; a 30-day evaluation with everything, then one licence per server by tag count.</p></li>
+    </ul>
+    <div class="actions indent" style="margin-top:8px">
+      <a class="btn" href="scada.html"><span data-it>Tutto su PTV SCADA Server</span><span data-en>All about PTV SCADA Server</span></a>
+      <a class="btn-line" href="datasheet-scada.html"><span data-it>Scheda tecnica del server</span><span data-en>Server datasheet</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 11 Limitations -->
+<section class="sec alt" id="limiti">
+  <div class="wrap">
+    <header class="sec-h">
+      <span class="sec-n">11</span>
       <div>
         <h2 data-it>Cosa non fa</h2><h2 data-en>What it does not do</h2>
       </div>
@@ -795,31 +837,31 @@
       <p class="sec-lead" data-en>Worth knowing before you take it to a plant.</p>
     </header>
     <ul class="checks minus indent cols" data-it>
-      <li><h3>Non scrive nel PLC</h3><p>Legge soltanto: non forza variabili, non modifica il programma e non cambia lo stato della CPU.</p></li>
+      <li><h3>Non scrive nel PLC</h3><p>Legge soltanto: non forza variabili, non modifica il programma e non cambia lo stato della CPU. I comandi al PLC, con le loro protezioni, sono del <a href="scada.html#comandi">PTV SCADA Server</a>.</p></li>
       <li><h3>Non garantisce un intervallo fisso</h3><p>L'intervallo raggiungibile dipende da CPU, canali e rete: viene misurato in impianto e indicato.</p></li>
       <li><h3>Non legge i blocchi ottimizzati tramite indirizzo</h3><p>Questi blocchi non hanno indirizzi assoluti; servono OPC UA o S7comm-Plus.</p></li>
       <li><h3>Non è un ambiente di programmazione</h3><p>Non modifica né compila progetti PLC e non fa diagnostica hardware.</p></li>
-      <li><h3>Non è un sistema di archiviazione storica</h3><p>È uno strumento per la messa in servizio e la ricerca guasti, non un archivio permanente dei dati di processo.</p></li>
+      <li><h3>Non è un sistema di archiviazione storica</h3><p>È uno strumento per la messa in servizio e la ricerca guasti, non un archivio permanente dei dati di processo: per lo storico dell'anno, gli allarmi e le pagine di impianto c'è <a href="scada.html">PTV SCADA Server</a>, nello stesso setup.</p></li>
       <li><h3>Senza licenza non registra</h3><p>La versione Free apre e analizza le registrazioni; collegamento al PLC, registrazione ed esportazioni richiedono la licenza PRO.</p></li>
       <li><h3>Non richiede internet</h3><p>Né per l'uso né per attivare la licenza. Se una connessione è disponibile, il programma verifica lo stato della licenza sul portale senza inviare dati d'impianto.</p></li>
     </ul>
     <ul class="checks minus indent cols" data-en>
-      <li><h3>It does not write to the PLC</h3><p>It only reads: it does not force variables, change the program or change the CPU state.</p></li>
+      <li><h3>It does not write to the PLC</h3><p>It only reads: it does not force variables, change the program or change the CPU state. Commands to the PLC, with their protections, belong to <a href="scada.html#comandi">PTV SCADA Server</a>.</p></li>
       <li><h3>It does not guarantee a fixed interval</h3><p>The interval that can be reached depends on the CPU, the channels and the network: it is measured on site and shown.</p></li>
       <li><h3>It does not read optimised blocks by address</h3><p>These blocks have no absolute addresses; OPC UA or S7comm-Plus is needed.</p></li>
       <li><h3>It is not a programming environment</h3><p>It does not edit or compile PLC projects and does no hardware diagnostics.</p></li>
-      <li><h3>It is not a historian</h3><p>It is a tool for commissioning and fault finding, not a permanent archive of process data.</p></li>
+      <li><h3>It is not a historian</h3><p>It is a tool for commissioning and fault finding, not a permanent archive of process data: for the year's history, the alarms and the plant pages there is <a href="scada.html">PTV SCADA Server</a>, in the same setup.</p></li>
       <li><h3>It does not record without a licence</h3><p>The Free version opens and analyses recordings; connecting to the PLC, recording and exporting need a PRO licence.</p></li>
       <li><h3>It does not need internet</h3><p>Neither for use nor for activating the licence. If a connection is available, the program checks the licence status on the portal without sending plant data.</p></li>
     </ul>
   </div>
 </section>
 
-<!-- 11 Editions -->
+<!-- 12 Editions -->
 <section class="sec" id="edizioni">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">11</span>
+      <span class="sec-n">12</span>
       <div>
         <h2 data-it>Free e PRO</h2><h2 data-en>Free and PRO</h2>
       </div>
@@ -854,16 +896,16 @@
   </div>
 </section>
 
-<!-- 12 Download -->
+<!-- 13 Download -->
 <section class="sec dark" id="download">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">12</span>
+      <span class="sec-n">13</span>
       <div>
         <h2 data-it>Installazione</h2><h2 data-en>Installation</h2>
       </div>
-      <p class="sec-lead" data-it>L'installazione contiene tutto il necessario: non serve installare altri componenti né preparare configurazioni. Se è aperta una versione precedente, chiudila prima di installare.</p>
-      <p class="sec-lead" data-en>The installer contains everything needed: there are no other components to install and nothing to configure first. If an earlier version is open, close it before installing.</p>
+      <p class="sec-lead" data-it>Dalla 3.0.0 c'è un solo file di installazione per i due prodotti: PlcTraceViewer 2.1.18 e PTV SCADA Server 3.0.0. Nella seconda pagina scegli quali installare; ognuno ha poi la sua breve procedura e il suo disinstallatore. L'installazione contiene tutto il necessario: nessun altro componente da installare. Se è aperta una versione precedente di PlcTraceViewer, chiudila prima.</p>
+      <p class="sec-lead" data-en>From 3.0.0 there is one installer for the two products: PlcTraceViewer 2.1.18 and PTV SCADA Server 3.0.0. On its second page you choose which to install; each then has its own short wizard and its own uninstaller. The installer contains everything needed: no other component to install. If an earlier version of PlcTraceViewer is open, close it first.</p>
     </header>
     <div class="split wide-l indent">
       <ol class="process on-dark vertical">
@@ -876,36 +918,37 @@
         <li>
           <div class="node">2</div>
           <h3 data-it>Installa</h3><h3 data-en>Install</h3>
-          <p data-it>Installazione guidata per il tuo utente Windows. La dashboard web è facoltativa: se la selezioni, Windows chiede l'autorizzazione e poi il servizio si avvia da solo.</p>
-          <p data-en>Guided installation for your Windows user. The web dashboard is optional: if you select it, Windows asks for permission and the service then starts on its own.</p>
+          <p data-it>Scegli i componenti: PlcTraceViewer, PTV SCADA Server o entrambi. PlcTraceViewer si installa per il tuo utente Windows; la sua dashboard web è facoltativa. Il server chiede se installare il servizio di Windows: Windows chiede l'autorizzazione e il servizio parte da solo.</p>
+          <p data-en>Choose the components: PlcTraceViewer, PTV SCADA Server or both. PlcTraceViewer installs for your Windows user; its web dashboard is optional. The server asks whether to install the Windows service: Windows asks for permission and the service starts on its own.</p>
         </li>
         <li>
           <div class="node">3</div>
           <h3 data-it>Collega</h3><h3 data-en>Connect</h3>
-          <p data-it>Inserisci l'indirizzo della CPU, trascina i canali nell'elenco e avvia REC. Il programma segnala eventuali problemi.</p>
-          <p data-en>Enter the CPU address, drag the channels into the list and press REC. The program reports any problems.</p>
+          <p data-it>In PlcTraceViewer inserisci l'indirizzo della CPU, trascina i canali nell'elenco e avvia REC. Nel server apri <span class="mono">https://localhost:8086</span>, crea l'amministratore e scrivi le linee e i tag.</p>
+          <p data-en>In PlcTraceViewer enter the CPU address, drag the channels into the list and press REC. In the server open <span class="mono">https://localhost:8086</span>, create the administrator and enter the lines and the tags.</p>
         </li>
       </ol>
       <div class="dl-card">
-        <h3>PlcTraceViewer 2.1.18</h3>
-        <p style="color:var(--ink-3);margin:0" data-it>Programma di installazione per Windows</p>
-        <p style="color:var(--ink-3);margin:0" data-en>Windows installer</p>
+        <h3>PTV 3.0.0</h3>
+        <p style="color:var(--ink-3);margin:0" data-it>PlcTraceViewer 2.1.18 + PTV SCADA Server 3.0.0, un solo setup</p>
+        <p style="color:var(--ink-3);margin:0" data-en>PlcTraceViewer 2.1.18 + PTV SCADA Server 3.0.0, one setup</p>
         <dl class="meta">
-          <dt>File</dt><dd>PlcTraceViewer_Setup_v2.1.18.exe</dd>
-          <dt data-it>Dimensione</dt><dt data-en>Size</dt><dd><span data-it>86,6 MB</span><span data-en>86.6 MB</span></dd>
-          <dt data-it>Sistema</dt><dt data-en>System</dt><dd><span data-it>Windows 10 / 11, 64 bit · porta 102 verso la CPU</span><span data-en>Windows 10 / 11, 64-bit · port 102 to the CPU</span></dd>
+          <dt>File</dt><dd>PTV_Setup_v3.0.0.exe</dd>
+          <dt data-it>Dimensione</dt><dt data-en>Size</dt><dd><span data-it>127,6 MB</span><span data-en>127.6 MB</span></dd>
+          <dt data-it>Sistema</dt><dt data-en>System</dt><dd><span data-it>Windows 10 / 11, 64 bit · porta 102 verso la CPU · 8086 per i browser del server</span><span data-en>Windows 10 / 11, 64-bit · port 102 to the CPU · 8086 for the server's browsers</span></dd>
         </dl>
-        <a class="btn" href="https://github.com/leo25122/PlcTraceViewer-site/releases/download/v2.1.18/PlcTraceViewer_Setup_v2.1.18.exe">
+        <a class="btn" href="https://github.com/leo25122/PlcTraceViewer-site/releases/download/v3.0.0/PTV_Setup_v3.0.0.exe">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
           <span data-it>Scarica per Windows</span><span data-en>Download for Windows</span>
         </a>
         <p style="margin:12px 0 0;font-size:.92rem;text-align:center">
-          <a href="https://github.com/leo25122/PlcTraceViewer-site/releases/download/v2.1.18/PlcTraceViewer_Setup_v2.1.18_Windows7.exe"><span data-it>Per Windows 7 SP1 (32 e 64 bit)</span><span data-en>For Windows 7 SP1 (32 and 64-bit)</span></a> ·
-          <span data-it>137,5 MB, installa .NET Framework 4.8 se manca</span><span data-en>137.5 MB, installs .NET Framework 4.8 if missing</span>
+          <a href="https://github.com/leo25122/PlcTraceViewer-site/releases/download/v3.0.0/PlcTraceViewer_Setup_v2.1.18_Windows7.exe"><span data-it>PlcTraceViewer 2.1.18 per Windows 7 SP1 (32 e 64 bit)</span><span data-en>PlcTraceViewer 2.1.18 for Windows 7 SP1 (32 and 64-bit)</span></a> ·
+          <span data-it>137,5 MB, installa .NET Framework 4.8 se manca; il server è solo per Windows 10 / 11</span><span data-en>137.5 MB, installs .NET Framework 4.8 if missing; the server is for Windows 10 / 11 only</span>
         </p>
         <p style="margin:14px 0 0;font-size:.92rem;text-align:center">
           <a href="quickstart.html" data-it>Guida rapida</a><a href="quickstart.html" data-en>Quick start</a> ·
           <a href="datasheet.html" data-it>Scheda tecnica</a><a href="datasheet.html" data-en>Datasheet</a> ·
+          <a href="scada.html#download" data-it>il server</a><a href="scada.html#download" data-en>the server</a> ·
           <span data-it>nessun account richiesto</span><span data-en>no account required</span>
         </p>
       </div>
@@ -934,17 +977,17 @@
 
     <div class="note indent-m" style="margin-top:28px">
       <b data-it>Subito dopo l'installazione.</b><b data-en>Right after installation.</b>
-      <span data-it> Il programma apre e analizza le registrazioni, un file alla volta, con grafici, marker e statistiche. Per <strong>collegarsi al PLC e registrare</strong> serve la licenza PRO (vedi <a href="#edizioni">le edizioni</a>). L'attivazione non richiede internet e la licenza è legata al PC.</span>
-      <span data-en> The program opens and analyses recordings, one file at a time, with charts, markers and statistics. <strong>Connecting to the PLC and recording</strong> need a PRO licence (see <a href="#edizioni">the editions</a>). Activation does not need internet and the licence is bound to the PC.</span>
+      <span data-it> PlcTraceViewer apre e analizza le registrazioni, un file alla volta, con grafici, marker e statistiche. Per <strong>collegarsi al PLC e registrare</strong> serve la licenza PRO (vedi <a href="#edizioni">le edizioni</a>). L'attivazione non richiede internet e la licenza è legata al PC. PTV SCADA Server funziona <strong>30 giorni con ogni funzione</strong>; poi serve la sua licenza per server (vedi <a href="scada.html#licenza">la licenza del server</a>).</span>
+      <span data-en> PlcTraceViewer opens and analyses recordings, one file at a time, with charts, markers and statistics. <strong>Connecting to the PLC and recording</strong> need a PRO licence (see <a href="#edizioni">the editions</a>). Activation does not need internet and the licence is bound to the PC. PTV SCADA Server runs <strong>30 days with every function</strong>; then it needs its own licence per server (see <a href="scada.html#licenza">the server licence</a>).</span>
     </div>
   </div>
 </section>
 
-<!-- 13 FAQ -->
+<!-- 14 FAQ -->
 <section class="sec" id="faq">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">13</span>
+      <span class="sec-n">14</span>
       <div>
         <h2 data-it>Domande frequenti</h2><h2 data-en>Frequently asked questions</h2>
       </div>
@@ -999,6 +1042,13 @@
           <span data-en>Open and analyse recordings, one file at a time, with charts, markers, ΔT, frequency and statistics. PRO features are: acquisition and recording, computed signals, exports (CSV, image, clipboard), separate analysis windows, several files open at once and the web dashboard. Activation does not need internet; if the licence expires during a recording, the recording is not interrupted and the file stays complete.</span>
         </div>
       </details>
+      <details id="faq-scada">
+        <summary><span data-it>Che differenza c'è tra PlcTraceViewer e PTV SCADA Server?</span><span data-en>What is the difference between PlcTraceViewer and PTV SCADA Server?</span></summary>
+        <div class="a">
+          <span data-it>PlcTraceViewer è il registratore e analizzatore: campiona fino a 1 ms (ogni scan con PTV FastCapture) quando c'è un guasto da capire, e gira come applicazione sul PC del tecnico. PTV SCADA Server è il servizio sempre acceso che legge i PLC tutto l'anno da 50 ms in su, tiene lo storico, gli allarmi e le pagine di impianto per i browser, e può scrivere nel PLC con le protezioni. Sono due prodotti nello stesso setup; lo storico del server si esporta come registrazione .drug che PlcTraceViewer apre. <a href="scada.html">La pagina del server</a>.</span>
+          <span data-en>PlcTraceViewer is the recorder and analyser: it samples down to 1 ms (every scan with PTV FastCapture) when a fault has to be understood, and runs as an application on the engineer's PC. PTV SCADA Server is the always-on service that reads the PLCs all year from 50 ms up, keeps the history, the alarms and the plant pages for the browsers, and can write to the PLC with protections. They are two products in one setup; the server's history exports as a .drug recording that PlcTraceViewer opens. <a href="scada.html">The server's page</a>.</span>
+        </div>
+      </details>
       <details id="faq-internet">
         <summary><span data-it>Serve internet?</span><span data-en>Does it need internet?</span></summary>
         <div class="a">
@@ -1039,8 +1089,8 @@
     <div class="foot-cols">
       <div>
         <a class="brand" href="index.html"><img src="assets/img/ptv-mark-64.png" width="26" height="26" alt=""><span>PlcTraceViewer</span></a>
-        <p data-it>Registratore e analizzatore di segnali per PLC S7, per la messa in servizio e la ricerca guasti.</p>
-        <p data-en>Signal recorder and analyser for S7 PLCs, for commissioning and fault finding.</p>
+        <p data-it>Registratore e analizzatore di segnali per PLC S7, per la messa in servizio e la ricerca guasti; e il suo server sempre acceso.</p>
+        <p data-en>Signal recorder and analyser for S7 PLCs, for commissioning and fault finding; and its always-on server.</p>
       </div>
       <div>
         <h4 data-it>Prodotto</h4><h4 data-en>Product</h4>
@@ -1050,12 +1100,14 @@
           <li><a href="#analisi" data-it>Analisi</a><a href="#analisi" data-en>Analysis</a></li>
           <li><a href="#calcolati" data-it>Segnali calcolati</a><a href="#calcolati" data-en>Computed signals</a></li>
           <li><a href="#edizioni" data-it>Edizioni</a><a href="#edizioni" data-en>Editions</a></li>
+          <li><a href="scada.html">PTV SCADA Server</a></li>
         </ul>
       </div>
       <div>
         <h4 data-it>Documentazione</h4><h4 data-en>Documentation</h4>
         <ul>
           <li><a href="datasheet.html" data-it>Scheda tecnica</a><a href="datasheet.html" data-en>Datasheet</a></li>
+          <li><a href="datasheet-scada.html" data-it>Scheda tecnica del server</a><a href="datasheet-scada.html" data-en>Server datasheet</a></li>
           <li><a href="quickstart.html" data-it>Guida rapida</a><a href="quickstart.html" data-en>Quick start</a></li>
           <li><a href="faq.html">FAQ</a></li>
           <li><a href="#limiti" data-it>Cosa non fa</a><a href="#limiti" data-en>What it does not do</a></li>

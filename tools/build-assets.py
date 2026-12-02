@@ -77,6 +77,33 @@ ART_JOBS = [
     ("art-waterfall", "06-analysis-waterfall.png"),
 ]
 
+# ── PTV SCADA Server (3.0.0, 02/12/2026): the server's own pages, taken of the shipped build serving the test bench's
+# simulated CPU, with Edge headless (D:\App\PLCTrace\_tools\tmp\rel3000\shots.mjs). Same rules: a crop and a resize, nothing
+# else. The Health shot is cut to its first two rows: the licence card shows the machine code of the PC and the log its paths.
+SCADA = r"D:\App\PLCTrace\Screenshot\PTVScada"
+C = lambda n: os.path.join(SCADA, n + ".png")
+SCADA_JOBS = [
+    ("scada-pages",         C("pages-line1"),       None,                   1516),
+    ("scada-pages-light",   C("pages-line1-light"), None,                   1516),
+    ("scada-pages-2",       C("pages-line2"),       None,                   1516),
+    ("scada-help",          C("pages-helpmode"),    None,                   1516),
+    ("scada-editor",        C("editor-gauge"),      None,                   1516),
+    ("scada-editor-button", C("editor-button"),     None,                   1516),
+    ("scada-trends",        C("trends"),            None,                   1516),
+    ("scada-alarms",        C("alarms"),            (0, 0, 1600, 460),      1516),
+    ("scada-tags",          C("tags"),              (0, 0, 1600, 680),      1516),
+    ("scada-health",        C("health"),            (0, 0, 1600, 255),      1516),
+    ("scada-plant",         C("plant"),             (0, 0, 1600, 560),      1516),
+    ("scada-login",         C("login"),             (540, 240, 1060, 760),  480),
+    ("scada-manual",        C("manual"),            None,                   1516),
+]
+# `python tools/build-assets.py --scada` builds only these (the PTV sources are not needed then).
+if "--scada" in sys.argv:
+    JOBS = SCADA_JOBS
+    ART_JOBS = []
+else:
+    JOBS = JOBS + SCADA_JOBS
+
 # These also get a PNG next to the WebP: they are the ones a very old browser
 # would otherwise show as a broken box on the first screen.
 NEED_PNG = {"app-workspace"}

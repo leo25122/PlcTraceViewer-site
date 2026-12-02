@@ -1,20 +1,24 @@
 # PlcTraceViewer — website
 
 The product site for **PlcTraceViewer**, a signal recorder and analyser for Siemens
-S7-300/400/1200/1500 PLCs. Published with GitHub Pages at
+S7-300/400/1200/1500 PLCs, and for **PTV SCADA Server**, its always-on server (from PTV 3.0.0, one setup for both). Published with GitHub Pages at
 <https://leo25122.github.io/PlcTraceViewer-site/>.
 
 ## Structure
 
 ```
 index.html          the product story (hero, workspace, speed, analysis, editions, FAQ)
-datasheet.html      the technical datasheet, DS-PTV-21 — prints as a proper document
+datasheet.html      the technical datasheet of PlcTraceViewer, DS-PTV-21 — prints as a proper document
+scada.html          the product story of PTV SCADA Server (hero, how it works, pages, history, alarms, licence, FAQ)
+datasheet-scada.html  the technical datasheet of the server, DS-PTVS-30
+faq.html            licensing, requirements and procedures, with the server's own group
+EULA.txt, EULA_SCADA.txt, THIRD-PARTY-NOTICES*.txt   the legal texts of the installations, readable before buying
 quickstart.html     from installing to the first recorded file, in ten steps
 404.html            served by GitHub Pages for unknown paths
 assets/css/site.css one stylesheet: design tokens, components, animations
 assets/js/site.js   one script: language, theme, reveals, canvases, lightbox, function wall
 assets/js/functions.js   generated — the 94 expression functions the application accepts
-assets/img/         generated — every screenshot and campaign image the site uses
+assets/img/         generated — every screenshot and campaign image the site uses (scada-*: the server's pages)
 tools/build-assets.py    regenerates assets/img from the original screenshots
 ```
 
@@ -31,7 +35,8 @@ with only one will show in both languages.
 ## Images
 
 `tools/build-assets.py` crops and converts the original screenshots (they live outside this
-repository) into `assets/img`. Two rules are part of the script and must stay:
+repository) into `assets/img`. The server's screenshots (`scada-*`) are taken of the shipped build
+serving the test bench's simulated CPU, with Edge headless, and the same two rules apply. Two rules are part of the script and must stay:
 
 1. **The LOG panel of the Live window is never published.** It is cropped out of every shot.
 2. **Nothing is retouched.** Values, names and timings in the screenshots are the ones the

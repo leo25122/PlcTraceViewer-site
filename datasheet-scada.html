@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PTV SCADA Server · scheda tecnica</title>
+<meta name="description" content="Scheda tecnica di PTV SCADA Server: architettura del servizio, linee S7 e OPC UA, tag, valori dal vivo, pagine ed editor, storico, trend, allarmi, scritture nel PLC, utenti, sicurezza, lingue, licenza, requisiti, limiti e dati tecnici.">
+<meta name="theme-color" content="#071f3c">
+<link rel="canonical" href="https://leo25122.github.io/PlcTraceViewer-site/datasheet-scada.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PTV SCADA Server · datasheet">
+<meta property="og:description" content="Service architecture, S7 and OPC UA lines, tags, live values, pages and editor, history, trends, alarms, writes to the PLC, users, security, languages, licensing, requirements, limitations and technical data.">
+<meta property="og:image" content="https://leo25122.github.io/PlcTraceViewer-site/assets/img/scada-pages.webp">
+<meta property="og:url" content="https://leo25122.github.io/PlcTraceViewer-site/datasheet-scada.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="256x256" href="assets/favicon-256.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=20261202a">
+</head>
+<body data-title-it="PTV SCADA Server · scheda tecnica" data-title-en="PTV SCADA Server · datasheet"
+      data-desc-it="Scheda tecnica di PTV SCADA Server: architettura del servizio, linee S7 e OPC UA, tag, valori dal vivo, pagine ed editor, storico, trend, allarmi, scritture nel PLC, utenti, sicurezza, lingue, licenza, requisiti, limiti e dati tecnici."
+      data-desc-en="PTV SCADA Server datasheet: service architecture, S7 and OPC UA lines, tags, live values, pages and editor, history, trends, alarms, writes to the PLC, users, security, languages, licensing, requirements, limitations and technical data.">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/ptv-mark-64.png" width="26" height="26" alt=""><span>PlcTraceViewer</span><small>3.0.0</small></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="scada.html">SCADA</a>
+      <a href="quickstart.html" data-it>Guida rapida</a><a href="quickstart.html" data-en>Quick start</a>
+      <a href="datasheet.html" data-it>Scheda PlcTraceViewer</a><a href="datasheet.html" data-en>PlcTraceViewer datasheet</a>
+      <a href="datasheet-scada.html" class="here" data-it>Scheda SCADA</a><a href="datasheet-scada.html" class="here" data-en>SCADA datasheet</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Lingua / Language">
+        <button type="button" data-lang-btn="it" aria-pressed="true">IT</button><span>/</span><button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-sm" href="index.html#download"><span data-it>Scarica</span><span data-en>Download</span></a>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false">Menu</button>
+    </div>
+  </div>
+  <div class="menu">
+    <a href="index.html">Home</a>
+    <a href="scada.html">SCADA</a>
+    <a href="quickstart.html" data-it>Guida rapida</a><a href="quickstart.html" data-en>Quick start</a>
+    <a href="datasheet.html" data-it>Scheda tecnica PlcTraceViewer</a><a href="datasheet.html" data-en>PlcTraceViewer datasheet</a>
+    <a href="datasheet-scada.html" data-it>Scheda tecnica SCADA</a><a href="datasheet-scada.html" data-en>SCADA datasheet</a>
+    <a href="faq.html">FAQ</a>
+    <a href="index.html#download" data-it>Scarica</a><a href="index.html#download" data-en>Download</a>
+  </div>
+</header>
+
+<main>
+
+<section class="doc-head">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">PlcTraceViewer</a> / <a href="scada.html">PTV SCADA Server</a> / <b data-it>Scheda tecnica DS-PTVS-30</b><b data-en>Datasheet DS-PTVS-30</b></p>
+    <h1 data-it>PTV SCADA Server: supervisione sempre accesa di PLC S7 e OPC UA, nel browser</h1>
+    <h1 data-en>PTV SCADA Server: always-on supervision of S7 and OPC UA PLCs, in the browser</h1>
+    <p class="lead" data-it>
+      Servizio di Windows che legge i controllori in modo continuo, conserva ogni cambiamento in uno storico controllato e riparabile, valuta gli allarmi, scrive nel PLC con protezioni e serve pagine di impianto, trend e strumenti a qualsiasi browser della rete.
+    </p>
+    <p class="lead" data-en>
+      A Windows service that reads the controllers continuously, keeps every change in a checked and repairable history, evaluates alarms, writes to the PLC with protections and serves plant pages, trends and tools to any browser on the network.
+    </p>
+
+    <table class="doc-meta">
+      <tr><th data-it>Documento</th><th data-en>Document</th><td>DS-PTVS-30</td></tr>
+      <tr><th data-it>Versione del programma</th><th data-en>Program version</th><td>3.0.0 <span style="font-weight:400;color:var(--ink-3)" data-it>(setup PTV 3.0.0)</span><span style="font-weight:400;color:var(--ink-3)" data-en>(PTV 3.0.0 setup)</span></td></tr>
+      <tr><th data-it>Piattaforma</th><th data-en>Platform</th><td><span data-it>Windows 10 / 11, 64 bit, servizio di Windows · pagine in qualsiasi browser recente</span><span data-en>Windows 10 / 11, 64-bit, Windows service · pages in any recent browser</span></td></tr>
+      <tr><th data-it>Controllori</th><th data-en>Controllers</th><td>S7-300 / 400 / 1200 / 1500 · OPC UA</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="doc-body">
+  <div class="wrap">
+    <div class="doc">
+
+      <aside class="toc" data-spy>
+        <h4 data-it>Indice</h4><h4 data-en>Contents</h4>
+        <ol>
+          <li><a href="#panoramica" data-it>Panoramica</a><a href="#panoramica" data-en>Overview</a></li>
+          <li><a href="#architettura" data-it>Architettura</a><a href="#architettura" data-en>Architecture</a></li>
+          <li><a href="#linee" data-it>Linee e tag</a><a href="#linee" data-en>Lines and tags</a></li>
+          <li><a href="#dalvivo" data-it>Valori dal vivo</a><a href="#dalvivo" data-en>Live values</a></li>
+          <li><a href="#pagine" data-it>Pagine ed editor</a><a href="#pagine" data-en>Pages and editor</a></li>
+          <li><a href="#storico" data-it>Storico</a><a href="#storico" data-en>History</a></li>
+          <li><a href="#trend" data-it>Trend ed esportazioni</a><a href="#trend" data-en>Trends and exports</a></li>
+          <li><a href="#allarmi" data-it>Allarmi e avvisi</a><a href="#allarmi" data-en>Alarms and notifications</a></li>
+          <li><a href="#scritture" data-it>Scritture nel PLC</a><a href="#scritture" data-en>Writes to the PLC</a></li>
+          <li><a href="#utenti" data-it>Utenti, ruoli, audit</a><a href="#utenti" data-en>Users, roles, audit</a></li>
+          <li><a href="#sicurezza" data-it>Sicurezza di rete</a><a href="#sicurezza" data-en>Network security</a></li>
+          <li><a href="#lingue" data-it>Lingue e aiuto</a><a href="#lingue" data-en>Languages and help</a></li>
+          <li><a href="#licenza" data-it>Licenza</a><a href="#licenza" data-en>Licensing</a></li>
+          <li><a href="#requisiti" data-it>Requisiti e installazione</a><a href="#requisiti" data-en>Requirements and installation</a></li>
+          <li><a href="#limiti" data-it>Limiti</a><a href="#limiti" data-en>Limitations</a></li>
+          <li><a href="#dati-tecnici" data-it>Dati tecnici</a><a href="#dati-tecnici" data-en>Technical data</a></li>
+        </ol>
+        <p class="print no-print"><a href="#" data-print><span data-it>Stampa o salva in PDF</span><span data-en>Print or save as PDF</span></a></p>
+      </aside>
+
+      <div>
+
+        <!-- 1 ─────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="panoramica">
+          <h2 data-it>1. Panoramica</h2><h2 data-en>1. Overview</h2>
+          <p data-it>
+            PTV SCADA Server è il server sempre acceso della famiglia PTV. Gira come servizio di Windows su un PC della rete di impianto, legge i PLC con un motore proprio (protocollo S7 per indirizzo oppure OPC UA), tiene la tabella dei tag, lo storico, gli allarmi, gli utenti e le pagine, e serve tutto ai browser. È un prodotto distinto da PlcTraceViewer, il registratore e analizzatore di segnali: i due si installano dallo stesso setup e si scambiano i dati tramite file (esportazione dello storico come registrazione .drug).
+          </p>
+          <p data-en>
+            PTV SCADA Server is the always-on server of the PTV family. It runs as a Windows service on a PC of the plant network, reads the PLCs with its own engine (S7 protocol by address, or OPC UA), keeps the tag table, the history, the alarms, the users and the pages, and serves everything to the browsers. It is a product distinct from PlcTraceViewer, the signal recorder and analyser: the two install from the same setup and exchange data through files (export of the history as a .drug recording).
+          </p>
+          <h3 data-it>Utilizzi previsti</h3><h3 data-en>Intended use</h3>
+          <ul data-it>
+            <li><b>Supervisione quotidiana</b>: pagine di impianto con valori, simboli, indicatori e comandi, viste dagli operatori.</li>
+            <li><b>Storico di processo</b>: ogni cambiamento di ogni tag per un anno, con trend, esportazioni CSV e verso PlcTraceViewer.</li>
+            <li><b>Allarmi</b>: regole sui tag con priorità, conferme, storico degli episodi, avvisi via email e webhook.</li>
+            <li><b>Comandi</b>: scrittura di set-point e bit nel PLC con limiti, conferma, due passi e registro.</li>
+          </ul>
+          <ul data-en>
+            <li><b>Daily supervision</b>: plant pages with values, symbols, gauges and commands, seen by the operators.</li>
+            <li><b>Process history</b>: every change of every tag for a year, with trends, CSV exports and exports to PlcTraceViewer.</li>
+            <li><b>Alarms</b>: rules on tags with priorities, acknowledgements, episode history, email and webhook notifications.</li>
+            <li><b>Commands</b>: writing setpoints and bits to the PLC with limits, confirmation, two steps and a register.</li>
+          </ul>
+        </article>
+
+        <!-- 2 ─────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="architettura">
+          <h2 data-it>2. Architettura</h2><h2 data-en>2. Architecture</h2>
+          <table class="spec">
+            <tr>
+              <td data-it>Processo</td><td data-en>Process</td>
+              <td data-it>un servizio di Windows (<span class="mono">PTVScada</span>, «PTV SCADA Server»), avvio automatico, riavvio da solo dopo un arresto (5 s, 10 s, 30 s; il contatore si azzera dopo un giorno). Può girare anche in una finestra per una prova</td>
+              <td data-en>one Windows service (<span class="mono">PTVScada</span>, "PTV SCADA Server"), automatic start, restarts by itself after a crash (5 s, 10 s, 30 s; the counter resets after a day). It can also run in a window for a trial</td>
+            </tr>
+            <tr>
+              <td data-it>Motore di lettura</td><td data-en>Reading engine</td>
+              <td data-it>un thread per linea, supervisionato: una lettura senza risposta è interrotta, la linea si ricollega da sola; dopo 5 s senza una lettura buona i valori della linea perdono la qualità (un valore vecchio non è mai mostrato come buono)</td>
+              <td data-en>one thread per line, supervised: a read without an answer is interrupted, the line reconnects by itself; after 5 s without a good read the line's values lose their quality (an old value is never shown as good)</td>
+            </tr>
+            <tr>
+              <td data-it>Dati</td><td data-en>Data</td>
+              <td data-it><span class="mono">C:\ProgramData\PTVScada</span> (oppure la cartella data con <span class="mono">--data</span>): configurazione in un database SQLite con copie di sicurezza, storico in file propri, certificati, licenza, log. Un solo server per cartella di dati (lock)</td>
+              <td data-en><span class="mono">C:\ProgramData\PTVScada</span> (or the folder given with <span class="mono">--data</span>): configuration in an SQLite database with backups, history in its own files, certificates, licence, log. One server per data folder (lock)</td>
+            </tr>
+            <tr>
+              <td data-it>Pagine web</td><td data-en>Web pages</td>
+              <td data-it>servite dal server stesso sulla porta 8086 (HTTP o HTTPS); un'applicazione a pagina singola in JavaScript puro, senza componenti esterni; canale dal vivo WebSocket; nessuna installazione sui PC client</td>
+              <td data-en>served by the server itself on port 8086 (HTTP or HTTPS); a single-page application in plain JavaScript, no external components; WebSocket live channel; nothing installed on the client PCs</td>
+            </tr>
+            <tr>
+              <td data-it>Log</td><td data-en>Log</td>
+              <td data-it><span class="mono">&lt;dati&gt;\logs\scada.log</span>, scritto da un thread proprio con una coda limitata (le righe fatali sono scritte subito); leggibile anche dalla pagina Salute (manutentori in su)</td>
+              <td data-en><span class="mono">&lt;data&gt;\logs\scada.log</span>, written by its own thread with a bounded queue (fatal lines are written at once); readable from the Health page too (maintainers and above)</td>
+            </tr>
+            <tr>
+              <td data-it>Riga di comando</td><td data-en>Command line</td>
+              <td class="mono">--port N · --data PATH · --bind ADDRESS · --mirror PATH · --https / --http · --read-drug FILE</td>
+            </tr>
+          </table>
+        </article>
+
+        <!-- 3 ─────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="linee">
+          <h2 data-it>3. Linee e tag</h2><h2 data-en>3. Lines and tags</h2>
+          <p data-it>Una linea è un controllore; un tag è un valore letto da quella linea. Linee e tag si creano nella vista Tag (progettisti e amministratori); il server comincia a leggere subito, senza riavvio.</p>
+          <p data-en>A line is one controller; a tag is one value read from that line. Lines and tags are created in the Tags view (designers and administrators); the server starts reading at once, without a restart.</p>
+          <h3 data-it>Linee S7</h3><h3 data-en>S7 lines</h3>
+          <table class="spec">
+            <tr>
+              <td data-it>Controllori</td><td data-en>Controllers</td>
+              <td data-it>S7-300, S7-400, S7-1200, S7-1500 (e PLCSIM Advanced) con il protocollo S7 per indirizzo (PUT/GET) sulla porta 102: indirizzo IP, rack e slot; su S7-1200/1500 serve PUT/GET abilitato e blocchi dati non ottimizzati</td>
+              <td data-en>S7-300, S7-400, S7-1200, S7-1500 (and PLCSIM Advanced) with the S7 protocol by address (PUT/GET) on port 102: IP address, rack and slot; on S7-1200/1500 PUT/GET must be enabled and the data blocks non-optimised</td>
+            </tr>
+            <tr>
+              <td data-it>Indirizzi</td><td data-en>Addresses</td>
+              <td class="mono">DB5.DBD40 · DB5.DBW50 · DB5.DBB3 · DB5.DBX52.0 · MW10 · MD20 · MB0 · M0.1 · IB0 · I0.3 · QB0 · Q1.2</td>
+            </tr>
+            <tr>
+              <td data-it>Tipi</td><td data-en>Types</td>
+              <td class="mono">BOOL · BYTE · WORD · INT · UINT · DWORD · DINT · UDINT · REAL · LREAL · SINT · USINT · LINT · ULINT</td>
+            </tr>
+            <tr>
+              <td data-it>Letture</td><td data-en>Reads</td>
+              <td data-it>i tag dello stesso blocco dati sono letti in una richiesta; ogni tag ha il suo ciclo; una CPU muta è riconosciuta entro 6 s e la linea torna da sola (circa 7 s); un tag su un blocco assente resta senza valore e gli altri continuano</td>
+              <td data-en>the tags of one data block are read in one request; every tag has its own cycle; a silent CPU is recognised within 6 s and the line comes back by itself (about 7 s); a tag on a missing block stays without a value and the others carry on</td>
+            </tr>
+          </table>
+          <h3 data-it>Linee OPC UA</h3><h3 data-en>OPC UA lines</h3>
+          <table class="spec">
+            <tr>
+              <td data-it>Server</td><td data-en>Servers</td>
+              <td data-it>il server OPC UA delle CPU S7-1200/1500 (porta 4840), PLCSIM Advanced o qualunque altro server OPC UA: endpoint <span class="mono">opc.tcp://indirizzo:porta</span>, sicurezza «migliore» (firmata e cifrata) o «nessuna», utente e password quando il server non ammette l'anonimo (conservati protetti sul server)</td>
+              <td data-en>the OPC UA server of S7-1200/1500 CPUs (port 4840), PLCSIM Advanced or any other OPC UA server: endpoint <span class="mono">opc.tcp://address:port</span>, security "best" (signed and encrypted) or "none", user and password when the server does not allow anonymous access (kept protected on the server)</td>
+            </tr>
+            <tr>
+              <td data-it>Certificati</td><td data-en>Certificates</td>
+              <td data-it>il certificato del server OPC UA è mostrato e fidato dall'amministratore di proposito, mai da solo (<span class="mono">pki\trusted</span> nella cartella dei dati); il certificato dello SCADA va fidato sul PLC</td>
+              <td data-en>the OPC UA server's certificate is shown and trusted by the administrator on purpose, never by itself (<span class="mono">pki\trusted</span> in the data folder); the SCADA's certificate has to be trusted on the PLC</td>
+            </tr>
+            <tr>
+              <td data-it>Tag</td><td data-en>Tags</td>
+              <td data-it>node id (<span class="mono">ns=3;s="DB1"."Speed"</span>, <span class="mono">ns=2;i=1001</span>); «Sfoglia il server…» mostra l'albero e aggiunge le variabili spuntate con il tipo giusto; sottoscrizione al ciclo del tag; lettura di controllo ogni 5 s per scoprire un server muto; scritture convertite al tipo del nodo e rilette</td>
+              <td data-en>node ids (<span class="mono">ns=3;s="DB1"."Speed"</span>, <span class="mono">ns=2;i=1001</span>); "Browse the server…" shows the tree and adds the ticked variables with the right type; subscription at the tag's cycle; a keep-alive read every 5 s finds out a silent server; writes converted to the node's type and read back</td>
+            </tr>
+          </table>
+          <h3 data-it>Tag</h3><h3 data-en>Tags</h3>
+          <table class="spec">
+            <tr>
+              <td data-it>Proprietà</td><td data-en>Properties</td>
+              <td data-it>nome, indirizzo o nodo, tipo, ciclo di lettura da 50 ms a 1 ora, unità, scala e offset (<span class="mono">valore = grezzo × scala + offset</span>), banda morta per lo storico (0 = ogni cambiamento), descrizione in ogni lingua installata, scrivibile con minimo, massimo e due passi</td>
+              <td data-en>name, address or node, type, read cycle from 50 ms to 1 hour, unit, scale and offset (<span class="mono">value = raw × scale + offset</span>), deadband for the history (0 = every change), description in every installed language, writable with minimum, maximum and two steps</td>
+            </tr>
+            <tr>
+              <td data-it>Importazione</td><td data-en>Import</td>
+              <td data-it>righe <span class="mono">nome;indirizzo;tipo;ciclo_ms;unità;descrizione</span> incollate da un foglio di calcolo (tab o punto e virgola; virgola per le linee OPC UA); ogni riga rifiutata è elencata con il motivo, le altre sono aggiunte</td>
+              <td data-en>rows <span class="mono">name;address;type;cycle_ms;unit;description</span> pasted from a spreadsheet (tab or semicolon; comma for OPC UA lines); every refused row is listed with its reason, the others are added</td>
+            </tr>
+            <tr>
+              <td data-it>Tag calcolati</td><td data-en>Calculated tags</td>
+              <td data-it>una formula di PTV (175 funzioni: matematica, scalatura, bit e parole, fronti e tempi, filtri, statistiche a finestra) sugli altri tag della linea, al posto dell'indirizzo; calcolata dal server al ciclo del tag e scritta nello storico come ogni tag; una formula non valida è rifiutata con il motivo</td>
+              <td data-en>a PTV formula (175 functions: maths, scaling, bits and words, edges and times, filters, windowed statistics) on the other tags of the line, in place of the address; computed by the server at the tag's cycle and written to the history like any tag; an invalid formula is refused with the reason</td>
+            </tr>
+            <tr>
+              <td data-it>Quantità</td><td data-en>Quantity</td>
+              <td data-it>nessun limite nel programma oltre a quello della licenza; provato con 1 000 tag a 100 ms su una CPU simulata. Il limite vero è il controllore: quanti valori serve al ciclo chiesto; la pagina Salute mostra il tempo di lettura di ogni linea</td>
+              <td data-en>no limit in the program beyond the licence's; tested with 1,000 tags at 100 ms on a simulated CPU. The real limit is the controller: how many values it serves at the requested cycle; the Health page shows each line's read time</td>
+            </tr>
+          </table>
+        </article>
+
+        <!-- 4 ─────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="dalvivo">
+          <h2 data-it>4. Valori dal vivo</h2><h2 data-en>4. Live values</h2>
+          <table class="spec">
+            <tr>
+              <td data-it>Canale dal vivo</td><td data-en>Live channel</td>
+              <td data-it>WebSocket con la sessione del browser; una modifica nel PLC arriva al browser in circa 0,25 s; 50 browser insieme la ricevono entro 0,3 s (banco di prova); al massimo 200 browser collegati insieme; il canale rifiuta chi non ha fatto l'accesso e le pagine di altri siti</td>
+              <td data-en>WebSocket with the browser's session; a change in the PLC reaches the browser in about 0.25 s; 50 browsers together receive it within 0.3 s (test bench); at most 200 browsers connected at once; the channel refuses whoever is not signed in and pages of other sites</td>
+            </tr>
+            <tr>
+              <td data-it>Qualità</td><td data-en>Quality</td>
+              <td data-it>ogni valore porta la sua qualità e l'istante della lettura; senza un valore valido (PLC muto, indirizzo assente) l'oggetto lo mostra tratteggiato, oppure tiene l'ultimo valore attenuato se il progettista lo ha scelto; mai un valore vecchio come buono</td>
+              <td data-en>every value carries its quality and the time of the read; without a valid value (silent PLC, missing address) the object shows it dashed, or keeps the last value faded if the designer chose so; never an old value as good</td>
+            </tr>
+            <tr>
+              <td data-it>Vista Impianto</td><td data-en>Plant view</td>
+              <td data-it>tutte le linee e i tag su una superficie con zoom semantico: da lontano quanti tag sono buoni, più vicino i valori, più vicino ancora la curva recente di ogni tag e il suo indirizzo; ricerca per nome, indirizzo o descrizione; clic su un tag → il suo trend</td>
+              <td data-en>every line and tag on one surface with semantic zoom: far away how many tags are good, closer the values, closer still each tag's recent curve and its address; search by name, address or description; click a tag → its trend</td>
+            </tr>
+          </table>
+        </article>
+
+        <!-- 5 ─────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="pagine">
+          <h2 data-it>5. Pagine ed editor</h2><h2 data-en>5. Pages and editor</h2>
+          <p data-it>Le pagine sono i sinottici disegnati nell'editor del server. Gli operatori vedono la versione pubblicata, scalata alla finestra, viva con i valori del PLC; i progettisti lavorano sulla bozza.</p>
+          <p data-en>Pages are the synoptics drawn in the server's editor. Operators see the published version, scaled to the window, alive with the PLC values; designers work on the draft.</p>
+          <table class="spec">
+            <tr>
+              <td data-it>Oggetti (17 tipi)</td><td data-en>Objects (17 types)</td>
+              <td data-it>testo, valore, rettangolo, ellisse, linea, immagine (PNG, JPEG, GIF, WebP), barra, indicatore, serbatoio, lampada, pulsante, trend, simbolo (pompa, motore, valvola, ventola, riscaldatore, nastro, sensore), orologio, testo di stato, tabella (fino a 40 tag), lista allarmi</td>
+              <td data-en>text, value, rectangle, ellipse, line, image (PNG, JPEG, GIF, WebP), bar, gauge, tank, lamp, button, trend, symbol (pump, motor, valve, fan, heater, conveyor, sensor), clock, state text, table (up to 40 tags), alarm list</td>
+            </tr>
+            <tr>
+              <td data-it>Proprietà (106)</td><td data-en>Properties (106)</td>
+              <td data-it>per gruppi: identità, geometria, proprie del tipo, aspetto, collegamento (tag, comportamento senza valore, minimo e massimo), formato per lingua (unità, decimali, prefisso, suffisso, testi ON/OFF, fattore), dinamica (fasce di colore con lampeggio e testo, regole di visibilità e abilitazione, rotazione e livello da un tag), interazione (azioni al clic, doppio clic e pressione lunga; «quando diventa vero → fai»; conferma; cursore; suggerimento), permessi (chi vede, chi usa, cosa succede altrimenti), storico (tag del trend, durata), script, aiuto</td>
+              <td data-en>by group: identity, geometry, the type's own, appearance, binding (tag, behaviour without a value, minimum and maximum), format per language (unit, decimals, prefix, suffix, ON/OFF texts, factor), dynamics (colour bands with blink and text, rules for visibility and enabling, rotation and level from a tag), interaction (actions on click, double click and long press; "when this becomes true → do"; confirmation; cursor; tooltip), permissions (who sees, who uses, what happens otherwise), history (trend tags, span), script, help</td>
+            </tr>
+            <tr>
+              <td data-it>Azioni</td><td data-en>Actions</td>
+              <td class="mono">page · back · write · input · inc · toggle · layer (show / hide / toggle) · trend · url · script</td>
+            </tr>
+            <tr>
+              <td data-it>Livelli e gruppi</td><td data-en>Layers and groups</td>
+              <td data-it>fino a 32 livelli per pagina, con nome per lingua, visibile, bloccato, ruolo minimo che lo vede; gruppi; selezione multipla con proprietà «miste»; copia e incolla dello stile; sostituzione di un tag nella selezione</td>
+              <td data-en>up to 32 layers per page, named per language, visible, locked, minimum role that sees it; groups; multi-selection with "mixed" properties; style copy and paste; tag replacement across the selection</td>
+            </tr>
+            <tr>
+              <td data-it>Versioni</td><td data-en>Versions</td>
+              <td data-it>ogni salvataggio è una versione con ora e autore; un salvataggio su una versione vecchia è rifiutato (409), mai sovrascritto; ogni versione si ripristina come nuova bozza; «Pubblica» rende una versione quella che tutti vedono; una pagina pubblicata compare da sola su ogni browser</td>
+              <td data-en>every save is a version with time and author; a save on a stale version is refused (409), never overwritten; any version is restored as a new draft; "Publish" makes a version the one everybody sees; a published page appears by itself on every browser</td>
+            </tr>
+            <tr>
+              <td data-it>Libreria e copie</td><td data-en>Library and copies</td>
+              <td data-it>simboli del server (una selezione con tutte le proprietà, nome per lingua) da mettere su qualunque pagina; copia della pagina per un'altra linea con i tag ricollegati per nome; esportazione e importazione in JSON, controllate prima del salvataggio</td>
+              <td data-en>server symbols (a selection with every property, named per language) to place on any page; page copy for another line with the tags re-bound by name; export and import as JSON, checked before saving</td>
+            </tr>
+            <tr>
+              <td data-it>Script</td><td data-en>Scripts</td>
+              <td data-it>JavaScript eseguito in una sandbox (iframe senza accesso alla sessione, ai cookie e alle altre pagine), al clic o al cambio di valore; vede solo <span class="mono">scada.read, write, toggle, page, trend, log</span>; ciò che chiede passa dalle stesse conferme e dagli stessi limiti di un clic</td>
+              <td data-en>JavaScript run in a sandbox (an iframe with no access to the session, the cookies or the other pages), on click or on a value change; it sees only <span class="mono">scada.read, write, toggle, page, trend, log</span>; what it asks for goes through the same confirmations and limits as a click</td>
+            </tr>
+            <tr>
+              <td data-it>Limiti</td><td data-en>Limits</td>
+              <td data-it>5 000 oggetti per pagina; un trend di pagina fino a 8 tag; una tabella fino a 40 tag; una lista allarmi fino a 100 righe; immagini incorporate fino a circa 1 MB</td>
+              <td data-en>5,000 objects per page; a page trend up to 8 tags; a table up to 40 tags; an alarm list up to 100 rows; embedded images up to about 1 MB</td>
+            </tr>
+          </table>
+        </article>
+
+        <!-- 6 ─────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="storico">
+          <h2 data-it>6. Storico</h2><h2 data-en>6. History</h2>
+          <p data-it>Lo storico è pensato per non perdere mai un punto e per non mostrare mai un valore sbagliato. Il formato è proprio del server e documentato; i dati si esportano in ogni momento.</p>
+          <p data-en>The history is designed never to lose a point and never to show a wrong value. The format is the server's own and documented; the data exports at any time.</p>
+          <table class="spec">
+            <tr>
+              <td data-it>Cosa si conserva</td><td data-en>What is kept</td>
+              <td data-it>ogni cambiamento di ogni tag oltre la sua banda morta, con l'istante della lettura e la qualità; la perdita di qualità e il ritorno sono eventi dello storico</td>
+              <td data-en>every change of every tag beyond its deadband, with the time of the read and the quality; the loss of quality and its return are history events</td>
+            </tr>
+            <tr>
+              <td data-it>Scrittura</td><td data-en>Writing</td>
+              <td data-it>journal con record da 24 byte controllati, scritto nella cartella principale e nella seconda copia insieme, forzato su disco ogni secondo; se un disco non risponde (5 s per scrittura) l'altro continua; se nessuno risponde i punti aspettano in memoria, fino a 2 000 000, e la copia rimasta indietro si rimette in pari da sola</td>
+              <td data-en>a journal of checked 24-byte records, written to the main folder and the second copy together, forced to disk every second; if one disk does not answer (5 s per write) the other goes on; if neither answers the points wait in memory, up to 2,000,000, and the copy left behind catches up by itself</td>
+            </tr>
+            <tr>
+              <td data-it>Segmenti</td><td data-en>Segments</td>
+              <td data-it>ogni ora diventa un segmento per tag con indice e riassunti (blocchi da 16 KB con controllo, intestazione e indice in doppia copia, un blocco di parità ogni 16); il passaggio è ripetibile da qualunque punto venga interrotto, senza perdere né raddoppiare nulla</td>
+              <td data-en>every hour becomes a per-tag segment with an index and summaries (16 KB blocks with a check, header and index in two copies, one parity block every 16); the step can be resumed from any point it is interrupted at, losing or doubling nothing</td>
+            </tr>
+            <tr>
+              <td data-it>Riparazione</td><td data-en>Repair</td>
+              <td data-it>all'avvio, su richiesta e ogni giorno (rilettura completa a 40 MB/s): un blocco rovinato è ricostruito dalla parità o dalla seconda copia, un file mancante è rimesso dall'altra copia, un file sostituito va in quarantena per 90 giorni; ciò che non si può riparare è elencato nella pagina Salute e non è mai mostrato come valore</td>
+              <td data-en>at start, on request and once a day (full read-back at 40 MB/s): a damaged block is rebuilt from parity or from the second copy, a missing file is put back from the other copy, a replaced file goes to quarantine for 90 days; what cannot be repaired is listed on the Health page and never shown as a value</td>
+            </tr>
+            <tr>
+              <td data-it>Seconda copia</td><td data-en>Second copy</td>
+              <td data-it>una cartella su un altro disco o una condivisione di rete (Salute → Cambia…, amministratori; vale dal riavvio); ogni punto e ogni copia della configurazione vanno in entrambe</td>
+              <td data-en>a folder on another disk or a network share (Health → Change…, administrators; applies from the restart); every point and every configuration backup goes to both</td>
+            </tr>
+            <tr>
+              <td data-it>Conservazione</td><td data-en>Retention</td>
+              <td data-it>365 giorni; sotto 2 GB liberi su un disco se ne vanno i giorni più vecchi, su entrambe le copie; i giorni oltre la conservazione sono eliminati</td>
+              <td data-en>365 days; under 2 GB free on a disk the oldest days go, on both copies; days beyond the retention are deleted</td>
+            </tr>
+            <tr>
+              <td data-it>Configurazione</td><td data-en>Configuration</td>
+              <td data-it>database controllato a ogni avvio (<span class="mono">quick_check</span>) e rimesso dall'ultima copia buona se rovinato; copie dopo ogni modifica e ogni giorno; migrazione automatica dello schema agli aggiornamenti</td>
+              <td data-en>database checked at every start (<span class="mono">quick_check</span>) and restored from the newest good backup if damaged; backups after every change and every day; automatic schema migration on updates</td>
+            </tr>
+            <tr>
+              <td data-it>Prove</td><td data-en>Tests</td>
+              <td data-it>88 prove distruttive (file rovinati in ogni parte, cancellati, tagliati, orologio indietro, copie bloccate, disco quasi pieno, configurazione rovinata); processo ucciso in 12 punti e scrittore ucciso 8 volte a caso senza un punto perso o doppio; un anno simulato di 13,1 milioni di punti riletto uguale al bit; prove lunghe con 1 000 tag a 100 ms con memoria, handle e thread piatti e 0 punti scartati</td>
+              <td data-en>88 destructive tests (files damaged in every part, deleted, truncated, clock set back, copies blocked, disk nearly full, damaged configuration); process killed at 12 points and writer killed 8 times at random without a point lost or doubled; a simulated year of 13.1 million points read back bit-identical; long tests with 1,000 tags at 100 ms with flat memory, handles and threads and 0 points dropped</td>
+            </tr>
+          </table>
+        </article>
+
+        <!-- 7 ─────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="trend">
+          <h2 data-it>7. Trend ed esportazioni</h2><h2 data-en>7. Trends and exports</h2>
+          <table class="spec">
+            <tr>
+              <td data-it>Vista Trend</td><td data-en>Trends view</td>
+              <td data-it>fino a 8 tag su un grafico, da 10 minuti a 7 giorni fino ad adesso, «segui dal vivo», cursore che legge ogni traccia, bit su corsie sottili; i periodi lunghi sono ridotti tenendo il minimo e il massimo veri dei punti grezzi</td>
+              <td data-en>up to 8 tags on one chart, from 10 minutes to 7 days up to now, "follow live", a cursor reading every trace, bits on thin lanes; long spans are reduced keeping the true minimum and maximum of the raw points</td>
+            </tr>
+            <tr>
+              <td data-it>Esportazione CSV</td><td data-en>CSV export</td>
+              <td data-it>ogni punto registrato dei tag sul grafico nel tempo mostrato, mai ridotto: <span class="mono">time_local;time_utc;tag;value;quality</span>, fino a 5 milioni di righe per esportazione; virgola decimale nelle pagine italiane; REAL scritti con le cifre del PLC</td>
+              <td data-en>every recorded point of the tags on the chart over the time shown, never reduced: <span class="mono">time_local;time_utc;tag;value;quality</span>, up to 5 million rows per export; decimal comma on Italian pages; REAL written with the PLC's digits</td>
+            </tr>
+            <tr>
+              <td data-it>Esportazione per PTV</td><td data-en>Export for PTV</td>
+              <td data-it>una registrazione .drug (formato DRG4 di PlcTraceViewer, scritta con il suo stesso codice): ogni tag è un canale su una griglia del ciclo più piccolo (o <span class="mono">rate=ms</span>, da 10 ms a 60 s), con l'ultimo valore noto a quell'istante e nulla dove il tag non aveva un valore valido; fino a 50 milioni di valori e 500 canali per file; PlcTraceViewer la apre anche nella versione Free</td>
+              <td data-en>a .drug recording (PlcTraceViewer's DRG4 format, written with its own code): every tag is a channel on a grid of the smallest cycle (or <span class="mono">rate=ms</span>, from 10 ms to 60 s), holding the last value known at that instant and nothing where the tag had no valid value; up to 50 million values and 500 channels per file; PlcTraceViewer opens it in the Free version too</td>
+            </tr>
+            <tr>
+              <td data-it>Altre esportazioni</td><td data-en>Other exports</td>
+              <td data-it>storico degli allarmi in CSV; pagine in JSON; certificato del server</td>
+              <td data-en>alarm history as CSV; pages as JSON; the server's certificate</td>
+            </tr>
+          </table>
+        </article>
+
+        <!-- 8 ─────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="allarmi">
+          <h2 data-it>8. Allarmi e avvisi</h2><h2 data-en>8. Alarms and notifications</h2>
+          <table class="spec">
+            <tr>
+              <td data-it>Definizione</td><td data-en>Definition</td>
+              <td data-it>una regola su un tag: maggiore, maggiore o uguale, minore, minore o uguale, uguale, diverso, fra due valori, bit a uno, nessun valore valido; isteresi; ritardo; priorità 1–4 (informazione, avviso, allarme, critico); testo per lingua; gruppo; conferma richiesta; fuori servizio</td>
+              <td data-en>a rule on a tag: greater, greater or equal, less, less or equal, equal, different, between two values, a bit set, no valid value; hysteresis; delay; priority 1–4 (information, warning, alarm, critical); text per language; group; acknowledgement required; out of service</td>
+            </tr>
+            <tr>
+              <td data-it>Vita di un allarme</td><td data-en>Life of an alarm</td>
+              <td data-it>in attesa → attivo (dopo il ritardo) → confermato (con commento) → rientrato (oltre l'isteresi); una nuova salita dopo il rientro è un nuovo episodio; un tag senza valore valido non muove nulla, salvo la regola «nessun valore valido»; gli allarmi attivi allo stop sono ripresi all'avvio</td>
+              <td data-en>pending → active (after the delay) → acknowledged (with a comment) → cleared (past the hysteresis); a new rise after a clear is a new episode; a tag without a valid value moves nothing, except the "no valid value" rule; alarms active at stop are taken back at start</td>
+            </tr>
+            <tr>
+              <td data-it>Tempesta</td><td data-en>Storm</td>
+              <td data-it>oltre 30 salite al minuto su una linea gli episodi sono contati, non scritti uno per uno, fino alla fine del minuto</td>
+              <td data-en>over 30 rises a minute on one line the episodes are counted, not written one by one, until the minute ends</td>
+            </tr>
+            <tr>
+              <td data-it>Storico</td><td data-en>History</td>
+              <td data-it>una riga per episodio scritta dal server: inizio, fine, conferma (chi, quando, commento), valore all'inizio; gli ultimi 200 000 episodi; filtri per periodo e priorità; esportazione CSV; ogni conferma anche nell'audit</td>
+              <td data-en>one row per episode written by the server: start, end, acknowledgement (who, when, comment), value at the start; the newest 200,000 episodes; filters by period and priority; CSV export; every acknowledgement in the audit too</td>
+            </tr>
+            <tr>
+              <td data-it>Dove si vedono</td><td data-en>Where they show</td>
+              <td data-it>banner nella barra (attivi, da confermare, colore della priorità più alta), vista Allarmi (conferma singola o di tutti, suono per browser, storico, definizioni), oggetto lista allarmi nelle pagine, apertura automatica di una pagina su un bit di allarme</td>
+              <td data-en>banner in the top bar (active, to acknowledge, colour of the highest priority), Alarms view (single or all acknowledge, per-browser sound, history, definitions), alarm list object on the pages, automatic opening of a page on an alarm bit</td>
+            </tr>
+            <tr>
+              <td>Webhook</td>
+              <td data-it>ogni evento (salita, rientro, conferma) dalla priorità scelta come POST JSON (nome, testo, priorità, gruppo, tag, valore, ora, chi) a un indirizzo impostato in Salute; al massimo 60 al minuto; un invio fallito è ritentato tre volte e poi contato</td>
+              <td data-en>every event (raised, cleared, acknowledged) from the chosen priority as a JSON POST (name, text, priority, group, tag, value, time, who) to an address set in Health; at most 60 a minute; a failed post is retried three times and then counted</td>
+            </tr>
+            <tr>
+              <td>Email</td>
+              <td data-it>client SMTP del server (STARTTLS, TLS dall'inizio o nessuno), account, mittente, destinatari, priorità minima ed eventi; messaggio di prova; al massimo 3 messaggi al minuto, poi un messaggio aggregato; tentativi a 10, 30 e 60 s; password conservata protetta (DPAPI)</td>
+              <td data-en>the server's own SMTP client (STARTTLS, TLS from the start or none), account, sender, recipients, minimum priority and events; test message; at most 3 messages a minute, then one aggregated message; attempts at 10, 30 and 60 s; password kept protected (DPAPI)</td>
+            </tr>
+          </table>
+        </article>
+
+        <!-- 9 ─────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="scritture">
+          <h2 data-it>9. Scritture nel PLC</h2><h2 data-en>9. Writes to the PLC</h2>
+          <table class="spec">
+            <tr>
+              <td data-it>Quando è permessa</td><td data-en>When it is allowed</td>
+              <td data-it>solo per un tag che il progettista ha segnato scrivibile (mai un tag calcolato), entro il suo minimo e massimo, da un utente con ruolo Operatore o superiore, dopo la conferma del pulsante; il server ricontrolla tutto</td>
+              <td data-en>only for a tag the designer marked writable (never a calculated tag), within its minimum and maximum, by a user with the Operator role or above, after the button's confirmation; the server checks everything again</td>
+            </tr>
+            <tr>
+              <td data-it>Due passi</td><td data-en>Two steps</td>
+              <td data-it>un tag può richiedere arma → conferma entro 20 s, dallo stesso utente e con lo stesso valore; una conferma tardiva o diversa è rifiutata e il PLC resta com'era</td>
+              <td data-en>a tag can require arm → confirm within 20 s, by the same user with the same value; a late or different confirmation is refused and the PLC stays as it was</td>
+            </tr>
+            <tr>
+              <td data-it>Esecuzione</td><td data-en>Execution</td>
+              <td data-it>dal thread della linea, confermata dalla CPU (S7 «write var»; OPC UA con il tipo del nodo), tag riletto subito; una scrittura non eseguita entro 4 s è ritirata e dichiarata tale (se era già partita verso la CPU il server aspetta ancora fino a 10 s e riferisce «fatta dopo i 4 s»)</td>
+              <td data-en>by the line's thread, confirmed by the CPU (S7 "write var"; OPC UA with the node's type), tag read back at once; a write not done within 4 s is withdrawn and said so (if it had already left for the CPU the server waits up to 10 s more and reports "done after the 4 s")</td>
+            </tr>
+            <tr>
+              <td data-it>Registro</td><td data-en>Register</td>
+              <td data-it>ogni tentativo, accettato o rifiutato, in un registro in sola aggiunta (utente, ora, tag, valore, esito; vista Registro per manutentori in su) e nell'audit</td>
+              <td data-en>every attempt, accepted or refused, in an append-only register (user, time, tag, value, outcome; Register view for maintainers and above) and in the audit</td>
+            </tr>
+          </table>
+          <div class="note warn">
+            <b data-it>Non è un sistema di sicurezza.</b><b data-en>Not a safety system.</b>
+            <span data-it> Il software non è certificato per funzioni di sicurezza: il PLC, il suo programma di sicurezza e le protezioni proprie dell'impianto restano gli unici responsabili della sicurezza di macchine e persone. Il licenziatario decide quali tag possono essere scritti, da chi e con quali limiti (EULA, clausola 5).</span>
+            <span data-en> The software is not certified for safety functions: the PLC, its safety program and the plant's own protections remain solely responsible for the safety of machines and people. The licensee decides which tags may be written, by whom and with which limits (EULA, clause 5).</span>
+          </div>
+        </article>
+
+        <!-- 10 ────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="utenti">
+          <h2 data-it>10. Utenti, ruoli, audit</h2><h2 data-en>10. Users, roles, audit</h2>
+          <table class="spec">
+            <tr>
+              <td data-it>Ruoli</td><td data-en>Roles</td>
+              <td data-it><b>Visualizzatore</b> guarda tutto, non cambia nulla · <b>Operatore</b> usa i pulsanti delle pagine (scrive i tag permessi, conferma gli allarmi) · <b>Manutentore</b> legge anche il log del server e il registro delle scritture · <b>Progettista</b> modifica linee, tag, pagine e allarmi · <b>Amministratore</b> tutto, utenti e impostazioni compresi</td>
+              <td data-en><b>Viewer</b> looks at everything, changes nothing · <b>Operator</b> uses the pages' buttons (writes allowed tags, acknowledges alarms) · <b>Maintainer</b> also reads the server log and the write register · <b>Designer</b> edits lines, tags, pages and alarms · <b>Administrator</b> everything, users and settings included</td>
+            </tr>
+            <tr>
+              <td data-it>Account</td><td data-en>Accounts</td>
+              <td data-it>nome, password di almeno 8 caratteri (conservata con PBKDF2, 200 000 iterazioni), ruolo, lingua; un utente disattivato o con la password cambiata è disconnesso all'istante; il primo avvio crea l'amministratore</td>
+              <td data-en>name, a password of at least 8 characters (kept with PBKDF2, 200,000 iterations), role, language; a disabled user or one whose password was changed is signed out at once; the first start creates the administrator</td>
+            </tr>
+            <tr>
+              <td data-it>Accessi</td><td data-en>Sign-ins</td>
+              <td data-it>5 password sbagliate al minuto su un nome dallo stesso indirizzo fermano quel nome per un minuto; 30 al minuto da un indirizzo fermano l'indirizzo; sessione di 12 ore dall'ultimo uso, rinnovata a ogni richiesta (cookie HttpOnly, SameSite strict, Secure in HTTPS)</td>
+              <td data-en>5 wrong passwords a minute on one name from the same address stop that name for a minute; 30 a minute from one address stop the address; session of 12 hours from the last use, renewed at every request (HttpOnly cookie, SameSite strict, Secure on HTTPS)</td>
+            </tr>
+            <tr>
+              <td data-it>Audit</td><td data-en>Audit</td>
+              <td data-it>accessi riusciti e falliti, ogni modifica a linee, tag, utenti, pagine, allarmi e impostazioni, esportazioni, conferme, scritture, licenza; le ultime 100 000 voci; vista Audit per gli amministratori</td>
+              <td data-en>successful and failed sign-ins, every change to lines, tags, users, pages, alarms and settings, exports, acknowledgements, writes, licence; the newest 100,000 entries; Audit view for administrators</td>
+            </tr>
+          </table>
+        </article>
+
+        <!-- 11 ────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="sicurezza">
+          <h2 data-it>11. Sicurezza di rete</h2><h2 data-en>11. Network security</h2>
+          <table class="spec">
+            <tr>
+              <td>HTTPS</td>
+              <td data-it>acceso dal primo avvio quando il servizio è installato dal setup; certificato creato dal server per questo PC (nomi e indirizzi IP, 5 anni, rinnovato da solo un mese prima della scadenza) oppure certificato proprio (.pfx con chiave privata, password protetta con DPAPI); «Scarica il certificato» per installarlo come attendibile sui PC operatore; modalità e certificato valgono dal riavvio successivo (<span class="mono">tls.json</span>)</td>
+              <td data-en>on from the first start when the service is installed by the setup; certificate made by the server for this PC (names and IP addresses, 5 years, renewed by itself a month before expiry) or your own (.pfx with private key, password protected with DPAPI); "Download the certificate" to install it as trusted on the operator PCs; mode and certificate apply from the next start (<span class="mono">tls.json</span>)</td>
+            </tr>
+            <tr>
+              <td data-it>Porte</td><td data-en>Ports</td>
+              <td data-it>8086 TCP in ingresso per i browser (il setup aggiunge la regola del firewall di Windows per le reti private e di dominio); 102 TCP in uscita verso le CPU S7; 4840 TCP (o la porta dell'endpoint) in uscita verso i server OPC UA; in uscita verso il server di posta e il webhook, solo se impostati</td>
+              <td data-en>8086 TCP inbound for the browsers (the setup adds the Windows firewall rule for private and domain networks); 102 TCP outbound to the S7 CPUs; 4840 TCP (or the endpoint's port) outbound to the OPC UA servers; outbound to the mail server and the webhook, only if set</td>
+            </tr>
+            <tr>
+              <td data-it>Browser</td><td data-en>Browsers</td>
+              <td data-it>cookie di sessione HttpOnly e stretti al sito; il canale dal vivo controlla l'origine della pagina; gli script delle pagine girano in una sandbox senza accesso alla sessione; nessun componente scaricato da internet</td>
+              <td data-en>HttpOnly session cookies strict to the site; the live channel checks the page's origin; page scripts run in a sandbox with no access to the session; no component downloaded from the internet</td>
+            </tr>
+            <tr>
+              <td data-it>Rete</td><td data-en>Network</td>
+              <td data-it>progettato per la rete di impianto; da fuori si entra con una VPN; non esporre mai il server a internet; nessun servizio cloud e nessun accesso remoto del fornitore</td>
+              <td data-en>designed for the plant network; from outside you come in through a VPN; never expose the server to the internet; no cloud service and no remote access by the supplier</td>
+            </tr>
+          </table>
+        </article>
+
+        <!-- 12 ────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="lingue">
+          <h2 data-it>12. Lingue e aiuto</h2><h2 data-en>12. Languages and help</h2>
+          <table class="spec">
+            <tr>
+              <td data-it>Lingue</td><td data-en>Languages</td>
+              <td data-it>inglese e italiano forniti; ogni testo viene da un pacchetto JSON (interfaccia, spiegazioni, messaggi del server, manuale); lingua per utente e lingua predefinita del server; un pacchetto del cliente in <span class="mono">&lt;dati&gt;\i18n\&lt;codice&gt;.json</span> aggiunge una lingua o corregge testi, è riletto quando cambia e sopravvive agli aggiornamenti; i testi dei progettisti (descrizioni, etichette, testi degli allarmi, aiuto degli oggetti, nomi di pagine e livelli) si scrivono in ogni lingua installata</td>
+              <td data-en>English and Italian shipped; every text comes from a JSON pack (interface, explanations, server messages, manual); language per user and server default; a customer pack in <span class="mono">&lt;data&gt;\i18n\&lt;code&gt;.json</span> adds a language or corrects texts, is read again when it changes and survives updates; designers' texts (descriptions, labels, alarm texts, object help, page and layer names) are entered in every installed language</td>
+            </tr>
+            <tr>
+              <td data-it>Modalità aiuto</td><td data-en>Help mode</td>
+              <td data-it>pulsante ? o F1: puntare un comando mostra cosa fa, cliccarlo mostra invece di eseguire; 364 spiegazioni, controllate dalla prova automatica a ogni versione (un comando senza spiegazione fa fallire la prova)</td>
+              <td data-en>? button or F1: pointing at a control shows what it does, clicking it shows instead of acting; 364 explanations, checked by the automatic test at every version (a control without an explanation fails the test)</td>
+            </tr>
+            <tr>
+              <td data-it>Manuale</td><td data-en>Manual</td>
+              <td data-it>servito dal server (pulsante Manuale, Maiusc+F1, voce del menu Start): 14 capitoli in inglese e italiano, tre scritti dal programma (ogni comando, ogni oggetto con le proprietà, azioni e regole), ricerca in tutto il manuale, stampa, apertura sul capitolo della vista in uso</td>
+              <td data-en>served by the server (Manual button, Shift+F1, Start menu entry): 14 chapters in English and Italian, three written by the program (every control, every object with its properties, actions and rules), search across the whole manual, print, opens on the chapter of the current view</td>
+            </tr>
+          </table>
+        </article>
+
+        <!-- 13 ────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="licenza">
+          <h2 data-it>13. Licenza</h2><h2 data-en>13. Licensing</h2>
+          <table class="spec">
+            <tr>
+              <td data-it>Valutazione</td><td data-en>Evaluation</td>
+              <td data-it>30 giorni dal primo avvio con ogni funzione e senza limite di tag; i giorni rimasti sono in Salute → Licenza e nel log</td>
+              <td data-en>30 days from the first start with every function and no tag limit; the days left are in Health → Licence and in the log</td>
+            </tr>
+            <tr>
+              <td data-it>Licenza</td><td data-en>Licence</td>
+              <td data-it>un file di licenza .ptvlic della famiglia PTV con edizione SCADA, legato al codice macchina del server (lo stesso della finestra About di PlcTraceViewer) e a un numero di tag, a tempo o senza scadenza; si incolla in Salute → Licenza → Enter a licence… (amministratori), controllata su firma, codice macchina, edizione e date, valida subito; i browser collegati non contano</td>
+              <td data-en>a .ptvlic licence file of the PTV family with the SCADA edition, bound to the server's machine code (the same as PlcTraceViewer's About window) and to a number of tags, time-limited or perpetual; pasted in Health → Licence → Enter a licence… (administrators), checked for signature, machine code, edition and dates, valid at once; the connected browsers do not count</td>
+            </tr>
+            <tr>
+              <td data-it>Numero di tag</td><td data-en>Tag count</td>
+              <td data-it>oltre il numero concesso i primi tag leggono e gli altri restano senza valore; aggiungere tag è rifiutato con il numero permesso; tagli di esempio 250, 1 000, 5 000, illimitato (prezzi e durata si concordano con la richiesta)</td>
+              <td data-en>over the number granted the first tags read and the others stay without a value; adding tags is refused with the number allowed; example tiers 250, 1,000, 5,000, unlimited (prices and term agreed with the request)</td>
+            </tr>
+            <tr>
+              <td data-it>Alla fine</td><td data-en>At the end</td>
+              <td data-it>finita la valutazione o la licenza si fermano la lettura dei PLC e le scritture; storico, trend, esportazioni, storico degli allarmi, pagine e manuale continuano a funzionare: i dati restano del cliente ed esportabili (EULA, clausola 3)</td>
+              <td data-en>when the evaluation or the licence ends, the reading of the PLCs and the writes stop; history, trends, exports, alarm history, pages and manual keep working: the data stays the customer's and exportable (EULA, clause 3)</td>
+            </tr>
+            <tr>
+              <td data-it>Internet</td><td data-en>Internet</td>
+              <td data-it>non serve né per la valutazione né per la licenza</td>
+              <td data-en>needed neither for the evaluation nor for the licence</td>
+            </tr>
+          </table>
+          <p data-it>Testi legali: <a href="EULA_SCADA.txt">EULA di PTV SCADA Server</a> (italiano e inglese) e <a href="THIRD-PARTY-NOTICES-SCADA.txt">componenti di terze parti</a>, gli stessi file dell'installazione.</p>
+          <p data-en>Legal texts: <a href="EULA_SCADA.txt">PTV SCADA Server EULA</a> (Italian and English) and <a href="THIRD-PARTY-NOTICES-SCADA.txt">third-party components</a>, the same files as the installation.</p>
+        </article>
+
+        <!-- 14 ────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="requisiti">
+          <h2 data-it>14. Requisiti e installazione</h2><h2 data-en>14. Requirements and installation</h2>
+          <table class="spec">
+            <tr>
+              <td data-it>PC server</td><td data-en>Server PC</td>
+              <td data-it>Windows 10 o 11 a 64 bit (anche una VM); il runtime .NET è incluso nel setup; accesso IP alle CPU; spazio disco per lo storico (dipende dai tag e dai loro cambiamenti; il server si ferma da solo sotto 2 GB liberi togliendo i giorni più vecchi). Nel banco di prova il server usa circa 120 MB di memoria con 1 000 tag a 100 ms e un browser collegato</td>
+              <td data-en>64-bit Windows 10 or 11 (a VM too); the .NET runtime is included in the setup; IP access to the CPUs; disk space for the history (it depends on the tags and their changes; the server trims the oldest days by itself under 2 GB free). On the test bench the server uses about 120 MB of memory with 1,000 tags at 100 ms and one browser connected</td>
+            </tr>
+            <tr>
+              <td data-it>PC operatore</td><td data-en>Operator PC</td>
+              <td data-it>un browser recente (Edge, Chrome, Firefox) che raggiunge la porta 8086 del server; nessuna installazione; il certificato del server installato come attendibile toglie l'avviso di HTTPS</td>
+              <td data-en>a recent browser (Edge, Chrome, Firefox) that reaches the server's port 8086; nothing to install; the server's certificate installed as trusted removes the HTTPS warning</td>
+            </tr>
+            <tr>
+              <td>Setup</td>
+              <td data-it><span class="mono">PTV_Setup_v3.0.0.exe</span> (un solo file per PlcTraceViewer 2.1.18 e PTV SCADA Server 3.0.0; si scelgono i componenti): il server si installa per utente o in Programmi, con l'opzione «Install and start the Windows service» (diritti di amministratore chiesti una volta: registra il servizio, lo avvia, apre la porta 8086 nel firewall). Senza l'opzione, Start → PTV SCADA Server → Install the service la fa dopo. Installazione silenziosa per l'IT: <span class="mono">PTV_Setup_v3.0.0.exe /VERYSILENT /COMPONENTS=scada /TASKS=service</span></td>
+              <td data-en><span class="mono">PTV_Setup_v3.0.0.exe</span> (one file for PlcTraceViewer 2.1.18 and PTV SCADA Server 3.0.0; you choose the components): the server installs per user or in Program Files, with the option "Install and start the Windows service" (administrator rights asked once: registers the service, starts it, opens port 8086 in the firewall). Without the option, Start → PTV SCADA Server → Install the service does it later. Silent installation for IT: <span class="mono">PTV_Setup_v3.0.0.exe /VERYSILENT /COMPONENTS=scada /TASKS=service</span></td>
+            </tr>
+            <tr>
+              <td data-it>Primo avvio</td><td data-en>First start</td>
+              <td data-it><span class="mono">https://localhost:8086</span>: creazione dell'amministratore, poi linee, tag, pagine, allarmi, utenti; HTTPS acceso con il certificato del server</td>
+              <td data-en><span class="mono">https://localhost:8086</span>: creation of the administrator, then lines, tags, pages, alarms, users; HTTPS on with the server's certificate</td>
+            </tr>
+            <tr>
+              <td data-it>Aggiornamento</td><td data-en>Update</td>
+              <td data-it>si avvia il setup nuovo sopra l'installazione: il servizio è fermato (autorizzazione di Windows), i file sostituiti, il servizio riavviato; configurazione, storico, certificati e licenza restano; lo schema del database è migrato da solo</td>
+              <td data-en>run the new setup over the installation: the service is stopped (Windows permission), the files replaced, the service started again; configuration, history, certificates and licence stay; the database schema migrates by itself</td>
+            </tr>
+            <tr>
+              <td data-it>Disinstallazione</td><td data-en>Uninstall</td>
+              <td data-it>da «App installate» o dal menu Start: ferma e rimuove il servizio, elimina i file del programma; i dati in <span class="mono">ProgramData\PTVScada</span> restano e si eliminano a mano</td>
+              <td data-en>from "Installed apps" or the Start menu: stops and removes the service, deletes the program files; the data in <span class="mono">ProgramData\PTVScada</span> stays and is deleted by hand</td>
+            </tr>
+          </table>
+        </article>
+
+        <!-- 15 ────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="limiti">
+          <h2 data-it>15. Limiti</h2><h2 data-en>15. Limitations</h2>
+          <ul data-it>
+            <li><b>Non è un sistema di sicurezza</b> e non è certificato per funzioni di sicurezza.</li>
+            <li><b>Ciclo minimo 50 ms per tag</b>: non vede ogni scan del PLC; per il campionamento a 1 ms e per ogni scan c'è PlcTraceViewer con PTV FastCapture.</li>
+            <li><b>Protocolli</b>: S7 per indirizzo (PUT/GET) e OPC UA; non legge i blocchi ottimizzati per indirizzo (serve OPC UA); nessun altro produttore di PLC in questa versione.</li>
+            <li><b>Un server per cartella di dati</b>: nessuna ridondanza fra due server; la protezione è la seconda copia dello storico e il riavvio automatico del servizio.</li>
+            <li><b>Senza UPS</b> un'interruzione di corrente può perdere l'ultimo secondo di storico.</li>
+            <li><b>Nessun report stampato, nessun accesso SQL</b>: i dati si esportano in CSV, JSON e come registrazione PTV.</li>
+            <li><b>Solo rete di impianto</b>: nessun cloud, nessuna esposizione a internet.</li>
+            <li><b>Windows 10 / 11 a 64 bit</b>: nessuna edizione per Windows 7 (per il server) né per altri sistemi.</li>
+          </ul>
+          <ul data-en>
+            <li><b>Not a safety system</b> and not certified for safety functions.</li>
+            <li><b>Minimum cycle 50 ms per tag</b>: it does not see every PLC scan; for 1 ms sampling and every scan there is PlcTraceViewer with PTV FastCapture.</li>
+            <li><b>Protocols</b>: S7 by address (PUT/GET) and OPC UA; it does not read optimised blocks by address (OPC UA is needed); no other PLC vendor in this version.</li>
+            <li><b>One server per data folder</b>: no redundancy between two servers; the protection is the second copy of the history and the automatic restart of the service.</li>
+            <li><b>Without a UPS</b> a power cut can lose the last second of history.</li>
+            <li><b>No printed reports, no SQL access</b>: data exports as CSV, JSON and as a PTV recording.</li>
+            <li><b>Plant network only</b>: no cloud, no exposure to the internet.</li>
+            <li><b>64-bit Windows 10 / 11</b>: no Windows 7 edition (for the server) and no other operating system.</li>
+          </ul>
+        </article>
+
+        <!-- 16 ────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="dati-tecnici">
+          <h2 data-it>16. Dati tecnici</h2><h2 data-en>16. Technical data</h2>
+          <table class="spec lab">
+            <tr><td data-it>Versione</td><td data-en>Version</td><td>3.0.0 (PTV 3.0.0)</td></tr>
+            <tr><td data-it>Sistema</td><td data-en>System</td><td>Windows 10 / 11 x64</td></tr>
+            <tr><td data-it>Servizio di Windows</td><td data-en>Windows service</td><td>PTVScada · auto · restart 5 / 10 / 30 s</td></tr>
+            <tr><td data-it>Porta delle pagine</td><td data-en>Pages port</td><td>8086 TCP (HTTP / HTTPS)</td></tr>
+            <tr><td data-it>Browser insieme</td><td data-en>Browsers at once</td><td>200</td></tr>
+            <tr><td data-it>Protocolli PLC</td><td data-en>PLC protocols</td><td>S7 PUT/GET (102) · OPC UA (4840)</td></tr>
+            <tr><td data-it>Tipi di tag</td><td data-en>Tag types</td><td>14 (BOOL … ULINT)</td></tr>
+            <tr><td data-it>Ciclo per tag</td><td data-en>Cycle per tag</td><td>50 ms – 1 h</td></tr>
+            <tr><td data-it>Funzioni delle formule</td><td data-en>Formula functions</td><td>175</td></tr>
+            <tr><td data-it>Spinta dei valori</td><td data-en>Value push</td><td>~0.25 s</td></tr>
+            <tr><td data-it>Tipi di oggetto / proprietà</td><td data-en>Object types / properties</td><td>17 / 106</td></tr>
+            <tr><td data-it>Oggetti per pagina · livelli</td><td data-en>Objects per page · layers</td><td>5 000 · 32</td></tr>
+            <tr><td data-it>Storico: record · fsync</td><td data-en>History: record · fsync</td><td>24 B · 1 s</td></tr>
+            <tr><td data-it>Storico: blocco · parità</td><td data-en>History: block · parity</td><td>16 KB · 1 / 16</td></tr>
+            <tr><td data-it>Coda in memoria</td><td data-en>In-memory queue</td><td>2 000 000 pt</td></tr>
+            <tr><td data-it>Conservazione · disco minimo</td><td data-en>Retention · minimum disk</td><td>365 d · 2 GB</td></tr>
+            <tr><td data-it>Controllo giornaliero</td><td data-en>Daily check</td><td>40 MB/s</td></tr>
+            <tr><td data-it>Trend: tag · periodo</td><td data-en>Trends: tags · span</td><td>8 · 10 min – 7 d</td></tr>
+            <tr><td data-it>CSV · .drug per esportazione</td><td data-en>CSV · .drug per export</td><td>5 M righe · 50 M valori / 500 canali</td></tr>
+            <tr><td data-it>Allarmi: priorità · storico</td><td data-en>Alarms: priorities · history</td><td>4 · 200 000</td></tr>
+            <tr><td data-it>Tempesta</td><td data-en>Storm</td><td>30 / min / linea</td></tr>
+            <tr><td data-it>Webhook · email</td><td data-en>Webhook · email</td><td>60 / min · 3 / min + aggregata</td></tr>
+            <tr><td data-it>Due passi · ritiro scrittura</td><td data-en>Two steps · write withdrawal</td><td>20 s · 4 s</td></tr>
+            <tr><td data-it>Ruoli</td><td data-en>Roles</td><td>5</td></tr>
+            <tr><td data-it>Password · PBKDF2</td><td data-en>Password · PBKDF2</td><td>≥ 8 · 200 000</td></tr>
+            <tr><td data-it>Blocco accessi</td><td data-en>Sign-in lockout</td><td>5 / min / nome · 30 / min / IP</td></tr>
+            <tr><td data-it>Sessione</td><td data-en>Session</td><td>12 h</td></tr>
+            <tr><td data-it>Audit</td><td data-en>Audit</td><td>100 000</td></tr>
+            <tr><td data-it>Certificato del server</td><td data-en>Server certificate</td><td><span data-it>5 anni · rinnovo 30 giorni prima</span><span data-en>5 years · renewed 30 days before</span></td></tr>
+            <tr><td data-it>Lingue · spiegazioni · capitoli</td><td data-en>Languages · explanations · chapters</td><td>2 · 364 · 14</td></tr>
+            <tr><td data-it>Valutazione</td><td data-en>Evaluation</td><td>30 d</td></tr>
+            <tr><td data-it>Dati</td><td data-en>Data</td><td>%ProgramData%\PTVScada</td></tr>
+            <tr><td data-it>Setup</td><td data-en>Setup</td><td>PTV_Setup_v3.0.0.exe · 127.6 MB</td></tr>
+          </table>
+          <p data-it style="color:var(--ink-3);font-size:.92rem">I numeri di prova (1 000 tag a 100 ms, 50 browser, 0,25 s, anno simulato) vengono dal banco di prova del prodotto con una CPU simulata e sono riportati come misure di laboratorio; i tempi su un impianto dipendono dal controllore e dalla rete.</p>
+          <p data-en style="color:var(--ink-3);font-size:.92rem">The test figures (1,000 tags at 100 ms, 50 browsers, 0.25 s, simulated year) come from the product's test bench with a simulated CPU and are reported as laboratory measurements; the times on a plant depend on the controller and the network.</p>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin-bottom:6px">
+      <a href="index.html">Home</a> ·
+      <a href="scada.html">PTV SCADA Server</a> ·
+      <a href="quickstart.html" data-it>Guida rapida</a><a href="quickstart.html" data-en>Quick start</a> ·
+      <a href="datasheet.html" data-it>Scheda PlcTraceViewer</a><a href="datasheet.html" data-en>PlcTraceViewer datasheet</a> ·
+      <a href="faq.html">FAQ</a> ·
+      <a href="https://github.com/leo25122/PlcTraceViewer-site">GitHub</a>
+    </p>
+    <div class="legal">
+      <p><span data-it>PTV SCADA Server · scheda tecnica DS-PTVS-30</span><span data-en>PTV SCADA Server · datasheet DS-PTVS-30</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
+      <p data-it>Siemens, SIMATIC, S7, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. PTV SCADA Server e PLC Trace Viewer sono prodotti indipendenti e non sono affiliati, sponsorizzati né approvati da Siemens AG. OPC UA è un marchio della OPC Foundation.</p>
+      <p data-en>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PTV SCADA Server and PLC Trace Viewer are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js?v=20261202a"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+PTV SCADA Server - End-User License Agreement (EULA) / Contratto di Licenza d'Uso
+Copyright (C) 2026 Leonardo Dogariu. All rights reserved / Tutti i diritti riservati.
+
+=============================================================================
+ENGLISH
+=============================================================================
+By installing or using PTV SCADA Server ("the Software"), an original work of
+Leonardo Dogariu ("the Owner"), you ("the Licensee") accept these terms.
+
+1. GRANT. A non-exclusive, non-transferable, revocable licence to run the
+   Software on a SINGLE server machine, identified by the machine code in the
+   licence, for the term and up to the number of tags stated in the licence file.
+   Without a licence the Software runs as an evaluation for 30 days; afterwards it
+   stops reading and writing the PLCs while the data it recorded stays readable
+   and exportable. Browsers on the plant network connect to the server without
+   any further licence.
+2. RESTRICTIONS. You may not copy, distribute, sublicense, rent, decompile,
+   disassemble or reverse-engineer the Software (except as mandatory law or
+   clause 9 allows), remove copyright notices, or circumvent the licensing
+   mechanisms.
+3. OWNERSHIP. The Software, its source code and the names "PTV" and "PTV SCADA"
+   remain the exclusive property of the Owner. All rights not granted are reserved.
+   The data the Software records belongs to the Licensee and can be exported at
+   any time (CSV, .drug, the documented history format).
+4. APPROPRIATE USE / CONFIDENTIAL DATA. The Software reads production and process
+   data. Use it ONLY on plants you own or are authorised in writing to access;
+   agree its use in advance with the plant owner; never use it to acquire or
+   disclose third-party data. The Licensee is solely responsible for the use of
+   the Software and for compliance with applicable law.
+5. WRITING TO THE PLC AND SAFETY. The Software can write values to the PLC, but
+   ONLY for the tags the Licensee's designer marks writable, within the limits,
+   roles and confirmations the Licensee configures. The Software is NOT a safety
+   system and is not certified for safety functions: the PLC, its safety program
+   and the plant's own protections remain solely responsible for the safety of
+   machines and people. The Licensee decides which tags may be written, by whom
+   and with which limits, trains its operators, and bears every consequence of
+   values written through the Software. The Software keeps a register of every
+   write; the Licensee must keep it available for its own checks.
+6. NETWORK SECURITY. The Software serves web pages on the network. The Licensee
+   is responsible for running it on a protected network, for using HTTPS and
+   strong passwords, for managing user accounts, and for never exposing it to the
+   internet without a VPN or equivalent protection.
+7. NO WARRANTY. The Software is provided "as is", without warranty of any kind,
+   express or implied, including fitness for a particular purpose.
+8. LIABILITY. To the maximum extent permitted by law, the Owner is not liable for
+   indirect or consequential damages, loss of data, production, profit, or for
+   damages caused by values written to a PLC through the Software, by a network
+   intrusion, or by the Licensee's configuration. In any case the Owner's total
+   liability is limited to the price paid for the licence.
+9. THIRD-PARTY components remain governed by their own licences
+   (THIRD-PARTY-NOTICES.txt and the "licenses" folder). Nothing in this EULA
+   restricts the rights those licences grant. In particular, TKH.S7Plus.Net.dll is
+   licensed under the GNU LGPL version 3: you may replace it with a modified
+   version, and reverse-engineer the Software to the extent needed to debug such
+   modifications; its source code is provided with the distribution.
+10. TERM. This licence lasts for the term of the licence file and ends if you
+    breach these terms. On termination you must stop using the Software; the data
+    recorded remains yours.
+11. LAW. Italian law applies; the courts of the Owner's seat have jurisdiction,
+    without prejudice to mandatory consumer protections.
+
+=============================================================================
+ITALIANO
+=============================================================================
+Installando o usando PTV SCADA Server ("il Software"), opera originale di
+Leonardo Dogariu ("il Titolare"), l'utente ("il Licenziatario") accetta
+queste condizioni.
+
+1. CONCESSIONE. Licenza non esclusiva, non trasferibile e revocabile per
+   eseguire il Software su UNA SOLA macchina server, identificata dal codice
+   macchina della licenza, per la durata e fino al numero di tag indicati nel
+   file di licenza. Senza licenza il Software funziona in valutazione per 30
+   giorni; poi smette di leggere e scrivere i PLC, mentre i dati registrati
+   restano leggibili ed esportabili. I browser della rete di impianto si
+   collegano al server senza ulteriori licenze.
+2. LIMITAZIONI. Non è consentito copiare, distribuire, sublicenziare, noleggiare,
+   decompilare, disassemblare o fare reverse engineering del Software (salvo
+   quanto permesso dalla legge o dalla clausola 9), rimuovere le note di
+   copyright o aggirare i meccanismi di licenza.
+3. PROPRIETÀ. Il Software, il suo codice sorgente e i nomi "PTV" e "PTV SCADA"
+   restano di esclusiva proprietà del Titolare. Ogni diritto non concesso è
+   riservato. I dati che il Software registra appartengono al Licenziatario e sono
+   esportabili in ogni momento (CSV, .drug, formato documentato dello storico).
+4. USO APPROPRIATO / DATI RISERVATI. Il Software legge dati di produzione e di
+   processo. Va usato SOLO su impianti di cui si è proprietari o a cui si è
+   autorizzati per iscritto ad accedere; l'uso va concordato in anticipo con il
+   proprietario dell'impianto; mai per acquisire o divulgare dati di terzi. Il
+   Licenziatario è l'unico responsabile dell'uso del Software e del rispetto della
+   legge applicabile.
+5. SCRITTURA NEL PLC E SICUREZZA. Il Software può scrivere valori nel PLC, ma
+   SOLO per i tag che il progettista del Licenziatario segna come scrivibili,
+   entro i limiti, i ruoli e le conferme che il Licenziatario configura. Il
+   Software NON è un sistema di sicurezza e non è certificato per funzioni di
+   sicurezza: il PLC, il suo programma di sicurezza e le protezioni proprie
+   dell'impianto restano gli unici responsabili della sicurezza di macchine e
+   persone. Il Licenziatario decide quali tag possono essere scritti, da chi e con
+   quali limiti, forma i propri operatori e risponde di ogni conseguenza dei valori
+   scritti tramite il Software. Il Software tiene un registro di ogni scrittura; il
+   Licenziatario deve mantenerlo disponibile per le proprie verifiche.
+6. SICUREZZA DI RETE. Il Software serve pagine web sulla rete. Il Licenziatario è
+   responsabile di eseguirlo su una rete protetta, di usare HTTPS e password
+   robuste, di gestire gli account degli utenti e di non esporlo mai a internet
+   senza VPN o protezione equivalente.
+7. NESSUNA GARANZIA. Il Software è fornito "così com'è", senza garanzie di alcun
+   tipo, espresse o implicite, inclusa l'idoneità a uno scopo particolare.
+8. RESPONSABILITÀ. Nei limiti massimi consentiti dalla legge, il Titolare non
+   risponde di danni indiretti o consequenziali, perdita di dati, di produzione o
+   di profitto, né di danni causati da valori scritti in un PLC tramite il
+   Software, da un'intrusione di rete o dalla configurazione del Licenziatario. In
+   ogni caso la responsabilità complessiva del Titolare è limitata al prezzo pagato
+   per la licenza.
+9. COMPONENTI DI TERZI, regolati dalle rispettive licenze (THIRD-PARTY-NOTICES.txt
+   e cartella "licenses"). Nulla in questo contratto limita i diritti concessi da
+   tali licenze. In particolare TKH.S7Plus.Net.dll è distribuita sotto GNU LGPL
+   versione 3: è possibile sostituirla con una versione modificata e fare reverse
+   engineering del Software nella misura necessaria al debug di tali modifiche; il
+   suo codice sorgente è fornito con la distribuzione.
+10. DURATA. La licenza dura per il termine del file di licenza e cessa in caso di
+    violazione di queste condizioni. Alla cessazione l'uso del Software va
+    interrotto; i dati registrati restano del Licenziatario.
+11. LEGGE. Si applica la legge italiana; è competente il foro della sede del
+    Titolare, fatte salve le tutele inderogabili del consumatore.
