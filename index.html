@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=20261202a">
+<link rel="stylesheet" href="assets/css/site.css?v=20261207a">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -28,9 +28,9 @@
   "name":"PlcTraceViewer",
   "applicationCategory":"EngineeringApplication",
   "operatingSystem":"Windows 10, Windows 11 (64-bit); Windows 7 SP1 (32/64-bit, separate setup)",
-  "softwareVersion":"2.1.18",
+  "softwareVersion":"2.1.19",
   "author":{"@type":"Person","name":"Leonardo Dogariu"},
-  "description":"Signal recorder and analyser for S7-300, 400, 1200 and 1500 PLCs: acquisition over PUT/GET, OPC UA and S7comm-Plus, recording with the real read time of every sample, analysis with markers, statistics and 94 functions for computed signals.",
+  "description":"Signal recorder and analyser for S7-300, 400, 1200 and 1500 PLCs: acquisition over PUT/GET, OPC UA and S7comm-Plus, recording with the real read time of every sample, analysis with markers and statistics, an advanced analysis on the exact instants (36 views, 135 measurements, 68 calculations) and 175 functions for computed signals.",
   "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"Free edition; PRO features enabled by a licence file, activated without internet"}
 }
 </script>
@@ -39,7 +39,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/img/ptv-mark-64.png" width="30" height="30" alt=""><span>PlcTraceViewer</span><small>3.0.0</small></a>
+    <a class="brand" href="index.html"><img src="assets/img/ptv-mark-64.png" width="30" height="30" alt=""><span>PlcTraceViewer</span><small>3.1.0</small></a>
     <nav>
       <a href="#prodotto" data-it>Prodotto</a><a href="#prodotto" data-en>Product</a>
       <a href="#analisi" data-it>Analisi</a><a href="#analisi" data-en>Analysis</a>
@@ -62,6 +62,7 @@
     <a href="#prodotto" data-it>Prodotto</a><a href="#prodotto" data-en>Product</a>
     <a href="#velocita" data-it>Velocità</a><a href="#velocita" data-en>Speed</a>
     <a href="#analisi" data-it>Analisi</a><a href="#analisi" data-en>Analysis</a>
+    <a href="#analisi-avanzata" data-it>Analisi avanzata</a><a href="#analisi-avanzata" data-en>Advanced analysis</a>
     <a href="#calcolati" data-it>Segnali calcolati</a><a href="#calcolati" data-en>Computed signals</a>
     <a href="#collegamento" data-it>Collegamento</a><a href="#collegamento" data-en>Connection</a>
       <a href="#fastcapture">FastCapture</a>
@@ -122,12 +123,12 @@
 <section class="plate-sec">
   <div class="wrap">
     <dl class="plate">
-      <div class="id"><img src="assets/img/ptv-mark-64.png" alt=""><div><b>PlcTraceViewer</b><span><span data-it>versione</span><span data-en>version</span> 2.1.18</span></div></div>
+      <div class="id"><img src="assets/img/ptv-mark-64.png" alt=""><div><b>PlcTraceViewer</b><span><span data-it>versione</span><span data-en>version</span> 2.1.19</span></div></div>
       <div><dt>CPU</dt><dd>S7-300 · 400 · 1200 · 1500</dd></div>
       <div><dt data-it>Collegamento</dt><dt data-en>Connection</dt><dd>PUT/GET · OPC UA · S7comm-Plus</dd></div>
       <div><dt data-it>Progetti TIA</dt><dt data-en>TIA projects</dt><dd>V16 → V21</dd></div>
       <div><dt data-it>Intervallo</dt><dt data-en>Interval</dt><dd><span data-it>da 1 ms</span><span data-en>from 1 ms</span><small data-it>se la CPU riesce a rispondere</small><small data-en>if the CPU can keep up</small></dd></div>
-      <div><dt data-it>Segnali calcolati</dt><dt data-en>Computed signals</dt><dd><span data-it>94 funzioni</span><span data-en>94 functions</span></dd></div>
+      <div><dt data-it>Segnali calcolati</dt><dt data-en>Computed signals</dt><dd><span data-it>175 funzioni</span><span data-en>175 functions</span></dd></div>
       <div><dt data-it>Sistema e licenza</dt><dt data-en>System and licence</dt><dd>Windows 10 / 11<small data-it>attivazione senza internet</small><small data-en>activation without internet</small></dd></div>
     </dl>
     <ol class="legend">
@@ -480,11 +481,59 @@
   </div>
 </section>
 
-<!-- 07 Computed signals -->
-<section class="sec" id="calcolati">
+<!-- 07 Advanced analysis -->
+<section class="sec dark" id="analisi-avanzata">
   <div class="wrap">
     <header class="sec-h">
       <span class="sec-n">07</span>
+      <div>
+        <h2><span data-it>Analisi avanzata sugli istanti esatti</span><span data-en>Advanced analysis on the exact instants</span><span class="pro">PRO</span></h2>
+      </div>
+      <p class="sec-lead" data-it><em>Tools → Advanced analysis…</em> apre una finestra che misura, calcola e disegna i segnali con l'istante vero di ogni campione, in unità di 100 ns: ogni risultato viene dai campioni, mai dai pixel del grafico. Con il pulsante <em>Advanced analysis</em> della finestra Live la stessa finestra lavora sui segnali in acquisizione e dà gli stessi risultati del file registrato.</p>
+      <p class="sec-lead" data-en><em>Tools → Advanced analysis…</em> opens a window that measures, calculates and draws the signals with the true instant of every sample, in 100 ns units: every result comes from the samples, never from the pixels of the chart. With the <em>Advanced analysis</em> button of the Live window the same window works on the signals being acquired and gives the same results as the recorded file.</p>
+    </header>
+    <figure>
+      <div class="win">
+        <div class="win-bar"><img src="assets/img/ptv-mark-64.png" alt=""><span data-it>PlcTraceViewer · Analisi avanzata</span><span data-en>PlcTraceViewer · Advanced analysis</span><span class="c"><i></i><i></i><i></i></span></div>
+        <img src="assets/img/analysis-adv.webp" width="1464" height="861" loading="lazy" decoding="async" data-zoom="assets/img/analysis-adv.webp" alt="Advanced analysis window: harmonics of a motor current with THD, a table of measurements with their units and two calculations.">
+      </div>
+      <figcaption><span data-it>Armoniche di una corrente, misure con la loro unità e due calcoli, su segnali dimostrativi campionati a circa 1 ms. Sotto ogni titolo la riga del metodo dice su quanti campioni, con quale passo e con quale risoluzione è stato calcolato il risultato.</span><span data-en>Harmonics of a current, measurements with their units and two calculations, on demonstration signals sampled at about 1 ms. Under each title the method line says on how many samples, with which spacing and with which resolution the result was computed.</span></figcaption>
+    </figure>
+    <div class="ruled" style="margin-top:56px">
+      <div>
+        <h3 data-it>36 viste</h3><h3 data-en>36 views</h3>
+        <p data-it>Spettro di ampiezza, densità spettrale, spettrogramma, armoniche con THD, Bode e Nyquist, istogramma, carta di controllo, risposta al gradino, cicli, stati e fronti. Ogni vista ha le sue impostazioni e si esporta come immagine o come dati CSV.</p>
+        <p data-en>Amplitude spectrum, spectral density, spectrogram, harmonics with THD, Bode and Nyquist, histogram, control chart, step response, cycles, states and edges. Every view has its own settings and exports as a picture or as CSV data.</p>
+      </div>
+      <div>
+        <h3 data-it>135 misure e 68 calcoli</h3><h3 data-en>135 measurements and 68 calculations</h3>
+        <p data-it>Misure con l'unità del canale, come THD, SNR, tempo di salita, sovraelongazione, ritardo fra due segnali e durate degli impulsi: un clic su una misura mostra dove è stata presa. I calcoli danno segnali nuovi (16 filtri, derivate, integrali…) che si possono mandare al grafico principale.</p>
+        <p data-en>Measurements in the channel's unit, such as THD, SNR, rise time, overshoot, the delay between two signals and pulse widths: a click on a measurement shows where it was taken. The calculations give new signals (16 filters, derivatives, integrals…) that can be sent to the main chart.</p>
+      </div>
+      <div>
+        <h3 data-it>Dal vivo come dal file</h3><h3 data-en>Live as from the file</h3>
+        <p data-it>La stessa acquisizione analizzata nel Live e poi dal file registrato dà gli stessi risultati in tutte le viste, le misure e i calcoli. I campioni non equidistanti non vengono trattati come equidistanti, e una vista che non si può calcolare dice perché invece di mostrare un risultato fuorviante.</p>
+        <p data-en>The same acquisition analysed in Live and then from the recorded file gives the same results in every view, measurement and calculation. Samples that are not evenly spaced are not treated as if they were, and a view that cannot be computed says why instead of showing a misleading result.</p>
+      </div>
+    </div>
+    <div class="pair">
+      <figure>
+        <div class="win flat"><img src="assets/img/analysis-adv-step.webp" width="1184" height="696" loading="lazy" decoding="async" data-zoom="assets/img/analysis-adv-step.webp" alt="Step response view: the ±2 % band, the 10 % and 90 % points, the peak and the first-order model on the chart, and a table with initial and final value, rise time, time constant, overshoot and settling time."></div>
+        <figcaption><span data-it>Risposta al gradino: banda del ±2 %, punti al 10 % e al 90 %, picco e modello del primo ordine sul grafico; valore iniziale e finale, tempo di salita, costante di tempo, sovraelongazione e tempo di assestamento nella tabella.</span><span data-en>Step response: the ±2 % band, the 10 % and 90 % points, the peak and the first-order model on the chart; initial and final value, rise time, time constant, overshoot and settling time in the table.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="win flat"><img src="assets/img/analysis-adv-pulses.webp" width="1184" height="696" loading="lazy" decoding="async" data-zoom="assets/img/analysis-adv-pulses.webp" alt="Duration histogram of the periods of a pulse signal, with the mean and ±3σ lines, and a table with count, mean, standard deviation, shortest and longest period."></div>
+        <figcaption><span data-it>Impulsi di un sensore: istogramma dei periodi con la media e ±3σ; numero, media, deviazione standard (il jitter), periodo più corto e più lungo nella tabella.</span><span data-en>Pulses of a sensor: histogram of the periods with the mean and ±3σ; count, mean, standard deviation (the jitter), shortest and longest period in the table.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 08 Computed signals -->
+<section class="sec" id="calcolati">
+  <div class="wrap">
+    <header class="sec-h">
+      <span class="sec-n">08</span>
       <div>
         <h2><span data-it>Canali calcolati con formule</span><span data-en>Channels computed from formulas</span><span class="pro">PRO</span></h2>
       </div>
@@ -507,7 +556,7 @@
     </div>
 
     <div class="indent" style="margin-top:64px">
-      <h3 style="font-size:1.5rem"><span data-it>Le 94 funzioni disponibili</span><span data-en>The 94 available functions</span></h3>
+      <h3 style="font-size:1.5rem"><span data-it>Le 175 funzioni disponibili</span><span data-en>The 175 available functions</span></h3>
       <p style="color:var(--ink-3);margin:0" data-it>L'elenco è generato dal codice dell'applicazione e corrisponde alle funzioni accettate dall'editor.</p>
       <p style="color:var(--ink-3);margin:0" data-en>The list is generated from the application's code and matches the functions the editor accepts.</p>
       <div class="fw-tools" id="fnwall-tools">
@@ -520,11 +569,11 @@
   </div>
 </section>
 
-<!-- 08 Connection -->
+<!-- 09 Connection -->
 <section class="sec alt" id="collegamento">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">08</span>
+      <span class="sec-n">09</span>
       <div>
         <h2 data-it>Tre modi di collegarsi alla CPU</h2>
         <h2 data-en>Three ways to connect to the CPU</h2>
@@ -570,12 +619,12 @@
   </div>
 </section>
 
-<!-- 09 PTV FastCapture, web dashboard -->
+<!-- 10 PTV FastCapture, web dashboard -->
 <section class="sec" id="fastcapture">
   <span id="ring"></span>
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">09</span>
+      <span class="sec-n">10</span>
       <div>
         <h2 data-it>PTV FastCapture: ogni scan, con il tempo del PLC</h2>
         <h2 data-en>PTV FastCapture: every scan, at the PLC's own time</h2>
@@ -784,11 +833,11 @@
   </div>
 </section>
 
-<!-- 10 PTV SCADA Server -->
+<!-- 11 PTV SCADA Server -->
 <section class="sec dark" id="scada">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">10</span>
+      <span class="sec-n">11</span>
       <div>
         <h2 data-it>PTV SCADA Server: l'impianto, tutto il giorno, in qualsiasi browser</h2>
         <h2 data-en>PTV SCADA Server: the plant, all day, in any browser</h2>
@@ -825,11 +874,11 @@
   </div>
 </section>
 
-<!-- 11 Limitations -->
+<!-- 12 Limitations -->
 <section class="sec alt" id="limiti">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">11</span>
+      <span class="sec-n">12</span>
       <div>
         <h2 data-it>Cosa non fa</h2><h2 data-en>What it does not do</h2>
       </div>
@@ -857,11 +906,11 @@
   </div>
 </section>
 
-<!-- 12 Editions -->
+<!-- 13 Editions -->
 <section class="sec" id="edizioni">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">12</span>
+      <span class="sec-n">13</span>
       <div>
         <h2 data-it>Free e PRO</h2><h2 data-en>Free and PRO</h2>
       </div>
@@ -881,7 +930,8 @@
           <tr><td><span data-it>Acquisizione e registrazione da S7-300, 400, 1200 e 1500</span><span data-en>Acquisition and recording from S7-300, 400, 1200 and 1500</span></td><td class="c"><i class="dash"></i></td><td class="c col-pro"><i class="tick"></i></td></tr>
           <tr><td><span data-it>PTV FastCapture: campionamento nel PLC a ogni scan, con il tempo del PLC</span><span data-en>PTV FastCapture: sampling in the PLC at every scan, at the PLC's own time</span></td><td class="c"><i class="dash"></i></td><td class="c col-pro"><i class="tick"></i></td></tr>
           <tr><td><span data-it>Dashboard web sulla rete di impianto</span><span data-en>Web dashboard on the plant network</span></td><td class="c"><i class="dash"></i></td><td class="c col-pro"><i class="tick"></i></td></tr>
-          <tr><td><span data-it>Editor delle espressioni con le 94 funzioni per i segnali calcolati</span><span data-en>Expression editor with the 94 functions for computed signals</span></td><td class="c"><i class="dash"></i></td><td class="c col-pro"><i class="tick"></i></td></tr>
+          <tr><td><span data-it>Editor delle espressioni con le 175 funzioni per i segnali calcolati</span><span data-en>Expression editor with the 175 functions for computed signals</span></td><td class="c"><i class="dash"></i></td><td class="c col-pro"><i class="tick"></i></td></tr>
+          <tr><td><span data-it>Analisi avanzata sugli istanti esatti: 36 viste, 135 misure e 68 calcoli, sul file e dal vivo</span><span data-en>Advanced analysis on the exact instants: 36 views, 135 measurements and 68 calculations, on the file and live</span></td><td class="c"><i class="dash"></i></td><td class="c col-pro"><i class="tick"></i></td></tr>
           <tr><td><span data-it>Finestre di analisi separate, ad esempio su due monitor</span><span data-en>Separate analysis windows, for example on two monitors</span></td><td class="c"><i class="dash"></i></td><td class="c col-pro"><i class="tick"></i></td></tr>
           <tr><td><span data-it>Esportazione CSV, immagine ad alta risoluzione e copia negli appunti</span><span data-en>CSV export, high-resolution image and copy to clipboard</span></td><td class="c"><i class="dash"></i></td><td class="c col-pro"><i class="tick"></i></td></tr>
           <tr><td><span data-it>Attivazione</span><span data-en>Activation</span></td><td class="c"><span data-it>nessuna attivazione, nessuna scadenza, nessun account</span><span data-en>no activation, no expiry, no account</span></td><td class="c col-pro"><span data-it>file di licenza legato al PC, senza internet</span><span data-en>licence file bound to the PC, without internet</span></td></tr>
@@ -896,16 +946,16 @@
   </div>
 </section>
 
-<!-- 13 Download -->
+<!-- 14 Download -->
 <section class="sec dark" id="download">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">13</span>
+      <span class="sec-n">14</span>
       <div>
         <h2 data-it>Installazione</h2><h2 data-en>Installation</h2>
       </div>
-      <p class="sec-lead" data-it>Dalla 3.0.0 c'è un solo file di installazione per i due prodotti: PlcTraceViewer 2.1.18 e PTV SCADA Server 3.0.0. Nella seconda pagina scegli quali installare; ognuno ha poi la sua breve procedura e il suo disinstallatore. L'installazione contiene tutto il necessario: nessun altro componente da installare. Se è aperta una versione precedente di PlcTraceViewer, chiudila prima.</p>
-      <p class="sec-lead" data-en>From 3.0.0 there is one installer for the two products: PlcTraceViewer 2.1.18 and PTV SCADA Server 3.0.0. On its second page you choose which to install; each then has its own short wizard and its own uninstaller. The installer contains everything needed: no other component to install. If an earlier version of PlcTraceViewer is open, close it first.</p>
+      <p class="sec-lead" data-it>Dalla 3.0.0 c'è un solo file di installazione per i due prodotti: PlcTraceViewer 2.1.19 e PTV SCADA Server 3.0.0. Nella seconda pagina scegli quali installare; ognuno ha poi la sua breve procedura e il suo disinstallatore. L'installazione contiene tutto il necessario: nessun altro componente da installare. Se è aperta una versione precedente di PlcTraceViewer, chiudila prima.</p>
+      <p class="sec-lead" data-en>From 3.0.0 there is one installer for the two products: PlcTraceViewer 2.1.19 and PTV SCADA Server 3.0.0. On its second page you choose which to install; each then has its own short wizard and its own uninstaller. The installer contains everything needed: no other component to install. If an earlier version of PlcTraceViewer is open, close it first.</p>
     </header>
     <div class="split wide-l indent">
       <ol class="process on-dark vertical">
@@ -929,21 +979,21 @@
         </li>
       </ol>
       <div class="dl-card">
-        <h3>PTV 3.0.0</h3>
-        <p style="color:var(--ink-3);margin:0" data-it>PlcTraceViewer 2.1.18 + PTV SCADA Server 3.0.0, un solo setup</p>
-        <p style="color:var(--ink-3);margin:0" data-en>PlcTraceViewer 2.1.18 + PTV SCADA Server 3.0.0, one setup</p>
+        <h3>PTV 3.1.0</h3>
+        <p style="color:var(--ink-3);margin:0" data-it>PlcTraceViewer 2.1.19 + PTV SCADA Server 3.0.0, un solo setup</p>
+        <p style="color:var(--ink-3);margin:0" data-en>PlcTraceViewer 2.1.19 + PTV SCADA Server 3.0.0, one setup</p>
         <dl class="meta">
-          <dt>File</dt><dd>PTV_Setup_v3.0.0.exe</dd>
-          <dt data-it>Dimensione</dt><dt data-en>Size</dt><dd><span data-it>127,6 MB</span><span data-en>127.6 MB</span></dd>
+          <dt>File</dt><dd>PTV_Setup_v3.1.0.exe</dd>
+          <dt data-it>Dimensione</dt><dt data-en>Size</dt><dd><span data-it>127,8 MB</span><span data-en>127.8 MB</span></dd>
           <dt data-it>Sistema</dt><dt data-en>System</dt><dd><span data-it>Windows 10 / 11, 64 bit · porta 102 verso la CPU · 8086 per i browser del server</span><span data-en>Windows 10 / 11, 64-bit · port 102 to the CPU · 8086 for the server's browsers</span></dd>
         </dl>
-        <a class="btn" href="https://github.com/leo25122/PlcTraceViewer-site/releases/download/v3.0.0/PTV_Setup_v3.0.0.exe">
+        <a class="btn" href="https://github.com/leo25122/PlcTraceViewer-site/releases/download/v3.1.0/PTV_Setup_v3.1.0.exe">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
           <span data-it>Scarica per Windows</span><span data-en>Download for Windows</span>
         </a>
         <p style="margin:12px 0 0;font-size:.92rem;text-align:center">
-          <a href="https://github.com/leo25122/PlcTraceViewer-site/releases/download/v3.0.0/PlcTraceViewer_Setup_v2.1.18_Windows7.exe"><span data-it>PlcTraceViewer 2.1.18 per Windows 7 SP1 (32 e 64 bit)</span><span data-en>PlcTraceViewer 2.1.18 for Windows 7 SP1 (32 and 64-bit)</span></a> ·
-          <span data-it>137,5 MB, installa .NET Framework 4.8 se manca; il server è solo per Windows 10 / 11</span><span data-en>137.5 MB, installs .NET Framework 4.8 if missing; the server is for Windows 10 / 11 only</span>
+          <a href="https://github.com/leo25122/PlcTraceViewer-site/releases/download/v3.1.0/PlcTraceViewer_Setup_v2.1.19_Windows7.exe"><span data-it>PlcTraceViewer 2.1.19 per Windows 7 SP1 (32 e 64 bit)</span><span data-en>PlcTraceViewer 2.1.19 for Windows 7 SP1 (32 and 64-bit)</span></a> ·
+          <span data-it>137,9 MB, installa .NET Framework 4.8 se manca; il server è solo per Windows 10 / 11</span><span data-en>137.9 MB, installs .NET Framework 4.8 if missing; the server is for Windows 10 / 11 only</span>
         </p>
         <p style="margin:14px 0 0;font-size:.92rem;text-align:center">
           <a href="quickstart.html" data-it>Guida rapida</a><a href="quickstart.html" data-en>Quick start</a> ·
@@ -983,11 +1033,11 @@
   </div>
 </section>
 
-<!-- 14 FAQ -->
+<!-- 15 FAQ -->
 <section class="sec" id="faq">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">14</span>
+      <span class="sec-n">15</span>
       <div>
         <h2 data-it>Domande frequenti</h2><h2 data-en>Frequently asked questions</h2>
       </div>
@@ -1098,6 +1148,7 @@
           <li><a href="#prodotto" data-it>Come funziona</a><a href="#prodotto" data-en>How it works</a></li>
           <li><a href="#velocita" data-it>Velocità</a><a href="#velocita" data-en>Speed</a></li>
           <li><a href="#analisi" data-it>Analisi</a><a href="#analisi" data-en>Analysis</a></li>
+          <li><a href="#analisi-avanzata" data-it>Analisi avanzata</a><a href="#analisi-avanzata" data-en>Advanced analysis</a></li>
           <li><a href="#calcolati" data-it>Segnali calcolati</a><a href="#calcolati" data-en>Computed signals</a></li>
           <li><a href="#edizioni" data-it>Edizioni</a><a href="#edizioni" data-en>Editions</a></li>
           <li><a href="scada.html">PTV SCADA Server</a></li>
@@ -1136,7 +1187,7 @@
   <p class="cap"></p>
 </dialog>
 
-<script src="assets/js/functions.js?v=20261008a"></script>
-<script src="assets/js/site.js?v=20261011f"></script>
+<script src="assets/js/functions.js?v=20261207a"></script>
+<script src="assets/js/site.js?v=20261207a"></script>
 </body>
 </html>

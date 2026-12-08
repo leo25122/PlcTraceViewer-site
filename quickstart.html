@@ -27,7 +27,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/img/ptv-mark-64.png" width="26" height="26" alt=""><span>PlcTraceViewer</span><small>3.0.0</small></a>
+    <a class="brand" href="index.html"><img src="assets/img/ptv-mark-64.png" width="26" height="26" alt=""><span>PlcTraceViewer</span><small>3.1.0</small></a>
     <nav>
       <a href="index.html">Home</a>
       <a href="scada.html">SCADA</a>
@@ -98,10 +98,10 @@
         <article class="doc-sec" id="installa">
           <h2 data-it>1. Installazione</h2><h2 data-en>1. Installation</h2>
           <p data-it>
-            Scarica <span class="mono">PTV_Setup_v3.0.0.exe</span> e avvialo: è il setup unico di PTV 3.0.0 e nella seconda pagina scegli <b>PlcTraceViewer</b> (2.1.18) ed eventualmente <b>PTV SCADA Server</b>, ognuno con la sua breve procedura. Se Windows SmartScreen segnala che l'editore non è riconosciuto, scegli <em>Ulteriori informazioni → Esegui comunque</em>: il file di installazione non è firmato con un certificato commerciale e si scarica dalla pagina delle release su GitHub.
+            Scarica <span class="mono">PTV_Setup_v3.1.0.exe</span> e avvialo: è il setup unico di PTV 3.1.0 e nella seconda pagina scegli <b>PlcTraceViewer</b> (2.1.19) ed eventualmente <b>PTV SCADA Server</b>, ognuno con la sua breve procedura. Se Windows SmartScreen segnala che l'editore non è riconosciuto, scegli <em>Ulteriori informazioni → Esegui comunque</em>: il file di installazione non è firmato con un certificato commerciale e si scarica dalla pagina delle release su GitHub.
           </p>
           <p data-en>
-            Download <span class="mono">PTV_Setup_v3.0.0.exe</span> and run it: it is the single PTV 3.0.0 setup, and on its second page you choose <b>PlcTraceViewer</b> (2.1.18) and, if you want it, <b>PTV SCADA Server</b>, each with its own short wizard. If Windows SmartScreen reports that the publisher is not recognised, choose <em>More info → Run anyway</em>: the installer is not signed with a commercial certificate and is downloaded from the GitHub releases page.
+            Download <span class="mono">PTV_Setup_v3.1.0.exe</span> and run it: it is the single PTV 3.1.0 setup, and on its second page you choose <b>PlcTraceViewer</b> (2.1.19) and, if you want it, <b>PTV SCADA Server</b>, each with its own short wizard. If Windows SmartScreen reports that the publisher is not recognised, choose <em>More info → Run anyway</em>: the installer is not signed with a commercial certificate and is downloaded from the GitHub releases page.
           </p>
           <p data-it>
             Il runtime è incluso nell'installazione. Se scegli di installare la dashboard web, il servizio viene registrato e avviato automaticamente. Per un aggiornamento, chiudi prima la versione precedente.
@@ -338,6 +338,12 @@
           <p data-en>
             From here you export only the channels and the span you need as CSV, or the chart as an image (both PRO features). If a channel should be a <em>formula</em> instead of an address, for example a derivative, a filter or an RMS value, the expression editor shows the curve as you write it.
           </p>
+          <p data-it>
+            <b>Analisi avanzata</b> <span class="docnum">PRO</span>: <em>Tools → Advanced analysis…</em> su un file aperto, oppure il pulsante <em>Advanced analysis</em> nella finestra Live. Spunta i segnali a sinistra e scegli l'intervallo (intera registrazione, ciò che mostra il grafico, fra i marker A e B); con <em>Add view</em> aggiungi spettri, armoniche, risposta al gradino, cicli e fronti, con <em>Measurements → Add</em> le misure con la loro unità. Tutto è calcolato sull'istante esatto di ogni campione; un esempio passo per passo è nell'help (F1 → <em>4a · Advanced analysis</em>).
+          </p>
+          <p data-en>
+            <b>Advanced analysis</b> <span class="docnum">PRO</span>: <em>Tools → Advanced analysis…</em> on an open file, or the <em>Advanced analysis</em> button in the Live window. Tick the signals on the left and choose the interval (whole recording, what the chart shows, between markers A and B); <em>Add view</em> adds spectra, harmonics, step response, cycles and edges, <em>Measurements → Add</em> the measurements with their units. Everything is computed on the exact instant of every sample; a step-by-step example is in the help (F1 → <em>4a · Advanced analysis</em>).
+          </p>
         </article>
 
         <article class="doc-sec" id="dashboard">
@@ -458,6 +464,6 @@
   <p class="cap"></p>
 </dialog>
 
-<script src="assets/js/site.js?v=20261009b"></script>
+<script src="assets/js/site.js?v=20261207a"></script>
 </body>
 </html>

@@ -212,6 +212,8 @@ html[lang="en"] [data-it] { display: none !important; }
 .fig { margin-top: 56px; }
 figcaption, .cap-txt { font-size: .9rem; color: var(--ink-3); margin-top: 12px; }
 .sec.dark figcaption { color: #8fa3bb; }
+.sec.dark .ruled > div { border-top-color: rgba(255,255,255,.16); }
+.sec.dark .ruled > div > p { color: #c9d5e3; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 52px; }
 
 /* instrument read-out */

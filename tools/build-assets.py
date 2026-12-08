@@ -97,11 +97,29 @@ SCADA_JOBS = [
     ("scada-login",         C("login"),             (540, 240, 1060, 760),  480),
     ("scada-manual",        C("manual"),            None,                   1516),
 ]
+# -- Advanced analysis (PLC Trace Viewer 2.1.19 / PTV 3.1.0, 07/12/2026): the real AnalysisWindow (same class, families
+# and theme as the app), drawn off screen by the dev host (_tools\tmp\analisi\dev\Ui --window-shots) on the bench's
+# synthetic signals (no plant data). Same rules: a crop and a resize, nothing else.
+ANALYSIS = r"D:\App\PLCTrace\Screenshot\PTVAnalysis"
+A = lambda n: os.path.join(ANALYSIS, n + ".png")
+ANALYSIS_JOBS = [
+    ("analysis-adv",        A("01_power_quality"),   (0, 0, 1464, 861),   1516),
+    ("analysis-adv-step",   A("02_step_response"),   (0, 0, 1464, 861),  1184),
+    ("analysis-adv-pulses", A("03_pulses_timing"),   (0, 0, 1464, 861), 1184),
+]
+# `python tools/build-assets.py --analysis` builds only these.
+if "--analysis" in sys.argv:
+    JOBS = ANALYSIS_JOBS
+    ART_JOBS = []
+    SCADA_JOBS = []
+else:
+    JOBS = JOBS + ANALYSIS_JOBS
+
 # `python tools/build-assets.py --scada` builds only these (the PTV sources are not needed then).
 if "--scada" in sys.argv:
     JOBS = SCADA_JOBS
     ART_JOBS = []
-else:
+elif "--analysis" not in sys.argv:
     JOBS = JOBS + SCADA_JOBS
 
 # These also get a PNG next to the WebP: they are the ones a very old browser

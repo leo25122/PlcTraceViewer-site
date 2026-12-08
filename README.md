@@ -17,7 +17,7 @@ quickstart.html     from installing to the first recorded file, in ten steps
 404.html            served by GitHub Pages for unknown paths
 assets/css/site.css one stylesheet: design tokens, components, animations
 assets/js/site.js   one script: language, theme, reveals, canvases, lightbox, function wall
-assets/js/functions.js   generated — the 94 expression functions the application accepts
+assets/js/functions.js   generated — the 175 expression functions the application accepts
 assets/img/         generated — every screenshot and campaign image the site uses (scada-*: the server's pages)
 tools/build-assets.py    regenerates assets/img from the original screenshots
 ```

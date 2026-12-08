@@ -285,7 +285,8 @@
       'Derivatives': 'Derivate e integrali', 'Filters': 'Filtri',
       'Windowed statistics': 'Statistiche su finestra', 'Global statistics': 'Statistiche globali',
       'Edges and timing': 'Fronti e temporizzazioni', 'Time and frequency': 'Tempo e frequenza',
-      'Compatibility': 'Compatibilità'
+      'Compatibility': 'Compatibilità', 'Compatibility (old formulas)': 'Compatibilità (formule vecchie)',
+      'Scaling and tests': 'Scalatura e test', 'Bits and words (PLC)': 'Bit e word (PLC)', 'Units': 'Unità di misura'
     };
     var both = function (it, en) {
       return it === en ? en : '<span data-it>' + it + '</span><span data-en>' + en + '</span>';
