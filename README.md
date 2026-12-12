@@ -1,16 +1,16 @@
 # PlcTraceViewer — website
 
 The product site for **PlcTraceViewer**, a signal recorder and analyser for Siemens
-S7-300/400/1200/1500 PLCs, and for **PTV SCADA Server**, its always-on server (from PTV 3.0.0, one setup for both). Published with GitHub Pages at
+S7-300/400/1200/1500 PLCs, and for **PTV SCADA Server**, its always-on server (PTV 3.1.0: one product, one setup for both). Published with GitHub Pages at
 <https://leo25122.github.io/PlcTraceViewer-site/>.
 
 ## Structure
 
 ```
 index.html          the product story (hero, workspace, speed, analysis, editions, FAQ)
-datasheet.html      the technical datasheet of PlcTraceViewer, DS-PTV-21 — prints as a proper document
+datasheet.html      the technical datasheet of PlcTraceViewer, DS-PTV-31 — prints as a proper document
 scada.html          the product story of PTV SCADA Server (hero, how it works, pages, history, alarms, licence, FAQ)
-datasheet-scada.html  the technical datasheet of the server, DS-PTVS-30
+datasheet-scada.html  the technical datasheet of the server, DS-PTVS-31
 faq.html            licensing, requirements and procedures, with the server's own group
 EULA.txt, EULA_SCADA.txt, THIRD-PARTY-NOTICES*.txt   the legal texts of the installations, readable before buying
 quickstart.html     from installing to the first recorded file, in ten steps

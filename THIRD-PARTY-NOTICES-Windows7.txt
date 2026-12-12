@@ -217,7 +217,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
   assembly, shipped unmodified (the release build obfuscates only the PTV
   assemblies), which the end user may replace with a compatible version.
   The complete corresponding source of the version distributed here is available
-  at https://github.com/leo25122/PlcTraceViewer-site/releases/download/v2.1.2/TKH.S7Plus.Net-0.6.1-source.zip
+  at https://github.com/leo25122/PlcTraceViewer-site/releases/download/v3.1.0/TKH.S7Plus.Net-0.6.1-source.zip
   and on written request through the existing PLC Trace Viewer support contact on
   the product site; no new contact address is introduced here.
 

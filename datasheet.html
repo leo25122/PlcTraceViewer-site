@@ -56,7 +56,7 @@
 
 <section class="doc-head">
   <div class="wrap">
-    <p class="crumb"><a href="index.html">PlcTraceViewer</a> / <b data-it>Scheda tecnica DS-PTV-21</b><b data-en>Datasheet DS-PTV-21</b></p>
+    <p class="crumb"><a href="index.html">PlcTraceViewer</a> / <b data-it>Scheda tecnica DS-PTV-31</b><b data-en>Datasheet DS-PTV-31</b></p>
     <h1 data-it>PlcTraceViewer: acquisizione, registrazione e analisi di segnali da PLC S7</h1>
     <h1 data-en>PlcTraceViewer: signal acquisition, recording and analysis for S7 PLCs</h1>
     <p class="lead" data-it>
@@ -67,8 +67,8 @@
     </p>
 
     <table class="doc-meta">
-      <tr><th data-it>Documento</th><th data-en>Document</th><td>DS-PTV-21</td></tr>
-      <tr><th data-it>Versione del programma</th><th data-en>Program version</th><td>2.1.19 <span style="font-weight:400;color:var(--ink-3)" data-it>(setup PTV 3.1.0; il server ha la <a href="datasheet-scada.html">sua scheda</a>)</span><span style="font-weight:400;color:var(--ink-3)" data-en>(PTV 3.1.0 setup; the server has <a href="datasheet-scada.html">its own datasheet</a>)</span></td></tr>
+      <tr><th data-it>Documento</th><th data-en>Document</th><td>DS-PTV-31</td></tr>
+      <tr><th data-it>Versione del programma</th><th data-en>Program version</th><td>3.1.0 <span style="font-weight:400;color:var(--ink-3)" data-it>(setup PTV 3.1.0; il server ha la <a href="datasheet-scada.html">sua scheda</a>)</span><span style="font-weight:400;color:var(--ink-3)" data-en>(PTV 3.1.0 setup; the server has <a href="datasheet-scada.html">its own datasheet</a>)</span></td></tr>
       <tr><th data-it>Piattaforma</th><th data-en>Platform</th><td><span data-it>Windows 10 / 11, 64 bit · Windows 7 SP1, 32 / 64 bit (setup a parte)</span><span data-en>Windows 10 / 11, 64-bit · Windows 7 SP1, 32 / 64-bit (separate setup)</span></td></tr>
       <tr><th data-it>Controllori</th><th data-en>Controllers</th><td>S7-300 / 400 / 1200 / 1500</td></tr>
     </table>
@@ -399,11 +399,11 @@
           </p>
           <table class="spec">
             <tr><td data-it>Grafici</td><td data-en>Charts</td>
-              <td data-it>più segnali su un asse dei tempi comune, zoom e spostamento, scala automatica che mantiene le interruzioni; da lontano un buco più stretto di un pixel è attraversato dalla linea, una fermata resta interrotta</td>
-              <td data-en>several signals on a common time axis, zoom and pan, automatic scaling that keeps gaps visible; zoomed out, a gap narrower than a pixel is drawn through, a stop stays a break</td></tr>
+              <td data-it>più segnali su un asse dei tempi comune, zoom e spostamento, scala automatica che mantiene le interruzioni; da lontano un buco più stretto di un pixel è attraversato dalla linea, una fermata resta interrotta; ogni traccia continua, tratteggiata o punteggiata</td>
+              <td data-en>several signals on a common time axis, zoom and pan, automatic scaling that keeps gaps visible; zoomed out, a gap narrower than a pixel is drawn through, a stop stays a break; every trace solid, dashed or dotted</td></tr>
             <tr><td data-it>Scale dei valori</td><td data-en>Value scales</td>
-              <td data-it>una scala per segnale, nel colore della traccia; lo stesso segnale aggiunto da più file (file di momenti diversi) è un segnale solo: una riga, un colore, una scala, con il tempo di tutti i file</td>
-              <td data-en>one scale per signal, in the colour of its trace; the same signal added from several files (files of different times) is one signal: one row, one colour, one scale, over the time of all the files</td></tr>
+              <td data-it>una scala per segnale, nel colore della traccia; lo stesso segnale aggiunto da più file (file di momenti diversi) è un segnale solo: una riga, un colore, una scala, con il tempo di tutti i file; stesso intervallo su ogni scala, oppure gli zeri allineati con ogni scala nel suo intervallo; la linea dello zero evidenziata, con spessore e colore a scelta, in ogni grafico (di serie spenta)</td>
+              <td data-en>one scale per signal, in the colour of its trace; the same signal added from several files (files of different times) is one signal: one row, one colour, one scale, over the time of all the files; the same range on every scale, or the zeros aligned with each scale keeping its own range; the zero line highlighted, thickness and colour of your choice, in every chart (off as standard)</td></tr>
             <tr><td data-it>Marker</td><td data-en>Markers</td>
               <td data-it>verticali e orizzontali, con differenza di tempo, differenza di valore e frequenza corrispondente; l'analisi dei marker si ripiega o si mette a lato del grafico</td>
               <td data-en>vertical and horizontal, with time difference, value difference and the matching frequency; the marker analysis folds or goes beside the chart</td></tr>
@@ -605,7 +605,7 @@
             <li><b>Non è un sistema di archiviazione storica.</b> È uno strumento per la messa in servizio e l'analisi dei guasti.</li>
             <li><b>Nessun accesso remoto oltre la rete locale.</b> Nessun servizio cloud e nessuna sincronizzazione esterna.</li>
             <li><b>Interfaccia web senza autenticazione.</b> Da usare solo su una rete di impianto protetta.</li>
-            <li><b>Windows 7 a 32 bit.</b> I grafici si disegnano in circa il doppio del tempo e la memoria per i grafici Live arriva al massimo a 512 MB.</li>
+            <li><b>Windows 7 a 32 bit.</b> I grafici si disegnano in circa il doppio del tempo e la memoria per i grafici Live arriva al massimo a 512 MB. L'analisi avanzata prende al massimo 3.000.000 di campioni alla volta, tutti i segnali spuntati insieme (il programma ha circa 2 GB di memoria).</li>
           </ul>
           <ul data-en>
             <li><b>Read-only.</b> The program does not write to the controller: it does not force variables, change the program or change the CPU state.</li>
@@ -615,7 +615,7 @@
             <li><b>Not a historian.</b> It is a tool for commissioning and fault analysis.</li>
             <li><b>No remote access beyond the local network.</b> No cloud services and no external synchronisation.</li>
             <li><b>Web interface without authentication.</b> Use it only on a protected plant network.</li>
-            <li><b>32-bit Windows 7.</b> Charts take about twice as long to draw and the Live chart memory is at most 512 MB.</li>
+            <li><b>32-bit Windows 7.</b> Charts take about twice as long to draw and the Live chart memory is at most 512 MB. The advanced analysis takes at most 3,000,000 samples at a time, every ticked signal together (the program has about 2 GB of memory).</li>
           </ul>
         </article>
 
@@ -885,7 +885,7 @@
       <a href="https://github.com/leo25122/PlcTraceViewer-site">GitHub</a>
     </p>
     <div class="legal">
-      <p><span data-it>PlcTraceViewer · scheda tecnica DS-PTV-21</span><span data-en>PlcTraceViewer · datasheet DS-PTV-21</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
+      <p><span data-it>PlcTraceViewer · scheda tecnica DS-PTV-31</span><span data-en>PlcTraceViewer · datasheet DS-PTV-31</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
       <p data-it>Siemens, SIMATIC, S7, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. PLC Trace Viewer è un prodotto indipendente e non è affiliato, sponsorizzato né approvato da Siemens AG.</p>
       <p data-en>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PLC Trace Viewer is an independent product and is not affiliated with, sponsored or endorsed by Siemens AG.</p>
     </div>
