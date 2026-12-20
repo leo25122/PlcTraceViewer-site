@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PVR · guida rapida</title>
+<meta name="description" content="Dalla prima installazione al primo file registrato: collegamento al PLC S7, nomi dei segnali, scelta dei canali, verifica della velocità, registrazione e analisi.">
+<meta name="theme-color" content="#071f3c">
+<link rel="canonical" href="https://www.processvaluerecorder.com/quickstart.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PVR · quick start">
+<meta property="og:description" content="From installing to your first recorded file: connecting to the S7 PLC, signal names, channels, rate check, recording and analysis.">
+<meta property="og:image" content="https://www.processvaluerecorder.com/assets/img/app-workspace.webp">
+<meta property="og:url" content="https://www.processvaluerecorder.com/quickstart.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="256x256" href="assets/favicon-256.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=20261009b">
+</head>
+<body data-title-it="PVR · guida rapida" data-title-en="PVR · quick start"
+      data-desc-it="Dalla prima installazione al primo file registrato: collegamento al PLC S7, nomi dei segnali, scelta dei canali, verifica della velocità, registrazione e analisi."
+      data-desc-en="From installing to your first recorded file: connecting to the S7 PLC, signal names, choosing channels, checking the rate, recording and analysis.">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span><small>3.2.0</small></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="scada.html">SCADA</a>
+      <a href="quickstart.html" class="here" data-it>Guida rapida</a><a href="quickstart.html" class="here" data-en>Quick start</a>
+      <a href="datasheet.html" data-it>Scheda tecnica</a><a href="datasheet.html" data-en>Datasheet</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Lingua / Language">
+        <button type="button" data-lang-btn="it" aria-pressed="true">IT</button><span>/</span><button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-sm" href="index.html#download"><span data-it>Scarica</span><span data-en>Download</span></a>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false">Menu</button>
+    </div>
+  </div>
+  <div class="menu">
+    <a href="index.html">Home</a>
+    <a href="quickstart.html" data-it>Guida rapida</a><a href="quickstart.html" data-en>Quick start</a>
+    <a href="datasheet.html" data-it>Scheda tecnica</a><a href="datasheet.html" data-en>Datasheet</a>
+    <a href="faq.html">FAQ</a>
+    <a href="index.html#download" data-it>Scarica</a><a href="index.html#download" data-en>Download</a>
+  </div>
+</header>
+
+<main>
+
+<section class="doc-head">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">PVR</a> / <b data-it>Guida rapida</b><b data-en>Quick start</b></p>
+    <h1 data-it>Dal download alla prima registrazione</h1>
+    <h1 data-en>From download to your first recording</h1>
+    <p class="lead" data-it>
+      Dieci passi, nell'ordine in cui si fanno in impianto. Il primo vale anche per la versione Free; dal secondo serve la licenza PRO, perché collegamento al PLC e registrazione sono funzioni PRO. Nel programma il tasto <b>F1</b> apre il manuale all'argomento della finestra in cui ti trovi.
+    </p>
+    <p class="lead" data-en>
+      Ten steps, in the order you do them on site. The first also applies to the Free version; from the second you need a PRO licence, because connecting to the PLC and recording are PRO features. In the program, <b>F1</b> opens the manual at the topic of the window you are in.
+    </p>
+    <div class="note" style="max-width:76ch">
+      <b data-it>Prima di partire.</b><b data-en>Before you start.</b>
+      <span data-it> Servono l'indirizzo IP della CPU e un cavo di rete.</span>
+      <span data-en> You need the CPU's IP address and a network cable.</span>
+    </div>
+  </div>
+</section>
+
+<section class="doc-body">
+  <div class="wrap">
+    <div class="doc">
+
+      <aside class="toc" data-spy>
+        <h4 data-it>Passi</h4><h4 data-en>Steps</h4>
+        <ol>
+          <li><a href="#installa" data-it>Installa</a><a href="#installa" data-en>Install</a></li>
+          <li><a href="#collega" data-it>Collega la CPU</a><a href="#collega" data-en>Connect the CPU</a></li>
+          <li><a href="#nomi" data-it>Nomi dei segnali</a><a href="#nomi" data-en>Signal names</a></li>
+          <li><a href="#canali" data-it>Scegli i canali</a><a href="#canali" data-en>Choose the channels</a></li>
+          <li><a href="#velocita" data-it>Intervallo di campionamento</a><a href="#velocita" data-en>Sampling interval</a></li>
+          <li><a href="#registra" data-it>Registra</a><a href="#registra" data-en>Record</a></li>
+          <li><a href="#analizza" data-it>Analizza</a><a href="#analizza" data-en>Analyse</a></li>
+          <li><a href="#dashboard" data-it>Dashboard web</a><a href="#dashboard" data-en>Web dashboard</a></li>
+          <li><a href="#ring" data-it>PVR FastCapture</a><a href="#ring" data-en>PVR FastCapture</a></li>
+          <li><a href="#problemi" data-it>Risoluzione dei problemi</a><a href="#problemi" data-en>Troubleshooting</a></li>
+        </ol>
+      </aside>
+
+      <div>
+
+        <article class="doc-sec" id="installa">
+          <h2 data-it>1. Installazione</h2><h2 data-en>1. Installation</h2>
+          <p data-it>
+            Scarica <span class="mono">PVR_Setup_v3.2.0.exe</span> e avvialo: è il setup unico di PVR 3.2.0 e nella pagina Opzioni scegli <b>PVR</b> (3.2.0) ed eventualmente <b>PVR SCADA Server</b>. Se Windows SmartScreen segnala che l'editore non è riconosciuto, scegli <em>Ulteriori informazioni → Esegui comunque</em>: il file di installazione non è firmato con un certificato commerciale e si scarica dalla pagina delle release su GitHub.
+          </p>
+          <p data-en>
+            Download <span class="mono">PVR_Setup_v3.2.0.exe</span> and run it: it is the single PVR 3.2.0 setup, and on its Options page you choose <b>PVR</b> (3.2.0) and, if you want it, <b>PVR SCADA Server</b>. If Windows SmartScreen reports that the publisher is not recognised, choose <em>More info → Run anyway</em>: the installer is not signed with a commercial certificate and is downloaded from the GitHub releases page.
+          </p>
+          <p data-it>
+            Il runtime è incluso nell'installazione. Se scegli di installare la dashboard web, il servizio viene registrato e avviato automaticamente. Per un aggiornamento, chiudi prima la versione precedente.
+          </p>
+          <p data-en>
+            The runtime is included in the installer. If you choose to install the web dashboard, its service is registered and started automatically. When updating, close the previous version first.
+          </p>
+          <div class="note">
+            <b data-it>Il server.</b><b data-en>The server.</b>
+            <span data-it> Questa guida riguarda PVR. I primi passi di PVR SCADA Server (servizio, linee e tag, pagine) sono nella <a href="scada.html#come">sua pagina</a> e nel manuale servito dal server stesso.</span>
+            <span data-en> This guide covers PVR. The first steps of PVR SCADA Server (service, lines and tags, pages) are on <a href="scada.html#come">its page</a> and in the manual served by the server itself.</span>
+          </div>
+        </article>
+
+        <article class="doc-sec" id="collega">
+          <h2 data-it>2. Collegamento alla CPU <span class="docnum">PRO</span></h2>
+          <h2 data-en>2. Connecting to the CPU <span class="docnum">PRO</span></h2>
+          <div class="note" style="margin-bottom:16px">
+            <span data-it>Da qui in poi serve la licenza PRO. La versione Free apre e analizza le registrazioni esistenti, ma non acquisisce e non registra.</span>
+            <span data-en>From here on you need a PRO licence. The Free version opens and analyses existing recordings, but does not acquire or record.</span>
+          </div>
+          <p data-it>
+            Apri la finestra Live, inserisci l'indirizzo IP della CPU e scegli il tipo di collegamento. <b>S7 Native</b> comprende PUT/GET e, sulle CPU recenti, S7comm-Plus; <b>OPC UA</b> è l'alternativa che legge per nome quando il server OPC UA è attivo sulla CPU.
+          </p>
+          <p data-en>
+            Open the Live window, enter the CPU's IP address and choose the connection type. <b>S7 Native</b> covers PUT/GET and, on recent CPUs, S7comm-Plus; <b>OPC UA</b> is the alternative that reads by name when the OPC UA server is enabled on the CPU.
+          </p>
+          <figure class="shot" style="max-width:220px;margin:14px 0">
+            <img src="assets/img/tip-new-live.webp" width="165" height="99" loading="lazy" decoding="async"
+                 alt="New Live button in PVR.">
+          </figure>
+          <p data-it>
+            Prima di premere <em>Connect</em>, usa <b>Test TCP</b> per verificare che la porta 102 sia raggiungibile. Il <b>test approfondito</b> invia anche una richiesta di connessione ISO-on-TCP: rileva rack e slot errati e i tunnel che inoltrano la porta 102 senza che dall'altra parte ci sia una CPU S7.
+          </p>
+          <p data-en>
+            Before pressing <em>Connect</em>, use <b>Test TCP</b> to check that port 102 is reachable. The <b>deep test</b> also sends an ISO-on-TCP connection request: it detects wrong rack and slot settings and tunnels that forward port 102 without an S7 CPU on the other side.
+          </p>
+          <figure class="shot" style="max-width:420px;margin-top:14px" data-zoom="assets/img/dialog-s7.webp">
+            <img src="assets/img/dialog-s7.webp" width="544" height="815" loading="lazy" decoding="async"
+                 alt="S7 connection settings: port, rack, slot auto, timeouts, attempts, PVR FastCapture and the two connection tests.">
+          </figure>
+          <figcaption style="max-width:420px">
+            <span data-it>Slot &laquo;auto&raquo; (il valore iniziale): la CPU si riconosce da sola, S7-300 o S7-1500. Con un numero si usa sempre quello slot: 1 per S7-1500 e S7-1200, 2 per S7-300, 3 per S7-400. Rack 0 per tutte.</span>
+            <span data-en>Slot &ldquo;auto&rdquo; (the default): the CPU is recognised by itself, S7-300 or S7-1500. With a number that slot is always used: 1 for S7-1500 and S7-1200, 2 for S7-300, 3 for S7-400. Rack 0 for all.</span>
+          </figcaption>
+          <div class="note" style="margin-top:20px">
+            <b data-it>Con VPN o collegamento remoto:</b><b data-en>With a VPN or a remote link:</b>
+            <span data-it>aumenta i timeout. Un timeout indica un problema di tempi o di percorso di rete, non un modello di CPU sbagliato; il programma non prova altre famiglie di CPU.</span>
+            <span data-en>increase the timeouts. A timeout means a timing or network-path problem, not a wrong CPU model; the program does not try other CPU families.</span>
+          </div>
+        </article>
+
+        <article class="doc-sec" id="nomi">
+          <h2 data-it>3. Nomi dei segnali</h2><h2 data-en>3. Signal names</h2>
+          <p data-it>
+            Un indirizzo come <span class="mono">DB38.DBD64</span> non dice nulla a chi apre il file dopo qualche mese. I nomi si possono ottenere in quattro modi, anche combinati.
+          </p>
+          <p data-en>
+            An address such as <span class="mono">DB38.DBD64</span> means nothing to whoever opens the file a few months later. Names can be obtained in four ways, which can also be combined.
+          </p>
+
+          <h3 data-it>a) Dal progetto TIA</h3><h3 data-en>a) From the TIA project</h3>
+          <figure class="shot" style="max-width:560px;margin-bottom:16px">
+            <img src="assets/img/tip-tia-project.webp" width="668" height="113" loading="lazy" decoding="async"
+                 alt="In-app hint: read data blocks from a TIA Portal project.">
+          </figure>
+
+          <h3 data-it>b) Da una tabella dei tag</h3><h3 data-en>b) From a tag table</h3>
+          <figure class="shot" style="max-width:520px;margin-bottom:16px">
+            <img src="assets/img/tip-import-tags.webp" width="589" height="119" loading="lazy" decoding="async"
+                 alt="In-app hint: import PLC tag tables exported from TIA Portal.">
+          </figure>
+
+          <h3 data-it>c) Dalla CPU</h3><h3 data-en>c) From the CPU</h3>
+          <figure class="shot" style="max-width:560px;margin-bottom:16px">
+            <img src="assets/img/tip-reread.webp" width="650" height="96" loading="lazy" decoding="async"
+                 alt="In-app hint: re-read the tags directly from the PLC.">
+          </figure>
+
+          <h3 data-it>d) Dal blocco DB_Trace</h3><h3 data-en>d) From the DB_Trace block</h3>
+          <figure class="shot" style="max-width:600px;margin-bottom:8px">
+            <img src="assets/img/tip-trace-db.webp" width="711" height="78" loading="lazy" decoding="async"
+                 alt="In-app hint: add the channels of the standard DB_Trace block, no addresses to type.">
+          </figure>
+          <p data-it>
+            Su S7-1200 e S7-1500 l'elenco e la struttura dei blocchi si leggono dalla CPU anche senza il progetto. È il modo più rapido quando sei in impianto e non hai il progetto a disposizione.
+          </p>
+          <p data-en>
+            On S7-1200 and S7-1500 the block list and structure are read from the CPU even without the project. It is the quickest way when you are on site without the project.
+          </p>
+        </article>
+
+        <article class="doc-sec" id="canali">
+          <h2 data-it>4. Scelta dei canali</h2><h2 data-en>4. Choosing the channels</h2>
+          <p data-it>
+            Nell'albero a sinistra ci sono ingressi, uscite, merker e tutti i blocchi dati. Trascina una variabile nell'elenco dei canali attivi; trascinando un intero DB si aggiungono tutte le sue variabili.
+          </p>
+          <p data-en>
+            The tree on the left holds inputs, outputs, memory bits and all data blocks. Drag a variable into the active-channel list; dragging a whole DB adds all of its variables.
+          </p>
+          <div class="g2" style="gap:20px;align-items:start;margin-top:16px">
+            <figure class="shot" style="max-height:340px;overflow:hidden" data-zoom="assets/img/app-tree.webp">
+              <img src="assets/img/app-tree.webp" width="336" height="1023" loading="lazy" decoding="async"
+                   alt="Data block browser with the PLC's blocks.">
+            </figure>
+            <figure class="shot" style="max-height:340px;overflow:hidden" data-zoom="assets/img/app-grid.webp">
+              <img src="assets/img/app-grid.webp" width="1184" height="988" loading="lazy" decoding="async"
+                   alt="Active channels with address, type, live value, quality, measured period and rate.">
+            </figure>
+          </div>
+          <p style="margin-top:16px" data-it>
+            Con <b>Save preset</b> salvi l'elenco e la volta successiva lo ricarichi subito. <b>Del</b> rimuove i canali selezionati.
+          </p>
+          <p style="margin-top:16px" data-en>
+            <b>Save preset</b> saves the list so you can load it again next time. <b>Del</b> removes the selected channels.
+          </p>
+        </article>
+
+        <article class="doc-sec" id="velocita">
+          <h2 data-it>5. Intervallo di campionamento</h2><h2 data-en>5. Sampling interval</h2>
+          <p data-it>
+            Scegli l'intervallo, da 1 ms a 5 s, e la dimensione alla quale i file ruotano. Il pannello ACQUISITION mostra frequenza e periodo reali, numero di campioni acquisiti e numero di canali che rispondono.
+          </p>
+          <p data-en>
+            Choose the interval, from 1 ms to 5 s, and the size at which files rotate. The ACQUISITION panel shows the real rate and period, the number of samples acquired and the number of channels that answer.
+          </p>
+          <figure class="shot" style="max-width:330px;margin:14px 0">
+            <img src="assets/img/app-acquisition.webp" width="397" height="218" loading="lazy" decoding="async"
+                 alt="Acquisition panel: rate, period, samples, duration, files, OK/total, channels and interval.">
+          </figure>
+          <p data-it>
+            Se la CPU, con quei canali, non riesce a mantenere l'intervallo richiesto, il programma lo segnala <em>prima</em> di aprire il primo file e propone l'intervallo raggiungibile:
+          </p>
+          <p data-en>
+            If the CPU, with those channels, cannot keep the requested interval, the program reports it <em>before</em> the first file is opened and suggests the interval that can be reached:
+          </p>
+          <figure class="shot" style="max-width:440px;margin:14px 0">
+            <img src="assets/img/app-rate-warning.webp" width="430" height="22" loading="lazy" decoding="async"
+                 alt="Status bar: 1 ms does not fit — use 10 ms.">
+          </figure>
+          <div class="note note-brand">
+            <span data-it>Accanto a ogni canale ci sono <b>PERIOD</b> e <b>RATE</b>: il periodo con cui il canale viene <em>effettivamente</em> letto e la frequenza corrispondente. Un rallentamento si vede qui.</span>
+            <span data-en>Next to each channel are <b>PERIOD</b> and <b>RATE</b>: the period at which the channel is <em>actually</em> read and the matching rate. A slowdown shows up here.</span>
+          </div>
+        </article>
+
+        <article class="doc-sec" id="registra">
+          <h2 data-it>6. Registrazione</h2><h2 data-en>6. Recording</h2>
+          <p data-it>
+            Scegli la cartella di destinazione (all'inizio <span class="mono">PVR\Traces</span> nella cartella Documenti, in qualsiasi lingua sia Windows) e premi <b>START REC</b>. Ogni campione viene salvato con l'istante in cui è stato letto; i valori non letti restano mancanti e non vengono sostituiti con zero.
+          </p>
+          <p data-en>
+            Choose the destination folder (at first <span class="mono">PVR\Traces</span> in your Documents folder, whatever the language of Windows) and press <b>START REC</b>. Each sample is saved with the time it was read; values that were not read stay missing and are not replaced with zero.
+          </p>
+          <p data-it>
+            La registrazione la scrive un processo registratore: se chiudi la finestra Live scegli <b>Keep recording</b> e continua; il pulsante <b>Live</b> la ritrova.
+          </p>
+          <p data-en>
+            The recording is written by a recorder process: if you close the Live window choose <b>Keep recording</b> and it goes on; the <b>Live</b> button finds it again.
+          </p>
+          <p data-it>
+            Per scrivere solo intorno a un evento, prima di START REC imposta un trigger con il pulsante <b>Trigger</b>, l'ultimo della barra: il canale e la condizione che fanno partire una cattura, quando si ferma e quanti secondi tenere prima e dopo. START REC lo arma e il badge grigio <b>ARMED</b> lo dice; il REC rosso compare solo mentre una cattura viene scritta.
+          </p>
+          <p data-en>
+            To write only around an event, set a trigger with the <b>Trigger</b> button, last in the toolbar, before START REC: the channel and the condition that start a capture, when it stops and how many seconds to keep before and after. START REC arms it and the grey <b>ARMED</b> badge says so; the red REC shows only while a capture is written.
+          </p>
+          <p data-it>
+            Un canale può anche essere una formula sugli altri: tasto destro sui canali → <b>Add formula…</b>. Si calcola a ogni lettura, anche su PVR FastCapture, e si registra con gli altri, anche se aggiunto a registrazione avviata.
+          </p>
+          <p data-en>
+            A channel can also be a formula on the others: right-click the channels → <b>Add formula…</b>. It is computed at every read, on PVR FastCapture too, and recorded with the others, also when added during a recording.
+          </p>
+          <figure class="shot" style="max-width:240px;margin:14px 0">
+            <img src="assets/img/tip-folder.webp" width="316" height="28" loading="lazy" decoding="async"
+                 alt="Output folder button.">
+          </figure>
+          <figure class="shot" style="margin:16px 0" data-zoom="assets/img/app-charts-wide.webp">
+            <img src="assets/img/app-charts-wide.webp" width="1182" height="498" loading="lazy" decoding="async"
+                 alt="Live charts of several signals while the recording is running.">
+          </figure>
+          <figcaption style="margin:-8px 0 18px">
+            <span data-it>I grafici si possono consultare mentre il file viene scritto.</span>
+            <span data-en>The charts can be viewed while the file is being written.</span>
+          </figcaption>
+
+          <p data-it>
+            I file sono raccolti in una cartella per giorno e ruotano alla dimensione impostata. I file più vecchi vengono eliminati secondo il periodo di conservazione; il file in scrittura non viene mai toccato. La registrazione può durare tutta la notte: ogni riga resta anche sul PC finché non è nel file, e un'interruzione della scrittura viene segnalata subito nel registro senza perdere righe.
+          </p>
+          <p data-en>
+            Files are collected in one folder per day and rotate at the size you set. The oldest files are deleted according to the retention period; the file being written is never touched. A recording can run all night: every row is also kept on the PC until it is in the file, and an interruption of writing is reported immediately in the log without losing rows.
+          </p>
+        </article>
+
+        <article class="doc-sec" id="analizza">
+          <h2 data-it>7. Analisi, anche durante la registrazione</h2><h2 data-en>7. Analysis, also during recording</h2>
+          <p data-it>
+            Con un doppio clic su un canale si apre la finestra di analisi, che continua a ricevere il segnale. Gli altri canali si trascinano nella finestra per sovrapporli sullo stesso asse dei tempi.
+          </p>
+          <p data-en>
+            Double-click a channel to open the analysis window, which keeps receiving the signal. Drag other channels into the window to overlay them on the same time axis.
+          </p>
+          <figure class="shot" style="margin:16px 0" data-zoom="assets/img/analysis-2.webp">
+            <img src="assets/img/analysis-2.webp" width="1516" height="907" loading="lazy" decoding="async"
+                 alt="Analysis window with vertical markers comparing events in time.">
+          </figure>
+          <p data-it>
+            Posiziona due marker verticali (<b>M</b>) e uno o più marker orizzontali (<b>H</b>): la tabella sotto il grafico calcola ΔT, la frequenza corrispondente e la differenza di ogni segnale tra i due marker. La tabella si può copiare in un rapporto.
+          </p>
+          <p data-en>
+            Place two vertical markers (<b>M</b>) and one or more horizontal markers (<b>H</b>): the table below the chart calculates ΔT, the matching frequency and each signal's difference between the two markers. The table can be copied into a report.
+          </p>
+          <p data-it>
+            Sugli schermi bassi la tabella si ripiega alla riga del titolo (<b>Fold</b>) o si mette a lato del grafico (<b>Beside</b>). Con il tasto destro → <b>Display as</b> ogni segnale, dal vivo o registrato, si guarda come un altro tipo — una WORD come INT o in esadecimale, un REAL nei suoi bit — senza cambiare la registrazione.
+          </p>
+          <p data-en>
+            On a low screen the table folds to its title line (<b>Fold</b>) or goes beside the chart (<b>Beside</b>). Right-click → <b>Display as</b> shows any signal, live or recorded, as another type — a WORD as INT or in hexadecimal, a REAL as its bits — without changing the recording.
+          </p>
+          <figure class="shot" style="margin:16px 0" data-zoom="assets/img/analysis-markers.webp">
+            <img src="assets/img/analysis-markers.webp" width="1400" height="176" loading="lazy" decoding="async"
+                 alt="Marker analysis table with time difference, frequency and per-signal differences.">
+          </figure>
+          <figure class="shot" style="margin:16px 0" data-zoom="assets/img/analysis-3.webp">
+            <img src="assets/img/analysis-3.webp" width="1516" height="903" loading="lazy" decoding="async"
+                 alt="Detailed signal analysis with statistics and synchronised trends.">
+          </figure>
+          <figcaption style="margin:-8px 0 18px">
+            <span data-it>Statistiche del tratto selezionato e dell'intero segnale, sempre accanto al grafico.</span>
+            <span data-en>Statistics of the selected span and of the whole signal, always next to the chart.</span>
+          </figcaption>
+
+          <p data-it>
+            Da qui si esportano in CSV solo i canali e il tratto necessari, oppure l'immagine del grafico (entrambe funzioni PRO). Se un canale deve essere una <em>formula</em> invece di un indirizzo, ad esempio una derivata, un filtro o un valore efficace, l'editor delle espressioni mostra la curva mentre la scrivi.
+          </p>
+          <p data-en>
+            From here you export only the channels and the span you need as CSV, or the chart as an image (both PRO features). If a channel should be a <em>formula</em> instead of an address, for example a derivative, a filter or an RMS value, the expression editor shows the curve as you write it.
+          </p>
+          <p data-it>
+            <b>Analisi avanzata</b> <span class="docnum">PRO</span>: <em>Tools → Advanced analysis…</em> su un file aperto, oppure il pulsante <em>Advanced analysis</em> nella finestra Live. Spunta i segnali a sinistra e scegli l'intervallo (intera registrazione, ciò che mostra il grafico, fra i marker A e B); con <em>Add view</em> aggiungi spettri, armoniche, risposta al gradino, cicli e fronti, con <em>Measurements → Add</em> le misure con la loro unità. Tutto è calcolato sull'istante esatto di ogni campione; un esempio passo per passo è nell'help (F1 → <em>4a · Advanced analysis</em>).
+          </p>
+          <p data-en>
+            <b>Advanced analysis</b> <span class="docnum">PRO</span>: <em>Tools → Advanced analysis…</em> on an open file, or the <em>Advanced analysis</em> button in the Live window. Tick the signals on the left and choose the interval (whole recording, what the chart shows, between markers A and B); <em>Add view</em> adds spectra, harmonics, step response, cycles and edges, <em>Measurements → Add</em> the measurements with their units. Everything is computed on the exact instant of every sample; a step-by-step example is in the help (F1 → <em>4a · Advanced analysis</em>).
+          </p>
+        </article>
+
+        <article class="doc-sec" id="dashboard">
+          <h2 data-it>8. Dashboard web (PRO)</h2><h2 data-en>8. Web dashboard (PRO)</h2>
+          <figure class="shot" style="max-width:380px;margin-bottom:14px">
+            <img src="assets/img/tip-web.webp" width="440" height="94" loading="lazy" decoding="async"
+                 alt="In-app hint for opening the web dashboard.">
+          </figure>
+          <p data-it>
+            Il pulsante <b>Web</b> apre la pagina; il servizio è già attivo in background sulla porta 8085. Da qualsiasi PC della rete di impianto si vedono i valori correnti e si comanda la registrazione <b>dell'applicazione</b>, non una copia; una registrazione protetta si ferma solo con la sua password. La pagina non ha autenticazione: usala solo su una rete di impianto protetta.
+          </p>
+          <p data-en>
+            The <b>Web</b> button opens the page; the service is already running in the background on port 8085. From any PC on the plant network you see the current values and control the recording <b>of the application</b>, not a copy; a protected recording stops only with its password. The page has no authentication: use it only on a protected plant network.
+          </p>
+          <p data-it>
+            Durante una registrazione su trigger la pagina mostra lo stesso badge della finestra Live (ARMED, CAPTURE n).
+          </p>
+          <p data-en>
+            During a recording on a trigger the page shows the same badge as the Live window (ARMED, CAPTURE n).
+          </p>
+        </article>
+
+        <article class="doc-sec" id="ring">
+          <h2 data-it>9. PVR FastCapture: campionamento nel PLC</h2><h2 data-en>9. PVR FastCapture: sampling in the PLC</h2>
+          <p data-it>
+            Per vedere ogni scan, o quando la CPU non risponde abbastanza in fretta, il campionamento si sposta nel PLC. Con <em>Trace DB → Export</em> il programma genera tre file (<span class="mono">DB_PVR_FastCapture.db</span>, <span class="mono">FC_PVR_FastCapture.scl</span>, <span class="mono">FC_PVR_FastCaptureMap.scl</span>) da importare in TIA come sorgenti esterne. Ogni campione porta l'orologio del PLC al microsecondo.
+          </p>
+          <p data-en>
+            To see every scan, or when the CPU does not answer fast enough, sampling moves into the PLC. With <em>Trace DB → Export</em> the program generates three files (<span class="mono">DB_PVR_FastCapture.db</span>, <span class="mono">FC_PVR_FastCapture.scl</span>, <span class="mono">FC_PVR_FastCaptureMap.scl</span>) to import into TIA as external sources. Every sample carries the PLC's clock to the microsecond.
+          </p>
+          <figure class="shot" style="max-width:480px;margin:16px 0" data-zoom="assets/img/dialog-fastcapture.webp">
+            <img src="assets/img/dialog-fastcapture.webp" width="624" height="910" loading="lazy" decoding="async"
+                 alt="PVR FastCapture export: PLC time on every sample, signals per data type, buffer depth, PLC memory and KB a second to read.">
+          </figure>
+          <p data-it>
+            Scegli ogni quanto ti aspetti che giri il blocco, quanti segnali per tipo e la profondità del buffer, lasciando qualche posizione libera: per aggiungere un segnale in seguito basta una riga in <span class="mono">FC_PVR_FastCaptureMap</span>, senza esportare di nuovo. Il blocco <span class="mono">DB_PVR_FastCapture</span> deve restare <b>non ottimizzato</b>, con PUT/GET abilitato. <span class="mono">FC_PVR_FastCaptureMap</span> e poi <span class="mono">FC_PVR_FastCapture(Enable := TRUE, MinGap_us := 0)</span> si richiamano dove servono i segnali: un OB ciclico, OB1 o una vostra FC. I blocchi generati da versioni precedenti (<span class="mono">DB_TraceHS</span>) continuano a funzionare.
+          </p>
+          <p data-en>
+            Choose how often you expect the block to run, how many signals of each type and the buffer depth, leaving a few positions free: to add a signal later, one line in <span class="mono">FC_PVR_FastCaptureMap</span> is enough, without exporting again. The <span class="mono">DB_PVR_FastCapture</span> block must stay <b>non-optimised</b>, with PUT/GET enabled. <span class="mono">FC_PVR_FastCaptureMap</span> and then <span class="mono">FC_PVR_FastCapture(Enable := TRUE, MinGap_us := 0)</span> are called where the signals are needed: a cyclic interrupt OB, OB1 or one of your FCs. Blocks generated by earlier versions (<span class="mono">DB_TraceHS</span>) keep working.
+          </p>
+          <p data-it>
+            Collegato alla CPU, tasto destro sul nodo <b>PVR FastCapture</b> dell'albero → <em>Take the signal names from TIA</em>: i canali prendono i nomi veri delle variabili che il programma mette sugli slot, letti dal progetto aperto in TIA Portal (tutto il programma, un blocco o un file esportato). Se uno slot è scritto in più posti vince l'ultimo appoggio che il PLC esegue, e la finestra lo segnala.
+          </p>
+          <p data-en>
+            Once connected to the CPU, right-click the <b>PVR FastCapture</b> node of the browser → <em>Take the signal names from TIA</em>: the channels take the real names of the variables the program puts on the slots, read from the project open in TIA Portal (the whole program, one block or an exported file). When a slot is written in more than one place the last write the PLC executes wins, and the window says so.
+          </p>
+          <div class="note">
+            <span data-it>I blocchi sono <b>nuovi</b>: quelli esistenti non vengono modificati e nessun DB in uso viene reinizializzato. Il caricamento si può fare in RUN.</span>
+            <span data-en>The blocks are <b>new</b>: existing blocks are not modified and no DB in use is reinitialised. They can be downloaded in RUN.</span>
+          </div>
+        </article>
+
+        <article class="doc-sec" id="problemi">
+          <h2 data-it>10. Risoluzione dei problemi</h2><h2 data-en>10. Troubleshooting</h2>
+          <div class="tbl">
+            <table>
+              <thead>
+                <tr data-it><th>Sintomo</th><th>Causa più frequente</th></tr>
+                <tr data-en><th>Symptom</th><th>Most frequent cause</th></tr>
+              </thead>
+              <tbody>
+                <tr data-it><td>Timeout durante il collegamento</td><td>Rete o instradamento, non il modello di CPU: prova <b>Test TCP</b> e poi il test approfondito. Con una VPN aumenta i timeout.</td></tr>
+                <tr data-en><td>Timeout while connecting</td><td>Network or routing, not the CPU model: try <b>Test TCP</b> and then the deep test. With a VPN, increase the timeouts.</td></tr>
+                <tr data-it><td>La connessione viene rifiutata subito</td><td>Rack o slot errati, oppure l'accesso PUT/GET non è abilitato nella configurazione della CPU.</td></tr>
+                <tr data-en><td>The connection is refused immediately</td><td>Wrong rack or slot, or PUT/GET access is not enabled in the CPU configuration.</td></tr>
+                <tr data-it><td>«PUT/GET off» in alto nella finestra Live</td><td>Sulla CPU l'accesso PUT/GET non è abilitato: le variabili si leggono per nome, più lentamente e senza PVR FastCapture. Abilita PUT/GET e premi di nuovo <b>Connect</b>, anche senza chiudere la finestra: i canali passano da soli alla lettura veloce.</td></tr>
+                <tr data-en><td>“PUT/GET off” at the top of the Live window</td><td>PUT/GET access is not enabled on the CPU: variables are read by name, more slowly and without PVR FastCapture. Enable PUT/GET and press <b>Connect</b> again, even without closing the window: the channels switch to the fast read by themselves.</td></tr>
+                <tr data-it><td>Un DB non si legge per indirizzo</td><td>È un DB ad <b>accesso ottimizzato</b> e non ha indirizzi assoluti. Serve OPC UA o S7comm-Plus.</td></tr>
+                <tr data-en><td>A DB cannot be read by address</td><td>It is a DB with <b>optimised access</b> and has no absolute addresses. OPC UA or S7comm-Plus is needed.</td></tr>
+                <tr data-it><td>«1 ms does not fit — use 10 ms»</td><td>Con quei canali la CPU non risponde abbastanza in fretta. Riduci i canali, accetta l'intervallo proposto o sposta il campionamento nel PLC (passo 9).</td></tr>
+                <tr data-en><td>“1 ms does not fit — use 10 ms”</td><td>With those channels the CPU does not answer fast enough. Reduce the channels, accept the suggested interval or move sampling into the PLC (step 9).</td></tr>
+                <tr data-it><td>Il periodo di un canale aumenta</td><td>Controlla la colonna PERIOD: a rallentare è la CPU o la rete, non l'interfaccia, perché l'acquisizione gira in un processo separato.</td></tr>
+                <tr data-en><td>A channel's period increases</td><td>Check the PERIOD column: it is the CPU or the network that is slowing down, not the user interface, because acquisition runs in a separate process.</td></tr>
+                <tr data-it><td>La dashboard web non si apre</td><td>È una funzione PRO e il servizio deve essere attivo; verifica che la porta 8085 non sia occupata o bloccata dal firewall.</td></tr>
+                <tr data-en><td>The web dashboard does not open</td><td>It is a PRO feature and the service must be running; check that port 8085 is not in use or blocked by the firewall.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:20px" data-it>
+            Il manuale completo è incluso nel programma e si apre con <b>F1</b>.
+          </p>
+          <p style="margin-top:20px" data-en>
+            The full manual is included in the program and opens with <b>F1</b>.
+          </p>
+          <p style="margin-top:22px">
+            <a class="btn" href="index.html#download" data-it>Scarica PVR</a>
+            <a class="btn" href="index.html#download" data-en>Download PVR</a>
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin-bottom:6px">
+      <a href="index.html">Home</a> ·
+      <a href="quickstart.html" data-it>Guida rapida</a><a href="quickstart.html" data-en>Quick start</a> ·
+      <a href="datasheet.html" data-it>Scheda tecnica</a><a href="datasheet.html" data-en>Datasheet</a> ·
+      <a href="faq.html">FAQ</a> ·
+      <a href="whats-new.html" data-it>Novità</a><a href="whats-new.html" data-en>What's new</a> ·
+      <a href="https://github.com/leo25122/pvr-site">GitHub</a>
+    </p>
+    <p style="margin-bottom:6px"><span data-it>Assistenza</span><span data-en>Support</span>: <a href="mailto:support@processvaluerecorder.com">support@processvaluerecorder.com</a> · <span data-it>Informazioni e licenze</span><span data-en>Information and licences</span>: <a href="mailto:info@processvaluerecorder.com">info@processvaluerecorder.com</a></p>
+    <div class="legal">
+      <p><span data-it>PVR · guida rapida</span><span data-en>PVR · quick start</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
+      <p data-it>Siemens, SIMATIC, S7, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. Process Value Recorder è un prodotto indipendente e non è affiliato, sponsorizzato né approvato da Siemens AG.</p>
+      <p data-en>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. Process Value Recorder is an independent product and is not affiliated with, sponsored or endorsed by Siemens AG.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lb" id="lightbox">
+  <button class="x" type="button"><span data-it>Chiudi</span><span data-en>Close</span></button>
+  <img alt="">
+  <p class="cap"></p>
+</dialog>
+
+<script src="assets/js/site.js?v=20261207a"></script>
+</body>
+</html>
