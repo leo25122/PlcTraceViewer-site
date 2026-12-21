@@ -13,12 +13,12 @@
   /* ── language ─────────────────────────────────────────────────────────── */
   var META = {
     it: {
-      title: 'PVR · registrazione e analisi di segnali per PLC S7',
+      title: 'PVR – Process Value Recorder | Registra e analizza i segnali dei PLC S7',
       desc: 'Registratore e analizzatore di segnali per PLC S7-300, 400, 1200 e 1500. Acquisizione in un ' +
             'processo separato, ora di lettura reale per ogni campione, valori mancanti mai sostituiti con zero.'
     },
     en: {
-      title: 'PVR · signal recording and analysis for S7 PLCs',
+      title: 'PVR – Process Value Recorder | Record and analyse S7 PLC signals',
       desc: 'Signal recorder and analyser for S7-300, 400, 1200 and 1500 PLCs. Acquisition in a separate ' +
             'process, the real read time of every sample, missing values never replaced with zero.'
     }
