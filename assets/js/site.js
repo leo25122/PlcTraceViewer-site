@@ -1,4 +1,4 @@
-/* PVR site: language switch, small-screen menu, image viewer,
+/* PVR site: language links, small-screen menu, image viewer,
    function list. No framework, no animation. */
 (function () {
   'use strict';
@@ -11,48 +11,18 @@
   };
 
   /* ── language ─────────────────────────────────────────────────────────── */
-  var META = {
-    it: {
-      title: 'PVR – Process Value Recorder | Registra e analizza i segnali dei PLC S7',
-      desc: 'Registratore e analizzatore di segnali per PLC S7-300, 400, 1200 e 1500. Acquisizione in un ' +
-            'processo separato, ora di lettura reale per ogni campione, valori mancanti mai sostituiti con zero.'
-    },
-    en: {
-      title: 'PVR – Process Value Recorder | Record and analyse S7 PLC signals',
-      desc: 'Signal recorder and analyser for S7-300, 400, 1200 and 1500 PLCs. Acquisition in a separate ' +
-            'process, the real read time of every sample, missing values never replaced with zero.'
-    }
-  };
-
-  function setLang(l, remember) {
-    if (l !== 'it' && l !== 'en') l = 'it';
-    document.documentElement.lang = l;
-    // A page may carry its own title/description per language on <body>;
-    // otherwise the home page's pair is used.
-    var m = META[l] || {};
-    var t = document.body.getAttribute('data-title-' + l) || m.title;
-    var dsc = document.body.getAttribute('data-desc-' + l) || m.desc;
-    if (t) document.title = t;
-    var d = $('meta[name="description"]');
-    if (d && dsc) d.setAttribute('content', dsc);
-    $$('[data-lang-btn]').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-lang-btn') === l ? 'true' : 'false');
-    });
-    if (remember) store.set('pvr-lang', l);
-  }
-
-  $$('[data-lang-btn]').forEach(function (b) {
-    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang-btn'), true); });
+  /// Each page has one language: the English and the Italian page are written from one source (tools/build_site.py).
+  /// The links IT / EN lead to the same page in the other language; the choice is remembered (an English page leads an
+  /// Italian browser to the Italian one only while no choice was made) and the place in the page is kept.
+  var LANG = document.documentElement.lang === 'it' ? 'it' : 'en';
+  $$('.lang a[data-lang]').forEach(function (a) {
+    var keep = function () {
+      store.set('pvr-lang', a.getAttribute('data-lang'));
+      if (location.hash) a.href = a.href.split('#')[0] + location.hash;
+    };
+    a.addEventListener('click', keep);
+    a.addEventListener('auxclick', keep);   // opened in another tab with the middle button
   });
-
-  (function () {
-    var saved = store.get('pvr-lang');
-    if (saved !== 'it' && saved !== 'en') {
-      var nav = (navigator.language || 'it').toLowerCase();
-      saved = nav.indexOf('it') === 0 ? 'it' : 'en';
-    }
-    setLang(saved, false);
-  })();
 
   /* ── small-screen menu ────────────────────────────────────────────────── */
   var menuBtn = $('[data-menu]'), menu = $('.menu');
@@ -114,8 +84,7 @@
       if (!pin || !li) return;
       if (open === n) { close(); return; }
       close();
-      var lang = document.documentElement.lang === 'en' ? 'en' : 'it';
-      var txt = $('span[data-' + lang + ']', li) || $('span', li);
+      var txt = $('span', li);
       tip.textContent = txt ? txt.textContent : '';
       pin.parentNode.appendChild(tip);
       var left = parseFloat(pin.style.left) || 0, top = parseFloat(pin.style.top) || 0;
@@ -140,7 +109,6 @@
     tip.addEventListener('click', function (e) { e.stopPropagation(); close(); });
     document.addEventListener('click', function (e) { if (open && !e.target.closest('.pin, .pin-tip, .legend li')) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-    $$('[data-lang-btn]').forEach(function (b) { b.addEventListener('click', close); });
   })();
 
   /* ── expression editor: typed examples with their curve ───────────────── */
@@ -188,7 +156,7 @@
     }
     function label() {
       var d = DEMOS[di];
-      if (lbl) lbl.innerHTML = '<span data-it>' + d.it + '</span><span data-en>' + d.en + '</span>';
+      if (lbl) lbl.textContent = d[LANG];
     }
     function size() {
       var dpr = Math.min(2, window.devicePixelRatio || 1), r = cv.getBoundingClientRect();
@@ -288,9 +256,7 @@
       'Compatibility': 'Compatibilità', 'Compatibility (old formulas)': 'Compatibilità (formule vecchie)',
       'Scaling and tests': 'Scalatura e test', 'Bits and words (PLC)': 'Bit e word (PLC)', 'Units': 'Unità di misura'
     };
-    var both = function (it, en) {
-      return it === en ? en : '<span data-it>' + it + '</span><span data-en>' + en + '</span>';
-    };
+    var both = function (it, en) { return LANG === 'it' ? it : en; };
 
     var tools = $('#fnwall-tools');
     if (tools) {
@@ -318,8 +284,7 @@
                 (f.i || '').toUpperCase().indexOf(q) > -1);
       });
       if (!list.length) {
-        wall.innerHTML = '<div class="fw-empty"><span data-it>Nessuna funzione con questo nome.</span>' +
-                         '<span data-en>No function by that name.</span></div>';
+        wall.innerHTML = '<div class="fw-empty">' + both('Nessuna funzione con questo nome.', 'No function by that name.') + '</div>';
         return;
       }
       wall.innerHTML = list.map(function (f) {

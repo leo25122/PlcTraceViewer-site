@@ -73,8 +73,9 @@ html[lang="en"] [data-it] { display: none !important; }
 .top nav a.here { color: var(--navy); border-bottom-color: var(--azure); }
 .tools { display: flex; align-items: center; gap: 16px; }
 .lang { display: flex; align-items: center; gap: 2px; font: 500 .86rem/1 var(--mono); }
-.lang button { font: inherit; background: none; border: 0; padding: 6px 5px; color: var(--ink-3); cursor: pointer; }
-.lang button[aria-pressed="true"] { color: var(--navy); font-weight: 700; text-decoration: underline; text-decoration-color: var(--azure); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.lang a { padding: 6px 5px; color: var(--ink-3); }
+.lang a:hover { color: var(--navy); text-decoration: none; }
+.lang a[aria-current] { color: var(--navy); font-weight: 700; text-decoration: underline; text-decoration-color: var(--azure); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .lang span { color: var(--line); }
 .menu-btn { display: none; font: 600 .92rem var(--sans); background: none; border: 1px solid var(--line); color: var(--navy); padding: 7px 12px; border-radius: 2px; cursor: pointer; }
 .menu { display: none; border-top: 1px solid var(--line); background: #fff; }

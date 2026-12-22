@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<!-- Written by tools/build_site.py from _src/datasheet.html: edit the source, not this page. -->
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scheda tecnica | PVR – Process Value Recorder</title>
+<meta name="description" content="Scheda tecnica di PVR: connessioni, nomi simbolici, campionamento, registrazione, analisi, segnali calcolati, dashboard web, licenza, requisiti e limiti.">
+<link rel="canonical" href="https://www.processvaluerecorder.com/it/datasheet.html">
+<link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/datasheet.html">
+<link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/datasheet.html">
+<link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/datasheet.html">
+<meta http-equiv="content-language" content="it">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PVR">
+<meta property="og:title" content="Scheda tecnica | PVR – Process Value Recorder">
+<meta property="og:description" content="Scheda tecnica di PVR: connessioni, nomi simbolici, campionamento, registrazione, analisi, segnali calcolati, dashboard web, licenza, requisiti e limiti.">
+<meta property="og:url" content="https://www.processvaluerecorder.com/it/datasheet.html">
+<meta property="og:image" content="https://www.processvaluerecorder.com/assets/img/card-pvr-it.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PVR – Process Value Recorder: i segnali di un PLC S7 registrati e analizzati">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#071f3c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=c75855ba">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/it/"},{"@type":"ListItem","position":2,"name":"Scheda tecnica","item":"https://www.processvaluerecorder.com/it/datasheet.html"}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span><small>3.2.0</small></a>
+    <nav>
+      <a href="./">Home</a>
+      <a href="quickstart.html">Guida rapida</a>
+      <a href="datasheet.html" class="here">Scheda tecnica</a>
+      <a href="datasheet-scada.html">Scheda SCADA</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Lingua">
+        <a href="datasheet.html" hreflang="it" lang="it" data-lang="it" aria-current="true">IT</a><span>/</span><a href="../datasheet.html" hreflang="en" lang="en" data-lang="en">EN</a>
+      </div>
+      <a class="btn btn-sm" href="./#download"><span>Scarica</span></a>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false">Menu</button>
+    </div>
+  </div>
+  <div class="menu">
+    <a href="./">Home</a>
+    <a href="quickstart.html">Guida rapida</a>
+    <a href="datasheet.html">Scheda tecnica</a>
+    <a href="faq.html">FAQ</a>
+    <a href="./#download">Scarica</a>
+  </div>
+</header>
+
+<main>
+
+<section class="doc-head">
+  <div class="wrap">
+    <p class="crumb"><a href="./">PVR</a> / <b>Scheda tecnica DS-PVR-32</b></p>
+    <h1>PVR: acquisizione, registrazione e analisi di segnali da PLC S7</h1>
+    <p class="lead">
+      Applicazione Windows che si collega a un controllore S7, ne campiona i segnali in modo continuo, li registra su file e li analizza, sia a registrazione conclusa sia durante l'acquisizione.
+    </p>
+
+    <table class="doc-meta">
+      <tr><th>Documento</th><td>DS-PVR-32</td></tr>
+      <tr><th>Versione del programma</th><td>3.2.0 <span style="font-weight:400;color:var(--ink-3)">(setup PVR 3.2.0; il server ha la <a href="datasheet-scada.html">sua scheda</a>)</span></td></tr>
+      <tr><th>Piattaforma</th><td><span>Windows 10 / 11, 64 bit · Windows 7 SP1, 32 / 64 bit (setup a parte)</span></td></tr>
+      <tr><th>Controllori</th><td>S7-300 / 400 / 1200 / 1500</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="doc-body">
+  <div class="wrap">
+    <div class="doc">
+
+      <aside class="toc" data-spy>
+        <h4>Indice</h4>
+        <ol>
+          <li><a href="#panoramica">Panoramica</a></li>
+          <li><a href="#connessioni">Connessioni supportate</a></li>
+          <li><a href="#simbolici">Nomi simbolici e struttura</a></li>
+          <li><a href="#acquisizione">Architettura di acquisizione</a></li>
+          <li><a href="#campionamento">Campionamento</a></li>
+          <li><a href="#registrazione">Registrazione e file</a></li>
+          <li><a href="#analisi">Visualizzazione e analisi</a></li>
+          <li><a href="#calcolati">Segnali calcolati</a></li>
+          <li><a href="#dashboard">Dashboard web</a></li>
+          <li><a href="#licenza">Licenza ed edizioni</a></li>
+          <li><a href="#requisiti">Requisiti e installazione</a></li>
+          <li><a href="#limiti">Limiti</a></li>
+          <li><a href="#dati-tecnici">Dati tecnici</a></li>
+        </ol>
+        <p class="print no-print"><a href="#" data-print><span>Stampa o salva in PDF</span></a></p>
+      </aside>
+
+      <div>
+
+        <!-- 1 ─────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="panoramica">
+          <h2>1. Panoramica</h2>
+          <p>
+            PVR si collega a un controllore S7 sulla rete di impianto e ne legge i segnali in modo ciclico. I campioni vengono mostrati in tempo reale e, su comando, scritti su file. Il file è pensato per essere analizzato anche molto tempo dopo: ogni campione riporta l'istante reale della lettura e i valori non disponibili restano tali, distinguibili da una misura valida.
+          </p>
+          <h3>Utilizzi previsti</h3>
+          <ul>
+            <li><b>Messa in servizio</b>: verifica di tempi ciclo, sequenze e risposte degli attuatori.</li>
+            <li><b>Ricerca di guasti intermittenti</b>: registrazioni lunghe non presidiate, da analizzare dopo l'evento.</li>
+            <li><b>Collaudo e caratterizzazione</b>: confronto tra segnali, misura di ritardi, analisi in frequenza.</li>
+            <li><b>Documentazione</b>: esportazione dei tratti significativi verso altri strumenti.</li>
+          </ul>
+        </article>
+
+        <!-- 2 ─────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="connessioni">
+          <h2>2. Connessioni supportate</h2>
+          <p>
+            Tre tipi di collegamento, selezionabili e gestiti separatamente. La scelta determina quali blocchi si possono leggere e in che modo.
+          </p>
+          <div class="tbl" style="margin-bottom:20px">
+            <table>
+              <thead>
+                <tr><th>Collegamento</th><th>CPU</th><th>Indirizzamento</th><th>Blocchi ottimizzati</th><th>Requisiti sulla CPU</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>PUT/GET</td><td>S7-300 / 400 / 1200 / 1500</td><td>assoluto</td><td class="no">non leggibili</td><td>accesso PUT/GET consentito</td></tr>
+                <tr><td>OPC UA</td><td>S7-1200 / 1500</td><td>simbolico</td><td class="yes">leggibili</td><td>server OPC UA attivo e con licenza</td></tr>
+                <tr><td>S7comm-Plus</td><td>S7-1500 ≥ V2.9<br>S7-1200 ≥ V4.5</td><td>simbolico</td><td class="yes">leggibili</td><td>comunicazione PG/PC e HMI sicura abilitata</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <table class="spec">
+            <tr><td>Trasporto</td><td>ISO-on-TCP<span>, porta 102 (configurabile)</span></td></tr>
+            <tr>
+              <td>Parametri</td>
+              <td>rack, slot (con &laquo;auto&raquo; la CPU si riconosce da sola: S7-300/400 o S7-1200/1500, dal suo codice d'ordine), porta, timeout di connessione e di operazione, numero di tentativi</td>
+            </tr>
+            <tr>
+              <td>Aree leggibili</td>
+              <td>blocchi dati, merker, ingressi, uscite</td>
+            </tr>
+            <tr>
+              <td>Tipi supportati</td>
+              <td>BOOL, BYTE, CHAR, WCHAR, STRING, WSTRING, SINT, USINT, WORD, INT, UINT, DWORD, DINT, UDINT, REAL, LREAL, LINT, ULINT, LWORD, TIME, S5TIME, DATE, TIME_OF_DAY, DATE_AND_TIME, DTL</td>
+            </tr>
+            <tr>
+              <td>Scheda di rete</td>
+              <td>automatica, oppure scelta in S7 Setup per ogni indirizzo di PLC: letture, registrazione e riconnessioni passano solo da quella</td>
+            </tr>
+            <tr>
+              <td>Diagnostica</td>
+              <td>il messaggio di errore indica il livello che ha rifiutato la connessione (TCP, ISO/COTP, setup S7); test di raggiungibilità e test approfondito separati</td>
+            </tr>
+          </table>
+          <div class="note" style="margin-top:18px">
+            <b>Blocchi ad accesso ottimizzato.</b>
+            <span> Non hanno indirizzi assoluti e quindi non si possono leggere con PUT/GET. Il programma li riconosce e lo segnala, invece di restituire valori nulli. Per leggerli serve OPC UA o S7comm-Plus.</span>
+          </div>
+        </article>
+
+        <!-- 3 ─────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="simbolici">
+          <h2>3. Nomi simbolici e struttura dei dati</h2>
+          <p>
+            I nomi dei canali si possono ottenere da più sorgenti, usate da sole o insieme. Quando una sorgente è incompleta il programma lo segnala, invece di ricostruire strutture non verificate.
+          </p>
+          <div class="tbl">
+            <table>
+              <thead>
+                <tr><th>Sorgente</th><th>Formati</th><th>Cosa fornisce</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Progetto TIA</td><td class="mono">.ap16 … .ap21</td><td>nome e numero dei blocchi, struttura e offset dichiarati nel progetto</td></tr>
+                <tr><td>Sorgenti dei blocchi</td><td class="mono">.db .scl .udt</td><td>variabili dei DB, con strutture annidate, UDT e array a più dimensioni</td></tr>
+                <tr><td>Tabelle dei tag</td><td class="mono">.xlsx .csv .asc .sdf .seq .dif</td><td>nome, tipo e commento di merker, ingressi e uscite; più file uniti in una tabella, anche da un archivio .zip</td></tr>
+                <tr><td>Dalla CPU</td><td>—</td><td>tabella dei simboli su S7-300/400; elenco e struttura dei blocchi dati su S7-1200/1500 tramite OPC UA o S7comm-Plus, senza il progetto</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:16px">
+            Gli offset assoluti dei blocchi non ottimizzati vengono calcolati secondo le regole di allineamento S7. Se la dichiarazione di un tipo non è disponibile, i membri interessati non vengono indirizzati, perché un offset non verificabile darebbe letture plausibili ma sbagliate.
+          </p>
+        </article>
+
+        <!-- 4 ─────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="acquisizione">
+          <h2>4. Architettura di acquisizione</h2>
+          <p>
+            L'acquisizione non condivide il processo con l'interfaccia. Il controllore viene letto da un <b>processo dedicato</b>, avviato e controllato dall'applicazione, che non disegna nulla e gestisce le connessioni con un proprio orologio e una propria priorità.
+          </p>
+          <table class="spec">
+            <tr>
+              <td>Marcatura temporale</td>
+              <td>eseguita nel processo di acquisizione, nell'istante in cui arriva la risposta del controllore; un ritardo della finestra nel ricevere o disegnare il campione non modifica il tempo registrato</td>
+            </tr>
+            <tr>
+              <td>Isolamento</td>
+              <td>l'interfaccia (scorrimento degli elenchi, grafici, esportazioni, gestione della memoria) non può ritardare una lettura né spostare un istante di campionamento</td>
+            </tr>
+            <tr>
+              <td>Continuità</td>
+              <td>se il processo di acquisizione non si avvia o si chiude, la lettura continua all'interno dell'applicazione (una registrazione in corso prosegue in un file nuovo) e l'evento viene scritto nel registro</td>
+            </tr>
+            <tr>
+              <td>Autoriparazione</td>
+              <td>le letture si rimettono in piedi da sole: blocco tornato sulla CPU, connessione riaperta, CPU di nuovo in RUN, simbolo di un progetto più vecchio spostato nel suo blocco (quando il membro di quel nome e tipo è uno solo). Un canale che non legge dice il perché, e dopo la connessione una riga del registro riassume quanti canali leggono, quanti sono stati riparati e perché gli altri no</td>
+            </tr>
+            <tr>
+              <td>Registrazione indipendente dalla finestra</td>
+              <td>la registrazione è scritta dal processo di acquisizione: chiudendo la finestra Live, o se l'applicazione si chiude o viene terminata, continua con i file interi; il pulsante Live e l'avvio dell'applicazione la ritrovano</td>
+            </tr>
+            <tr>
+              <td>Più registrazioni</td>
+              <td>fino a 12 sullo stesso PC; quelle sotto i 5 ms al massimo una per core del processore meno due; lo stesso buffer del PLC mai due volte; ore e tag della licenza contati per PC</td>
+            </tr>
+            <tr>
+              <td>Prova di laboratorio</td>
+              <td>100 canali a 1 ms su controllori simulati, con l'interfaccia volutamente sotto carico: periodo tipico 0,999 ms, 99° percentile 1,06 ms, massimo 1,30 ms</td>
+            </tr>
+          </table>
+          <div class="note" style="margin-top:18px">
+            <b>Come leggere questi valori.</b>
+            <span> Descrivono il comportamento del <em>programma</em>, misurato in laboratorio. In impianto il fattore determinante resta il tempo di risposta del controllore, che non dipende dall'applicazione (vedi §5).</span>
+          </div>
+        </article>
+
+        <!-- 5 ─────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="campionamento">
+          <h2>5. Campionamento</h2>
+          <table class="spec">
+            <tr>
+              <td>Intervalli selezionabili</td>
+              <td class="mono">1 · 2 · 5 · 10 · 20 · 50 · 100 · 200 · 500 · 1000 ms <span>(2000 e 5000 ms quando li propone la verifica preliminare)</span></td>
+            </tr>
+            <tr>
+              <td>Intervallo effettivo</td>
+              <td>misurato e mostrato per ogni canale, separato da quello impostato</td>
+            </tr>
+            <tr>
+              <td>Verifica preliminare</td>
+              <td>eseguita prima di aprire il primo file di registrazione</td>
+            </tr>
+            <tr>
+              <td>Carico sul controllore</td>
+              <td>numero di richieste contemporanee limitato; la percentuale di utilizzo del collegamento viene mostrata</td>
+            </tr>
+            <tr>
+              <td>Campionamento nel PLC</td>
+              <td>facoltativo, con blocchi generati dal programma e importati in TIA; il PLC campiona al ritmo del proprio OB e i dati vengono letti a blocchi</td>
+            </tr>
+          </table>
+          <div class="note" style="margin-top:18px">
+            <b>L'intervallo raggiungibile non è un dato di targa del prodotto.</b>
+            <span> Dipende dal modello di CPU, dal numero e dal tipo di canali e dal carico della rete. Il programma lo misura in impianto e, se l'intervallo richiesto non è raggiungibile, lo segnala prima di avviare la registrazione e propone un valore compatibile.</span>
+          </div>
+
+          <figure class="shot" style="margin:18px 0" data-zoom="../assets/img/app-live-values.webp">
+            <img src="../assets/img/app-live-values.webp" width="1184" height="988" loading="lazy" decoding="async"
+                 alt="Tabella dei canali: per ogni canale il periodo e la frequenza misurati accanto al valore dal vivo.">
+          </figure>
+          <figcaption style="margin:-8px 0 22px">
+            <span>L'intervallo effettivo è mostrato per ogni canale (colonne PERIOD e RATE), separato da quello impostato.</span>
+          </figcaption>
+
+          <h3>PVR FastCapture: campionamento nel PLC (facoltativo)</h3>
+          <p>
+            Il programma genera i blocchi da importare nel progetto TIA: un piccolo blocco salva un campione di ogni segnale ogni volta che viene eseguito, con l'orologio del PLC a 0,1 µs. Si chiama in un OB ciclico, in OB1 (ogni scan) o dentro una FC (ogni esecuzione); la registrazione segue il ciclo reale, e il canale Cycle_us dà il tempo di ciclo di quel blocco campione per campione. Tipi BOOL, BYTE, INT, DINT, WORD, DWORD, REAL, LREAL; memoria nel PLC, secondi di buffer e KB al secondo da leggere sono indicati prima della generazione. Il buffer copre i secondi di interruzione scelti e, se serve, si distribuisce su più DB (fino a 8). Il blocco misura quanto costa alla CPU (tempo di esecuzione, quota di CPU, byte al secondo); PVR lo mostra con il proprio traffico, il traffico della porta del PLC via SNMP e il giudizio «garantito» o il motivo per cui non lo è. Fino a 100 segnali. S7-1500 (firmware 2.5+) e S7-1200 (firmware 4.2+).
+          </p>
+          <p>
+            I nomi veri dei segnali si leggono dal programma (tasto destro su PVR FastCapture → <em>Take the signal names from TIA</em>): dal progetto aperto in TIA Portal, tutto il programma, un blocco o un file esportato, in SCL, LAD e FBD; vince l'ultimo appoggio nell'ordine di esecuzione del PLC e uno slot scritto in più posti è segnalato. Le finestre di dettaglio Live tengono ogni campione all'istante del PLC fin da quando il canale è aggiunto, per quanto la memoria dei grafici permette (512 MB predefiniti). Le corsie della vista Chart mostrano il campione più basso e il più alto di ogni slot ai loro istanti; una formula su un canale FastCapture è calcolata a ogni passo anche a schermo.
+          </p>
+          <figure class="shot" style="max-width:520px;margin-top:8px" data-zoom="../assets/img/dialog-fastcapture.webp">
+            <img src="../assets/img/dialog-fastcapture.webp" width="624" height="910" loading="lazy" decoding="async"
+                 alt="Finestra di esportazione di PVR FastCapture: ora del PLC su ogni campione, segnali per tipo di dato, profondità del buffer, memoria del PLC e KB al secondo da leggere.">
+          </figure>
+        </article>
+
+        <!-- 6 ─────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="registrazione">
+          <h2>6. Registrazione e gestione dei file</h2>
+          <table class="spec">
+            <tr><td>Formato</td>
+              <td>binario proprietario, estensione <span class="mono">.drug</span></td>
+              </tr>
+            <tr><td>Compattezza</td>
+              <td>il file è compatto già mentre registra: un valore che non cambia non occupa quasi nulla (16 BOOL fermi per 5 giorni a 100 ms: circa 10 KB); non c'è nulla da comprimere dopo</td>
+              </tr>
+            <tr><td>Cifratura</td>
+              <td>file cifrati e firmati: nomi dei canali e valori non si leggono fuori dal programma, e un file alterato viene riconosciuto invece di essere letto male</td>
+              </tr>
+            <tr><td>Nessuna riga persa</td>
+              <td>ogni riga è conservata anche sul PC finché non è nel file: dopo un arresto imprevisto del programma o di Windows le righe vanno nel file al riavvio; se la cartella non accetta scritture (rete, disco pieno, unità rimossa) la registrazione continua e le righe vanno nel file quando la cartella torna</td>
+              </tr>
+            <tr><td>Organizzazione</td>
+              <td>una cartella per giorno; suddivisione dei file per dimensione, configurabile; cartella proposta all'inizio PVR\Traces in Documenti, in qualsiasi lingua sia Windows</td>
+              </tr>
+            <tr><td>Marcatura temporale</td>
+              <td>per campione, riferita all'istante della risposta del controllore</td>
+              </tr>
+            <tr><td>Valori non disponibili</td>
+              <td>registrati come valore mancante, non come zero</td>
+              </tr>
+            <tr><td>Sorveglianza</td>
+              <td>controllo continuo dell'avanzamento della scrittura, con avviso all'utente</td>
+              </tr>
+            <tr><td>Gestione dello spazio</td>
+              <td>conservazione per durata o per spazio; i file più vecchi vengono eliminati per primi; la registrazione in corso non viene mai toccata</td>
+              </tr>
+            <tr><td>Protezione della registrazione</td>
+              <td>password facoltativa per fermare una registrazione (STOP, scollegamento, chiusura della finestra, Stop dalla dashboard, disconnessione di Windows); spenta finché non viene impostata; dimenticata, si toglie solo a registrazione ferma; tutto senza internet</td>
+              </tr>
+            <tr><td>Sospensione e sessione di Windows</td>
+              <td>durante la registrazione il PC non va in sospensione da solo; blocco dello schermo e cambio utente non la fermano; al risveglio da una sospensione scelta a mano la lettura riprende da sola e il tempo trascorso resta un vuoto nel file; con il servizio registratore (opzione del setup, diritti di amministratore) la registrazione continua anche dopo la disconnessione da Windows e i file si chiudono interi allo spegnimento; al riavvio del PC le registrazioni in corso ripartono da sole, senza nessuno collegato; il processo che registra non può essere terminato dal suo utente e, se un amministratore lo termina, riparte in pochi secondi in file nuovi, con l'ora e la durata dell'interruzione scritte nel log e in un file di testo nella cartella</td>
+              </tr>
+            <tr><td>Formati letti</td>
+              <td class="mono">.drug · .drug.gz · .csv · .txt</td></tr>
+          </table>
+
+          <h3>Garanzie sul dato registrato</h3>
+          <ul>
+            <li><b>Tempo reale di lettura</b>: ogni campione riporta l'istante in cui il valore è stato effettivamente letto, non quello previsto.</li>
+            <li><b>Nessuna sostituzione</b>: un valore non letto non viene mai sostituito con un altro valore, in nessun punto fino alla scrittura su disco.</li>
+            <li><b>Verifica preliminare</b>: prima di aprire il primo file viene verificato che l'intervallo sia raggiungibile.</li>
+            <li><b>Scrittura protetta</b>: ogni riga resta anche sul PC finché non è nel file; un'interruzione della scrittura viene segnalata e non fa perdere righe.</li>
+          </ul>
+        </article>
+
+        <!-- 7 ─────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="analisi">
+          <h2>7. Visualizzazione e analisi</h2>
+          <p>
+            Gli strumenti di analisi funzionano allo stesso modo su una registrazione salvata e sui segnali in acquisizione. Ogni canale si può aprire in una finestra dedicata, in cui si trascinano altri canali da sovrapporre.
+          </p>
+          <table class="spec">
+            <tr><td>Grafici</td>
+              <td>più segnali su un asse dei tempi comune, zoom e spostamento, scala automatica che mantiene le interruzioni; da lontano un buco più stretto di un pixel è attraversato dalla linea, una fermata resta interrotta; ogni traccia continua, tratteggiata o punteggiata</td>
+              </tr>
+            <tr><td>Scale dei valori</td>
+              <td>una scala per segnale, nel colore della traccia; lo stesso segnale aggiunto da più file (file di momenti diversi) è un segnale solo: una riga, un colore, una scala, con il tempo di tutti i file; stesso intervallo su ogni scala, oppure gli zeri allineati con ogni scala nel suo intervallo; la linea dello zero evidenziata, con spessore e colore a scelta, in ogni grafico (di serie spenta)</td>
+              </tr>
+            <tr><td>Marker</td>
+              <td>verticali e orizzontali, con differenza di tempo, differenza di valore e frequenza corrispondente; l'analisi dei marker si ripiega o si mette a lato del grafico</td>
+              </tr>
+            <tr><td>Disegni (PRO)</td>
+              <td>nelle finestre di dettaglio e nell'analisi avanzata, su una registrazione o dal vivo: penna, evidenziatore, linea, freccia, misura (tempo, valore, pendenza), rettangolo, ellisse, iperbole, parabola, esponenziale, numeri, testo, laser; linee a 0°, 30°, 45°, 60° e 90°, quadrati e cerchi da soli; otto colori, tre spessori, misura del testo; ancorati all'istante o fermi sullo schermo; fino a 500 per grafico; nell'immagine esportata, mai nei file registrati</td>
+              </tr>
+            <tr><td>Annulla</td>
+              <td>Ctrl+Z annulla l'ultima azione nei grafici e nelle finestre di dettaglio (zoom, spostamento, marker, segnali, colori), un passo alla volta</td>
+              </tr>
+            <tr><td>Visualizza come</td>
+              <td>ogni segnale, dal vivo o registrato, si può mostrare come un altro tipo PLC, come i formati di visualizzazione di TIA Portal: gli stessi bit (una WORD come INT, un REAL come DWORD), il valore convertito, esadecimale, binario, BCD, parola alta o bassa. Cambia solo la vista: lettura, file, formule ed esportazioni restano del tipo registrato</td>
+              </tr>
+            <tr><td>Statistiche</td>
+              <td>sul tratto selezionato e sull'intero segnale</td>
+              </tr>
+            <tr><td>Finestre</td>
+              <td>separate e indipendenti, utilizzabili su più monitor</td>
+              </tr>
+            <tr><td>Esportazione</td>
+              <td>dati in <span class="mono">.csv</span>, grafico in <span class="mono">.png</span>, configurazione dei canali in <span class="mono">.sigcfg</span></td>
+              </tr>
+            <tr><td>Colonne di stato</td>
+              <td>periodo e frequenza effettivi di ogni canale, qualità del valore corrente</td>
+              </tr>
+            <tr><td>Analisi avanzata (PRO)</td>
+              <td><em>Tools → Advanced analysis…</em> sui file aperti e pulsante <em>Advanced analysis</em> nella finestra Live: viste, misure e calcoli sull'istante esatto di ogni campione (unità di 100 ns), mai sui pixel del grafico</td>
+              </tr>
+            <tr><td>Viste</td>
+              <td>36. Tempo: profilo di moto, risposta di un filtro, segnale prima e dopo il filtro. Frequenza: spettro di ampiezza, densità spettrale (Welch), spettrogramma, armoniche con THD, spettro d'inviluppo, cepstrum, Lomb-Scargle sugli istanti veri, zoom spettrale. Statistica: istogramma, distribuzione cumulativa, carta normale, box plot, carta di controllo, qualità del campionamento, tabella dei dati, statistiche. Due segnali: XY con l'area del ciclo, correlazione incrociata e ritardo, Bode con la coerenza, Nyquist, matrice di correlazione, confronto con un riferimento. Risposta al gradino e ritratto di fase. Digitali e cicli: cicli, densità dei cicli, tempi, linea degli stati, Pareto degli stati, raster, istogramma delle durate, frequenza nel tempo, tabella dei fronti</td>
+              </tr>
+            <tr><td>Cursore e marker nelle viste</td>
+              <td>in ogni vista con un grafico, con i tasti e le impostazioni delle finestre di dettaglio: valore di ogni curva al cursore e ai marker, differenze fra un marker e il successivo, livelli orizzontali, una scala per curva se serve; nell'immagine e nel CSV esportati</td>
+              </tr>
+            <tr><td>Misure</td>
+              <td>135, con l'unità del canale: moto, spettrali (THD, THD+N, SNR, SINAD, SFDR, ENOB), ampiezza, statistica, integrali, qualità, campionamento, due segnali (ritardo, fase, coerenza), risposta al gradino (salita, sovraelongazione, assestamento, costante di tempo, tempo morto), tempi, impulsi, stabilità, digitali. Un clic su una misura mostra sul grafico dove è stata presa</td>
+              </tr>
+            <tr><td>Calcoli</td>
+              <td>68 segnali nuovi: base dei tempi, derivate e integrali, 16 filtri, moto e processo, spettrali, statistica, due segnali, risposta al gradino, eventi. Si analizzano come gli altri segnali e si possono mandare al grafico principale</td>
+              </tr>
+            <tr><td>Intervallo analizzato</td>
+              <td>l'intera registrazione, ciò che mostra il grafico, il tratto fra i marker A e B, oppure gli ultimi secondi (Live)</td>
+              </tr>
+            <tr><td>Campioni non equidistanti</td>
+              <td>mai trattati come equidistanti: i metodi che richiedono un passo costante (FFT, filtri) dicono come hanno ricampionato; le misure di tempo usano l'istante sulla retta fra i due campioni attorno al livello. Una vista che non si può calcolare dice perché</td>
+              </tr>
+            <tr><td>Dal vivo e dal file</td>
+              <td>la stessa acquisizione analizzata nel Live e poi dal file registrato dà gli stessi risultati in tutte le viste, le misure e i calcoli</td>
+              </tr>
+            <tr><td>Esportazione dell'analisi</td>
+              <td>ogni vista in <span class="mono">.png</span>, i suoi dati in <span class="mono">.csv</span>, la tabella delle misure in <span class="mono">.csv</span>; il punto decimale è lo stesso su ogni PC</td>
+              </tr>
+          </table>
+          <figure class="shot" style="margin-top:18px" data-zoom="../assets/img/analysis.webp">
+            <img src="../assets/img/analysis.webp" width="1516" height="908" loading="lazy" decoding="async"
+                 alt="Finestra di analisi con statistiche, marker e riepilogo per segnale.">
+          </figure>
+        </article>
+
+        <!-- 8 ─────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="calcolati">
+          <h2>8. Segnali calcolati</h2>
+          <p>
+            Un canale può essere definito da un'espressione invece che da un indirizzo. Le espressioni si possono combinare e possono usare altri canali, compresi altri canali calcolati.
+          </p>
+          <table class="spec">
+            <tr><td>Funzioni</td>
+              <td>175, raggruppate in 13 famiglie</td></tr>
+            <tr><td>Famiglie</td>
+              <td>matematica · scalatura e test · bit e word (PLC) · unità di misura · trigonometria · logica · derivate e integrali · filtri · statistiche su finestra mobile · statistiche globali · fronti e temporizzazioni · tempo e frequenza · compatibilità con le formule vecchie</td>
+              </tr>
+            <tr><td>Analisi in frequenza</td>
+              <td>trasformata di Fourier, distorsione armonica totale, correlazione, traslazione nel tempo</td>
+              </tr>
+            <tr><td>Unità</td>
+              <td>derivate e integrali riferiti al secondo; filtri in Hz; finestre in secondi</td>
+              </tr>
+            <tr><td>Segnali con periodi diversi</td>
+              <td>canali con periodi o istanti iniziali diversi vengono riportati a una base dei tempi comune prima di essere combinati</td>
+              </tr>
+            <tr><td>Errori</td>
+              <td>segnalati con la posizione nell'espressione; non vengono mai convertiti in valori numerici</td>
+              </tr>
+            <tr><td>Editor</td>
+              <td>anteprima della curva risultante mentre si scrive l'espressione</td>
+              </tr>
+            <tr><td>Formule in registrazione</td>
+              <td>un canale calcolato dagli altri a ogni lettura, mostrato e registrato come loro, anche se aggiunto durante la registrazione. A ogni riga la colonna registrata è esattamente il risultato della stessa formula nell'analisi; le funzioni che richiedono i campioni successivi restano nell'analisi</td>
+              </tr>
+          </table>
+          <p style="margin-top:16px">
+            <a href="./#calcolati" class="btn-ghost">Elenco delle 175 funzioni →</a>
+          </p>
+        </article>
+
+        <!-- 9 ─────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="dashboard">
+          <h2>9. Dashboard web</h2>
+          <p>
+            Un servizio di Windows pubblica i valori correnti su una pagina consultabile dai browser della rete locale. La pagina invia i comandi all'applicazione: la registrazione avviata dalla dashboard è quella dell'applicazione, non una seconda registrazione.
+          </p>
+          <table class="spec">
+            <tr><td>Servizio</td>
+              <td>servizio Windows facoltativo: si sceglie durante l'installazione e poi si avvia con Windows</td>
+              </tr>
+            <tr><td>Accesso</td>
+              <td>HTTP sulla porta 8085 (configurabile)</td>
+              </tr>
+            <tr><td>Funzioni</td>
+              <td>valori in tempo reale, andamento recente, selezione dei segnali, avvio e arresto della registrazione (lo stop chiede la password se la registrazione è protetta), stato del disco</td>
+              </tr>
+            <tr><td>Autenticazione</td>
+              <td>nessuna: solo per reti di impianto protette</td>
+              </tr>
+            <tr><td>Disponibilità</td>
+              <td>funzione PRO</td></tr>
+          </table>
+          <div class="note" style="margin-top:18px">
+            <b>Sicurezza.</b>
+            <span> La pagina non ha autenticazione: chiunque raggiunga la porta può vedere i valori e avviare la registrazione; per fermare una registrazione protetta serve la sua password, che non viaggia sulla rete. Va usata su una rete di impianto protetta e non va esposta a internet.</span>
+          </div>
+        </article>
+
+        <!-- 10 ────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="licenza">
+          <h2>10. Licenza e requisiti</h2>
+          <table class="spec">
+            <tr><td>Versione Free</td>
+              <td>utilizzabile senza attivazione e senza scadenza. Apertura e analisi delle registrazioni (un file alla volta): grafici, marker, statistiche</td>
+              </tr>
+            <tr><td>Versione PRO</td>
+              <td>si attiva con la licenza. Acquisizione e registrazione, lettura di un progetto TIA, PVR FastCapture (campionamento nel PLC), dashboard web, segnali calcolati, più file aperti insieme con assi sincronizzati, finestre di analisi separate, analisi avanzata, esportazione CSV e immagine, copia negli appunti</td>
+              </tr>
+            <tr><td>Attivazione</td>
+              <td>non richiede internet; se una connessione è disponibile, lo stato della licenza viene verificato sul portale senza inviare dati d'impianto</td>
+              </tr>
+            <tr><td>Legame con il PC</td>
+              <td>licenza (file .pvrlic) legata a un solo PC e firmata digitalmente</td>
+              </tr>
+            <tr><td>Durata</td>
+              <td>a tempo o senza scadenza, come indicato nella licenza</td>
+              </tr>
+            <tr><td>Recupero</td>
+              <td>una licenza persa si scarica di nuovo dal portale o viene emessa di nuovo</td>
+              </tr>
+            <tr><td>Ore di registrazione</td>
+              <td>la licenza può prevedere un numero massimo di ore di registrazione; il programma avvisa quando ci si avvicina al limite</td>
+              </tr>
+            <tr><td>Limite tag Live</td>
+              <td>la licenza può limitare il numero di tag Live; il portale mostra il limite assegnato</td>
+              </tr>
+            <tr><td>Scadenza durante una registrazione</td>
+              <td>la registrazione in corso non viene interrotta e il file resta completo; le funzioni PRO si disattivano al termine della registrazione</td>
+              </tr>
+          </table>
+          <p style="margin-top:16px"><a class="btn-ghost" href="#requisiti">Requisiti tecnici ↓</a> · <a class="btn-ghost" href="faq.html#gruppo-b">Richiesta, tipi e attivazione della licenza → FAQ</a></p>
+        </article>
+
+        <!-- 11 ────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="requisiti">
+          <h2>11. Requisiti e installazione</h2>
+          <table class="spec">
+            <tr><td>Sistema operativo</td>
+              <td>Windows 10 o 11, 64 bit; Windows 7 SP1, 32 o 64 bit, con il setup per Windows 7 (installa .NET Framework 4.8 se manca)</td></tr>
+            <tr><td>Runtime</td>
+              <td>incluso nell'installazione; nessun componente da installare a parte</td>
+              </tr>
+            <tr><td>Rete</td>
+              <td>accesso IP al controllore; porta 102 raggiungibile</td>
+              </tr>
+            <tr><td>Spazio su disco</td>
+              <td>dipende dalla durata delle registrazioni; la gestione automatica dello spazio è configurabile</td>
+              </tr>
+            <tr><td>Installazione</td>
+              <td>installazione guidata per utente; il servizio della dashboard è facoltativo e richiede l'autorizzazione di Windows</td>
+              </tr>
+            <tr><td>Lettura del progetto TIA</td>
+              <td>facoltativa; richiede TIA Portal e Openness installati e con licenza del cliente, l'utente nel gruppo locale Siemens TIA Openness e .NET Framework 4.8 (già presente in Windows 10 dalla 1903 e in Windows 11)</td>
+              </tr>
+            <tr><td>Lettore PDF</td>
+              <td>necessario solo per aprire manuale ed EULA in PDF</td>
+              </tr>
+            <tr><td>Aggiornamento</td>
+              <td>installazione sopra la versione precedente, da chiudere prima</td>
+              </tr>
+          </table>
+          <p style="margin-top:16px"><a class="btn-ghost" href="faq.html#gruppo-a">Requisiti completi e domande frequenti → FAQ</a></p>
+        </article>
+
+        <!-- 12 ────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="limiti">
+          <h2>12. Limiti</h2>
+          <ul>
+            <li><b>Sola lettura.</b> Il programma non scrive nel controllore: non forza variabili, non modifica il programma e non cambia lo stato della CPU.</li>
+            <li><b>Intervallo non garantito a priori.</b> L'intervallo raggiungibile dipende dall'impianto e viene misurato sul posto.</li>
+            <li><b>Blocchi ottimizzati.</b> Non si possono indirizzare in modo assoluto; richiedono OPC UA o S7comm-Plus, con i relativi requisiti sulla CPU.</li>
+            <li><b>Non sostituisce l'ambiente di programmazione.</b> Non programma, non compila e non fa diagnostica hardware.</li>
+            <li><b>Non è un sistema di archiviazione storica.</b> È uno strumento per la messa in servizio e l'analisi dei guasti.</li>
+            <li><b>Nessun accesso remoto oltre la rete locale.</b> Nessun servizio cloud e nessuna sincronizzazione esterna.</li>
+            <li><b>Interfaccia web senza autenticazione.</b> Da usare solo su una rete di impianto protetta.</li>
+            <li><b>Windows 7 a 32 bit.</b> I grafici si disegnano in circa il doppio del tempo e la memoria per i grafici Live arriva al massimo a 512 MB. L'analisi avanzata prende al massimo 3.000.000 di campioni alla volta, tutti i segnali spuntati insieme (il programma ha circa 2 GB di memoria).</li>
+          </ul>
+        </article>
+
+        <!-- 13 ────────────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="dati-tecnici">
+          <h2>13. Dati tecnici</h2>
+          <p>
+            Riepilogo dei valori implementati nel programma. I punti che dipendono dall'impianto sono indicati come tali e vengono misurati sul posto.
+          </p>
+
+          <h3>Tempo e marcatura temporale</h3>
+          <table class="spec">
+            <tr>
+              <td>Origine del tempo</td>
+              <td>l'orologio del PC viene letto una sola volta all'avvio; poi il tempo avanza su un contatore monotono, che non risente di correzioni NTP, cambi manuali dell'ora legale ed errori dell'orologio hardware</td>
+            </tr>
+            <tr>
+              <td>Deriva lenta</td>
+              <td>scostamenti fino a ±2 s vengono recuperati gradualmente (un ottavo della differenza ogni 5 s): una registrazione di ore resta allineata al tempo reale senza salti</td>
+            </tr>
+            <tr>
+              <td>Salto dell'orologio</td>
+              <td>oltre ±2 s il salto viene rilevato e scritto nel registro, ma non applicato: gli istanti continuano ad avanzare allo stesso ritmo, quindi nel file il tempo non torna mai indietro</td>
+            </tr>
+            <tr>
+              <td>Istante sul campione</td>
+              <td>assegnato nell'istante in cui arriva la risposta del controllore, nel processo di acquisizione separato e ad alta priorità</td>
+            </tr>
+            <tr>
+              <td>Orologio del PLC</td>
+              <td>non viene mai letto: il programma usa solo la base dei tempi monotona del PC</td>
+            </tr>
+            <tr>
+              <td>Nel file e a video</td>
+              <td>i file salvano sempre il tempo in UTC; schermo ed esportazioni CSV mostrano l'ora locale del PC. Un file aperto in un altro fuso orario non sposta i dati</td>
+            </tr>
+            <tr>
+              <td>Ora legale</td>
+              <td>cambia solo l'ora mostrata a schermo: nel file il tempo è in UTC, senza buchi né doppioni</td>
+            </tr>
+            <tr>
+              <td>Stato dei canali</td>
+              <td>valutato su un contatore monotono: un canale risulta «non in lettura» dopo il maggiore tra 2 s e tre suoi periodi senza un valore valido</td>
+            </tr>
+          </table>
+
+          <h3>Campionamento</h3>
+          <table class="spec">
+            <tr>
+              <td>Intervalli di lettura</td>
+              <td class="mono">1 · 2 · 5 · 10 · 20 · 50 <span>(predefinito)</span> · 100 · 200 · 500 · 1000 ms</td>
+            </tr>
+            <tr>
+              <td>Verifica preliminare</td>
+              <td>misura il collegamento reale con l'elenco reale dei canali (mediana e caso peggiore su sette cicli) prima di scrivere il primo byte; il suggerimento automatico considera anche 2000 e 5000 ms</td>
+            </tr>
+            <tr>
+              <td>Intervallo garantito</td>
+              <td>solo il buffer nel PLC garantisce l'intervallo, perché l'OB ciclico gira nel controllore. La lettura via rete non dà garanzie: un ciclo in ritardo salta interi intervalli e lo segnala, invece di accodare letture di recupero</td>
+            </tr>
+            <tr>
+              <td>Periodo misurato</td>
+              <td>misurato per ogni canale tra due risposte consecutive e mostrato accanto a quello impostato; i cicli saltati vengono contati, segnalati subito e compaiono come interruzioni della traccia</td>
+            </tr>
+            <tr>
+              <td>Letture simboliche</td>
+              <td>se sono presenti anche canali letti per indirizzo, le letture per nome non scendono sotto un ciclo ogni 5 ms, per non sovraccaricare la comunicazione del controllore</td>
+            </tr>
+            <tr>
+              <td>Buffer nel PLC</td>
+              <td>l'intervallo tra i campioni lo stabilisce il controllore (il ciclo dell'OB, letto dall'intestazione del blocco); l'orologio del PC serve solo come riferimento iniziale: istante = riferimento + indice × periodo del PLC</td>
+            </tr>
+            <tr>
+              <td>Profondità del buffer</td>
+              <td>configurabile, predefinita 512 campioni (512 ms a 1 kHz); consigliati almeno 250 ms; la verifica preliminare richiede almeno 4 volte il ciclo di lettura (e comunque 50 ms); un DB non ottimizzato non può superare 64 KB</td>
+            </tr>
+            <tr>
+              <td>Lettura del buffer</td>
+              <td>a blocchi, circa un quarto del buffer per lettura; ogni posizione ha un contrassegno controllato prima e dopo la lettura: una posizione sovrascritta nel frattempo viene scartata e contata, mai registrata con un valore sbagliato. I campioni non letti in tempo vengono contati come persi</td>
+            </tr>
+          </table>
+
+          <h3>Valori e scalatura</h3>
+          <table class="spec">
+            <tr>
+              <td>Precisione</td>
+              <td>ogni canale viene salvato con la precisione necessaria: 32 bit per BOOL, BYTE, INT, REAL e simili; 64 bit per DINT, UDINT, DWORD, LINT, ULINT, LWORD, LREAL, TIME e i tipi data/ora. I valori interi restano esatti fino a 2⁵³</td>
+            </tr>
+            <tr>
+              <td>Valore assente</td>
+              <td>NaN significa «nessun valore»: un canale che non è stato letto scrive NaN, mai 0 e mai l'ultimo valore. Nell'analisi NaN compare come interruzione della traccia</td>
+            </tr>
+            <tr>
+              <td>Scalatura</td>
+              <td><span class="mono">y = raw × ScaleFactor + ScaleOffset</span>, applicata a ogni campione in tempo reale, prima della registrazione e della visualizzazione. I valori nel file sono già scalati</td>
+            </tr>
+            <tr>
+              <td>Tipi supportati</td>
+              <td class="mono">BOOL · Byte · USInt · SInt · Char · WChar · String · WString · Word · UInt · Int · DWord · UDInt · DInt · Real · LReal · LInt · ULInt · LWord · Time · S5Time · Date · Time_Of_Day · Date_And_Time · DTL</td>
+            </tr>
+            <tr>
+              <td>Tipi composti</td>
+              <td>ARRAY, STRUCT e UDT non vengono registrati come un unico valore: il browser mostra i loro membri supportati come canali separati</td>
+            </tr>
+            <tr>
+              <td>Canali di testo</td>
+              <td>CHAR, WCHAR, STRING e WSTRING vengono letti come testo, con il loro tipo. STRING e WSTRING usano la lettura ciclica normale, non PVR FastCapture</td>
+            </tr>
+          </table>
+
+          <h3>File</h3>
+          <table class="spec">
+            <tr>
+              <td>Formati</td>
+              <td>DRG2 (formato precedente, colonne fisse, float32), DRG3 v3/v4/v5 e DRG4 (registrazioni nuove). DRG3 e DRG4 salvano i valori numerici a 32 o 64 bit secondo il tipo e i testi come valore iniziale più gli eventi di cambio; DRG4 contiene esattamente gli stessi dati, scritti compatti mentre registra, cifrati e firmati. Le registrazioni precedenti si aprono senza conversione</td>
+            </tr>
+            <tr>
+              <td>Canali durante la registrazione</td>
+              <td>con DRG3 e DRG4 si possono aggiungere canali durante la registrazione: il nuovo canale parte dal momento dell'aggiunta e le righe precedenti restano vuote. I cambi di STRING e WSTRING vengono salvati come eventi di testo; rimozione, nuova aggiunta e rinomina seguono le stesse regole nei due formati</td>
+            </tr>
+            <tr>
+              <td>Registrazione su trigger</td>
+              <td>START REC arma il trigger: gli ultimi secondi di ogni canale restano in memoria e si scrivono file solo intorno a un evento, da 0 a 300 s prima e da 0 a 300 s dopo. Partenza su un canale BOOL (fronte di salita o discesa, cambio, livello), intero (anche soglie e valori) o REAL (soglie con isteresi); stop quando la condizione non è più vera, dopo un tempo, su un altro canale o a mano; Trigger now e cattura manuale. Un file per velocità per ogni cattura, con l'istante del trigger nel nome e i marker TRIGGER ed END nel file; le catture non si sovrappongono e si uniscono in una linea nell'analisi. Un valore mancante non fa mai scattare né fermare il trigger</td>
+            </tr>
+            <tr>
+              <td>Rotazione</td>
+              <td>per dimensione (100 / 250 / 500 / 1024 MB, predefinito 500) o per durata (1 / 4 / 24 ore). Al raggiungimento del limite il file viene chiuso completo e se ne apre uno nuovo, senza interrompere la registrazione</td>
+            </tr>
+            <tr>
+              <td>Dimensione</td>
+              <td>il file è scritto compatto mentre registra, quindi non c'è un'opzione di compressione. I file <span class="mono">.drug.gz</span> compressi da versioni precedenti si aprono direttamente</td>
+            </tr>
+            <tr>
+              <td>Conservazione</td>
+              <td>elimina i file più vecchi quando lo spazio libero scende sotto una soglia (predefinite: 5 GB avviso, 2 GB critico); il file in scrittura è protetto</td>
+            </tr>
+            <tr>
+              <td>Interruzione di corrente</td>
+              <td>ogni riga è consegnata a Windows appena letta e forzata su disco ogni 0,25 s: un'interruzione di corrente fa perdere al massimo l'ultimo quarto di secondo; al riavvio le righe vanno nel file, che resta valido e apribile</td>
+            </tr>
+            <tr>
+              <td>Registrazioni grandi</td>
+              <td>i valori di un segnale si leggono dal file quando il segnale viene mostrato: una registrazione con migliaia di segnali si apre subito e occupa memoria solo per i segnali in vista. Misurato sull'edizione Windows 10/11: 20.000 segnali per 138.000 righe in 0,2 s, un file di 528 MB in 2,6 s. Il tempo cresce con la misura del file: 4,9 GB (dieci giorni a 100 ms in un file solo) in 15 s</td>
+            </tr>
+            <tr>
+              <td>Esportazione CSV</td>
+              <td>separatore configurabile (predefinito <span class="mono">;</span>, anche <span class="mono">,</span>, tabulazione, spazio), separatore decimale configurabile (predefinito automatico), codifica UTF-8, ora locale del PC. Se il separatore coincide con quello decimale viene usato <span class="mono">;</span>. Una registrazione grande viene scritta usando tutti i processori: prima il programma dice quanto sarà grande il file e quanto spazio ha il disco, poi mostra l'avanzamento e si può fermare</td>
+            </tr>
+          </table>
+
+          <h3>Collegamento</h3>
+          <table class="spec">
+            <tr>
+              <td>Porte</td>
+              <td>S7 Classic (PUT/GET) 102 (predefinita, configurabile) · S7comm-Plus 102 (fissa) · OPC UA 4840 (predefinita, configurabile) · servizio web 8085 (predefinita, configurabile)</td>
+            </tr>
+            <tr>
+              <td>PUT/GET</td>
+              <td>necessario per la lettura per indirizzo su S7-300/400 e S7-1200/1500; senza, la connessione riesce ma ogni lettura viene rifiutata. Per i blocchi ottimizzati serve anche l'accesso completo PG/PC e HMI</td>
+            </tr>
+            <tr>
+              <td>Comportamento</td>
+              <td>c'è sempre una sola lettura in corso, senza richieste accodate: il ritmo dipende dalla velocità di risposta del controllore. Dopo errori ripetuti il programma rallenta (da 20 ms a 2 s) per non sovraccaricare la CPU</td>
+            </tr>
+            <tr>
+              <td>Elenco dei blocchi</td>
+              <td>letto con fino a 18 domande per richiesta (PDU di 240 byte, S7-300); con una CPU che risponde in 90 ms, M/I/Q e DB1–999 in circa 10 s; l'intervallo di DB letto è configurabile</td>
+            </tr>
+            <tr>
+              <td>Disconnessione</td>
+              <td>i canali letti per indirizzo passano a NaN e il collegamento viene ripristinato automaticamente con attese crescenti (da 1000 ms a 5 s); la registrazione continua</td>
+            </tr>
+            <tr>
+              <td>CPU in STOP</td>
+              <td>i canali letti per nome passano a NaN e vengono ricollegati per nome al ritorno in RUN; la registrazione continua</td>
+            </tr>
+            <tr>
+              <td>Nuova lettura della CPU</td>
+              <td>fuori dalla registrazione la CPU viene riletta come in una nuova connessione (intestazione del buffer, elenco dei blocchi, tipi e nomi); durante la registrazione si aggiorna solo l'elenco dei blocchi, senza riconnettersi</td>
+            </tr>
+          </table>
+
+          <h3>Limiti, memoria e registro</h3>
+          <table class="spec">
+            <tr>
+              <td>Canali per file</td>
+              <td>65535 colonne per file DRG3 o DRG4 (limite del formato). Nell'acquisizione il numero di canali può essere limitato dalla licenza; un trascinamento aggiunge tutto quello che c'è sotto l'elemento, a qualsiasi profondità</td>
+            </tr>
+            <tr>
+              <td>Storico in acquisizione</td>
+              <td>al massimo 24 ore, in 512 MB (regolabili da 256 MB a 16 GB): i segnali a schermo tengono la storia scelta per quanto ci sta, gli altri si dividono il resto; il registro scrive quanto tengono</td>
+            </tr>
+            <tr>
+              <td>Registro a video</td>
+              <td>nella finestra Live, con 3000 righe e 200000 caratteri per sessione; il pulsante di salvataggio esporta tutte le righe, comprese quelle ancora in coda</td>
+            </tr>
+            <tr>
+              <td>Registro su file</td>
+              <td><span class="mono" style="overflow-wrap:anywhere">%LOCALAPPDATA%\PVR\logs\app.log</span>, rotazione a 2 MB, 3 file conservati; errori gravi in <span class="mono">crash.log</span> (massimo 2 MB, 3 rotazioni)</td>
+            </tr>
+            <tr>
+              <td>File aperti</td>
+              <td>la versione Free apre una registrazione alla volta; la versione PRO ne apre più di una insieme</td>
+            </tr>
+          </table>
+
+          <div class="note" style="margin-top:18px">
+            <b>I valori di questa tabella sono quelli del programma.</b>
+            <span> Gli intervalli raggiungibili in impianto, la durata effettiva di una registrazione e l'occupazione del collegamento dipendono dall'impianto e vengono misurati sul posto prima della registrazione.</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin-bottom:6px">
+      <a href="./">Home</a> ·
+      <a href="quickstart.html">Guida rapida</a> ·
+      <a href="datasheet.html">Scheda tecnica</a> ·
+      <a href="faq.html">FAQ</a> ·
+      <a href="whats-new.html">Novità</a> ·
+      <a href="https://github.com/leo25122/pvr-site">GitHub</a>
+    </p>
+    <p style="margin-bottom:6px"><a href="https://license.processvaluerecorder.com/support">Apri un ticket</a> · <span>Assistenza</span>: <a href="mailto:support@processvaluerecorder.com">support@processvaluerecorder.com</a> · <span>Informazioni e licenze</span>: <a href="mailto:info@processvaluerecorder.com">info@processvaluerecorder.com</a></p>
+    <div class="legal">
+      <p><span>PVR · scheda tecnica DS-PVR-32</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
+      <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. Process Value Recorder è un prodotto indipendente e non è affiliato, sponsorizzato né approvato da Siemens AG.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lb" id="lightbox">
+  <button class="x" type="button"><span>Chiudi</span></button>
+  <img alt="">
+  <p class="cap"></p>
+</dialog>
+
+<script src="../assets/js/site.js?v=90671c1a"></script>
+</body>
+</html>

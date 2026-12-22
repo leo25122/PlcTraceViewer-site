@@ -1,45 +1,101 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.processvaluerecorder.com/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://www.processvaluerecorder.com/datasheet.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.processvaluerecorder.com/quickstart.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/"/>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.processvaluerecorder.com/scada.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/scada.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/scada.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/scada.html"/>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.processvaluerecorder.com/datasheet.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/datasheet.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/datasheet.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/datasheet.html"/>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.processvaluerecorder.com/datasheet-scada.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/datasheet-scada.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/datasheet-scada.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/datasheet-scada.html"/>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.processvaluerecorder.com/quickstart.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/quickstart.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/quickstart.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/quickstart.html"/>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.processvaluerecorder.com/faq.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/faq.html"/>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.processvaluerecorder.com/whats-new.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/whats-new.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/whats-new.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/whats-new.html"/>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.processvaluerecorder.com/it/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/"/>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.processvaluerecorder.com/it/scada.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/scada.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/scada.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/scada.html"/>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.processvaluerecorder.com/it/datasheet.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/datasheet.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/datasheet.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/datasheet.html"/>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.processvaluerecorder.com/it/datasheet-scada.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/datasheet-scada.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/datasheet-scada.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/datasheet-scada.html"/>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.processvaluerecorder.com/it/quickstart.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/quickstart.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/quickstart.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/quickstart.html"/>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.processvaluerecorder.com/it/faq.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/faq.html"/>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.processvaluerecorder.com/it/whats-new.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/whats-new.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/whats-new.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/whats-new.html"/>
+    <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>

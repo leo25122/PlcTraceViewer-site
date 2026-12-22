@@ -1,28 +1,27 @@
 <!DOCTYPE html>
-<html lang="it">
+<!-- Written by tools/build_site.py from _src/404.html: edit the source, not this page. -->
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PVR · pagina non trovata</title>
+<title>PVR · page not found</title>
+<script>(function(){var l='en',s=null;try{s=localStorage.getItem('pvr-lang')}catch(e){}l=/^\/it(\/|$)/.test(location.pathname)?'it':(s==='it'||s==='en')?s:/^it/i.test(navigator.language||'')?'it':'en';document.documentElement.lang=l;if(l==='it')document.title="PVR · pagina non trovata"})();</script>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#071f3c">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261009b">
+<link rel="stylesheet" href="/assets/css/site.css?v=c75855ba">
 </head>
-<body data-title-it="PVR · pagina non trovata" data-title-en="PVR · page not found">
+<body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span><small>3.2.0</small></a>
-    <div class="tools" style="margin-left:auto">
-      <div class="lang" role="group" aria-label="Lingua / Language">
-        <button type="button" data-lang-btn="it" aria-pressed="true">IT</button><span>/</span><button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
-      </div>
-    </div>
+    <a class="brand" href="/" data-en><img src="/assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span><small>3.2.0</small></a>
+    <a class="brand" href="/it/" data-it><img src="/assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span><small>3.2.0</small></a>
   </div>
 </header>
 
@@ -33,14 +32,19 @@
     <h1 data-en>Page not found</h1>
     <p data-it>La pagina che cerchi non esiste o è stata spostata. Torna alla pagina principale e riparti da lì.</p>
     <p data-en>The page you are looking for does not exist or has been moved. Go back to the home page and start again from there.</p>
-    <div class="actions">
-      <a class="btn" href="/"><span data-it>Torna al sito</span><span data-en>Back to the site</span></a>
-      <a class="btn-2" href="/datasheet.html"><span data-it>Scheda tecnica</span><span data-en>Datasheet</span></a>
+    <div class="actions" data-en>
+      <a class="btn" href="/">Back to the site</a>
+      <a class="btn-2" href="/datasheet.html">Datasheet</a>
       <a class="btn-2" href="/faq.html">FAQ</a>
+    </div>
+    <div class="actions" data-it>
+      <a class="btn" href="/it/">Torna al sito</a>
+      <a class="btn-2" href="/it/datasheet.html">Scheda tecnica</a>
+      <a class="btn-2" href="/it/faq.html">FAQ</a>
     </div>
   </div>
 </main>
 
-<script src="/assets/js/site.js?v=20261207a"></script>
+<script src="/assets/js/site.js?v=90671c1a"></script>
 </body>
 </html>
