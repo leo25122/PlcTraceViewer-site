@@ -41,7 +41,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span><small>3.2.0</small></a>
+    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span><small>3.2.1</small></a>
     <nav>
       <a href="./">Home</a>
       <a href="scada.html">SCADA</a>
@@ -81,7 +81,7 @@
 
     <table class="doc-meta">
       <tr><th>Document</th><td>DS-PVRS-32</td></tr>
-      <tr><th>Program version</th><td>3.2.0 <span style="font-weight:400;color:var(--ink-3)">(PVR 3.2.0, one setup)</span></td></tr>
+      <tr><th>Program version</th><td>3.2.1 <span style="font-weight:400;color:var(--ink-3)">(PVR 3.2.1, one setup)</span></td></tr>
       <tr><th>Platform</th><td><span>Windows 10 / 11, 64-bit, Windows service · pages in any recent browser</span></td></tr>
       <tr><th>Controllers</th><td>S7-300 / 400 / 1200 / 1500 · OPC UA</td></tr>
     </table>
@@ -529,7 +529,7 @@
             </tr>
             <tr>
               <td>Setup</td>
-              <td><span class="mono">PVR_Setup_v3.2.0.exe</span> (one file for PVR and PVR SCADA Server; you choose the components): the server installs for the Windows user, with the option "Install and start the Windows service" (administrator rights asked once: registers the service, starts it, opens port 8086 in the firewall). Without the option, Start → PVR SCADA Server → Install the service does it later. Silent installation for IT: <span class="mono">PVR_Setup_v3.2.0.exe /VERYSILENT /COMPONENTS=scada /TASKS=service</span></td>
+              <td><span class="mono">PVR_Setup_v3.2.1.exe</span> (one file for PVR and PVR SCADA Server; you choose the components): the server installs for the Windows user, with the option "Install and start the Windows service" (administrator rights asked once: registers the service, starts it, opens port 8086 in the firewall). Without the option, Start → PVR SCADA Server → Install the service does it later. Silent installation for IT: <span class="mono">PVR_Setup_v3.2.1.exe /VERYSILENT /COMPONENTS=scada /TASKS=service</span></td>
             </tr>
             <tr>
               <td>First start</td>
@@ -565,7 +565,7 @@
         <article class="doc-sec" id="dati-tecnici">
           <h2>16. Technical data</h2>
           <table class="spec lab">
-            <tr><td>Version</td><td>3.2.0</td></tr>
+            <tr><td>Version</td><td>3.2.1</td></tr>
             <tr><td>System</td><td>Windows 10 / 11 x64</td></tr>
             <tr><td>Windows service</td><td>PVRScada · auto · restart 5 / 10 / 30 s</td></tr>
             <tr><td>Pages port</td><td>8086 TCP (HTTP / HTTPS)</td></tr>
@@ -597,7 +597,7 @@
             <tr><td>Languages · explanations · chapters</td><td>2 · 364 · 14</td></tr>
             <tr><td>Evaluation</td><td>30 d</td></tr>
             <tr><td>Data</td><td>%ProgramData%\PVRScada</td></tr>
-            <tr><td>Setup</td><td>PVR_Setup_v3.2.0.exe · 78.1 MB</td></tr>
+            <tr><td>Setup</td><td>PVR_Setup_v3.2.1.exe · 78.1 MB</td></tr>
           </table>
           <p style="color:var(--ink-3);font-size:.92rem">The test figures (1,000 tags at 100 ms, 50 browsers, 0.25 s, simulated year) come from the product's test bench with a simulated CPU and are reported as laboratory measurements; the times on a plant depend on the controller and the network.</p>
         </article>

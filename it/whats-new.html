@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Novità della versione 3.2.0 | PVR – Process Value Recorder</title>
-<meta name="description" content="Che cosa c'è di nuovo in PVR 3.2.0, per il programma e per il server.">
+<title>Novità della versione 3.2.1 | PVR – Process Value Recorder</title>
+<meta name="description" content="Che cosa c'è di nuovo in PVR 3.2.1, per il programma e per il server.">
 <link rel="canonical" href="https://www.processvaluerecorder.com/it/whats-new.html">
 <link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/whats-new.html">
 <link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/whats-new.html">
@@ -13,8 +13,8 @@
 <meta http-equiv="content-language" content="it">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PVR">
-<meta property="og:title" content="Novità della versione 3.2.0 | PVR – Process Value Recorder">
-<meta property="og:description" content="Che cosa c'è di nuovo in PVR 3.2.0, per il programma e per il server.">
+<meta property="og:title" content="Novità della versione 3.2.1 | PVR – Process Value Recorder">
+<meta property="og:description" content="Che cosa c'è di nuovo in PVR 3.2.1, per il programma e per il server.">
 <meta property="og:url" content="https://www.processvaluerecorder.com/it/whats-new.html">
 <meta property="og:image" content="https://www.processvaluerecorder.com/assets/img/card-pvr-it.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -40,7 +40,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="../assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span><small>3.2.0</small></a>
+    <a class="brand" href="./"><img src="../assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span><small>3.2.1</small></a>
     <nav>
       <a href="./">Home</a>
       <a href="scada.html">SCADA</a>
@@ -69,9 +69,9 @@
   <section class="doc-head">
     <div class="wrap">
     <p class="crumb"><a href="./">PVR</a> / <b>Novità</b></p>
-      <h1>Novità di PVR 3.2.0</h1>
-      <p class="lead">20 dicembre 2026. Si installa sopra la versione che hai: registrazioni, impostazioni e licenza restano. Lo stesso elenco si apre dal programma: ? → Documents…</p>
-      <p style="margin:26px 0 0"><a class="btn" href="./#download"><span>Scarica PVR 3.2.0</span></a></p>
+      <h1>Novità di PVR 3.2.1</h1>
+      <p class="lead">25 dicembre 2026. Si installa sopra la versione che hai: registrazioni, impostazioni e licenza restano. Lo stesso elenco si apre dal programma: ? → Documents…</p>
+      <p style="margin:26px 0 0"><a class="btn" href="./#download"><span>Scarica PVR 3.2.1</span></a></p>
     </div>
   </section>
 
@@ -81,15 +81,37 @@
         <aside class="toc">
           <h4>In questa pagina</h4>
           <ol>
-            <li><a href="#n1"><span>3.2.0 · Un nome nuovo</span></a></li>
-            <li><a href="#n2"><span>3.2.0 · Corretto</span></a></li>
-            <li><a href="#n3"><span>3.1.2 · PVR SCADA Server</span></a></li>
-            <li><a href="#n4"><span>3.1.2 · Process Value Recorder</span></a></li>
+            <li><a href="#n1"><span>3.2.1 · Analisi avanzata (PRO)</span></a></li>
+            <li><a href="#n2"><span>3.2.1 · Corretto e migliorato</span></a></li>
+            <li><a href="#n3"><span>3.2.0 · Un nome nuovo</span></a></li>
+            <li><a href="#n4"><span>3.2.0 · Corretto</span></a></li>
+            <li><a href="#n5"><span>3.1.2 · PVR SCADA Server</span></a></li>
+            <li><a href="#n6"><span>3.1.2 · Process Value Recorder</span></a></li>
           </ol>
         </aside>
 
         <div>
           <article class="doc-sec" id="n1">
+            <h2><span>3.2.1 · Analisi avanzata (PRO)</span></h2>
+            <ul>
+              <li><b>A un clic.</b> Il pulsante Advanced analysis ora è anche nella barra della finestra principale, dopo SCADA. Fa la stessa cosa di Tools → Advanced analysis…, che c'è sempre: in una finestra stretta il pulsante può essere tagliato o non vedersi.</li>
+              <li><b>Da una finestra di dettaglio, con i suoi segnali già spuntati.</b> Ogni finestra di dettaglio, di una registrazione o del Live, ha il pulsante Advanced analysis in fondo alla sua barra. L'analisi si apre con i segnali mostrati in quella finestra già spuntati, nello stesso ordine; un segnale nascosto lì resta fuori, e così i segnali di testo. Su una registrazione, se l'analisi è già aperta, i segnali di quella finestra prendono il posto di quelli spuntati prima. Nel Live i canali che avevi già spuntato restano spuntati e tengono i loro campioni. In una finestra di dettaglio stretta il pulsante può essere tagliato o non vedersi: allarga la finestra, oppure apri l'analisi dalla finestra principale o dalla finestra Live e spunta lì i segnali.</li>
+              <li><b>Add as signal prende il posto di «To the chart».</b> Su una registrazione, i risultati di un calcolo vanno nell'elenco dei segnali della finestra principale, sotto Calculated signals, come i segnali fatti con una formula. I grafici principali restano come sono: il segnale nuovo lo metti su un grafico quando vuoi. L'analisi spunta i risultati e li disegna subito in una scheda nuova, Signals over time.</li>
+              <li><b>Un segnale per ogni calcolo.</b> Premi di nuovo Add as signal e lo stesso segnale prende i valori nuovi, anche se gli hai dato un altro nome. Un grafico principale che già lo disegna mostra i valori nuovi e tiene il suo tempo e le sue scale; si riadatta solo quando nel tempo che mostra non resta niente del segnale. Se due calcoli danno risultati con lo stesso nome, il secondo segnale si chiama «… (2)». Una finestra di dettaglio già aperta sul segnale tiene i valori di prima: riaprila per vedere quelli nuovi.</li>
+            </ul>
+          </article>
+          <article class="doc-sec" id="n2">
+            <h2><span>3.2.1 · Corretto e migliorato</span></h2>
+            <ul>
+              <li><b>Stop di una registrazione a PC occupato.</b> La scrittura delle ultime righe non passa più dopo gli altri lavori del PC. Se non si riesce comunque a scriverle entro 30 secondi (cartella lenta, PC molto occupato), il log dice che il file non è ancora completo e, finché PVR resta aperto e collegato, dice quando lo è. Fino ad allora non aprire, copiare o spostare il file. Se prima PVR viene chiuso o scollegato, le righe tenute su questo PC entrano nel file al prossimo avvio di PVR su questo PC. Se il log dice che non si sono potute tenere su questo PC, non chiudere PVR, non scollegarti e non spegnere il PC finché il file non è completo: quelle righe andrebbero perse.</li>
+              <li><b>Parole più chiare.</b> Il suggerimento del pulsante di un grafico principale che apre la sua finestra di dettaglio ora dice «Open detailed analysis»: diceva «Open advanced analysis», che è un'altra finestra. Il suggerimento di un segnale fatto dall'analisi dice «Made by the Advanced analysis» dove ci sarebbe la formula.</li>
+              <li><b>L'analisi avanzata ridotta a icona torna in vista</b> quando premi il suo pulsante o la scegli in Tools: prima restava ridotta a icona.</li>
+              <li><b>L'elenco dei tasti nella barra di una finestra di dettaglio</b> ([M], [H], [Del], [Z], [F]) si vede solo quando la finestra è abbastanza larga: con il pulsante nuovo, alla larghezza con cui la finestra si apre non c'è più posto. I tasti funzionano come prima.</li>
+              <li><b>Aggiornamento di sicurezza.</b> La libreria JSON di .NET usata da PVR e da PVR SCADA Server è ora la sua ultima versione corretta: corregge due debolezze note di quella libreria, con cui dati fatti apposta potevano rallentare un programma che li legge o fargli finire la memoria.</li>
+              <li><b>Licenza.</b> Miglioramenti generali alla gestione delle licenze.</li>
+            </ul>
+          </article>
+          <article class="doc-sec" id="n3">
             <h2><span>3.2.0 · Un nome nuovo</span></h2>
             <ul>
               <li><b>Il prodotto ora si chiama PVR – Process Value Recorder</b>, e il suo server PVR SCADA Server. È lo stesso prodotto, dello stesso autore, con un logo nuovo e un sito nuovo, www.processvaluerecorder.com.</li>
@@ -106,7 +128,7 @@
               <li><b>Per chi gestisce i PC:</b> i servizi ora sono PVRWeb, PVRRecorder e PVRScada; le cartelle %LOCALAPPDATA%\Programs\PVR e PVRScada, %APPDATA%\PVR, %PROGRAMDATA%\PVR e PVRScada; le porte sono le stesse (8085 e 8086). Un'icona fissata sulla barra delle applicazioni va fissata di nuovo.</li>
             </ul>
           </article>
-          <article class="doc-sec" id="n2">
+          <article class="doc-sec" id="n4">
             <h2><span>3.2.0 · Corretto</span></h2>
             <ul>
               <li><b>PVR SCADA Server, le pagine non mostrano mai un valore vecchio come buono.</b> Quando il server non si raggiunge più, anche con il cavo staccato o il suo PC senza corrente, entro 15 secondi ogni valore diventa un trattino, anche a schermo intero; dove la pagina tiene l'ultimo valore, questo è sbiadito. Una lampada senza valore è vuota, con il bordo tratteggiato: prima sembrava spenta. Un valore che non viene più letto (linea disattivata, tag cancellato, server riavviato con il PLC spento) sparisce da solo.</li>
@@ -117,7 +139,7 @@
               <li><b>Installare o togliere i servizi funziona anche con il servizio «Server» di Windows spento</b>, come su molti PC di impianto: prima lo script poteva rilanciarsi senza fine.</li>
             </ul>
           </article>
-          <article class="doc-sec" id="n3">
+          <article class="doc-sec" id="n5">
             <h2><span>3.1.2 · PVR SCADA Server</span></h2>
             <ul>
               <li><b>Si apre senza login.</b> https://server:8086/ per guardare, https://server:8086/editor per disegnare; non c'è nessun amministratore da creare.</li>
@@ -132,7 +154,7 @@
               <li>Dopo l'aggiornamento, chi usava lo SCADA in https deve rientrare una volta.</li>
             </ul>
           </article>
-          <article class="doc-sec" id="n4">
+          <article class="doc-sec" id="n6">
             <h2><span>3.1.2 · Process Value Recorder</span></h2>
             <ul>
               <li><b>Importante: corrette le registrazioni senza valori dopo una caduta di rete.</b> Quando la rete verso il PLC cadeva, PVR si ricollegava da solo e mostrava tutti i valori, ma una registrazione avviata dopo non conteneva nessun valore per i canali letti per nome, e niente lo diceva. Riguarda le versioni dalla 2.1.13 alla 3.1.0. Una registrazione già in corso quando la rete cadeva continuava a salvare, a meno che dopo la caduta si rinominasse un canale. L'aggiornamento è consigliato a chiunque registri.</li>
@@ -199,7 +221,7 @@
     </p>
     <p style="margin-bottom:6px"><a href="https://license.processvaluerecorder.com/support">Apri un ticket</a> · <span>Assistenza</span>: <a href="mailto:support@processvaluerecorder.com">support@processvaluerecorder.com</a> · <span>Informazioni e licenze</span>: <a href="mailto:info@processvaluerecorder.com">info@processvaluerecorder.com</a></p>
     <div class="legal">
-      <p><span>PVR 3.2.0 · Novità</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
+      <p><span>PVR 3.2.1 · Novità</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
       <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. Process Value Recorder è un prodotto indipendente e non è affiliato, sponsorizzato né approvato da Siemens AG.</p>
     </div>
   </div>

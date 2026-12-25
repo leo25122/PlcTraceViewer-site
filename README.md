@@ -1,7 +1,7 @@
 # PVR — website
 
 The product site for **PVR**, a signal recorder and analyser for Siemens
-S7-300/400/1200/1500 PLCs, and for **PVR SCADA Server**, its always-on server (PVR 3.2.0: one product, one setup for both). Published with GitHub Pages at
+S7-300/400/1200/1500 PLCs, and for **PVR SCADA Server**, its always-on server (PVR 3.2.1: one product, one setup for both). Published with GitHub Pages at
 <https://www.processvaluerecorder.com/>.
 
 Support: <support@processvaluerecorder.com> · information and licences: <info@processvaluerecorder.com> · licence portal:

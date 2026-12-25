@@ -50,7 +50,7 @@ licence; the notices here are provided to comply with those licences.
   System.Diagnostics.DiagnosticSource 10.0.2
   System.Diagnostics.EventLog 9.0.0
   System.Formats.Asn1 10.0.2
-  System.IO.Pipelines 10.0.2
+  System.IO.Pipelines 10.0.16
   System.IO.Pipelines 9.0.0
   System.Management 10.0.3
   System.Memory 4.5.3
@@ -58,9 +58,9 @@ licence; the notices here are provided to comply with those licences.
   System.Numerics.Vectors 4.5.0
   System.Runtime.CompilerServices.Unsafe 6.0.0
   System.ServiceProcess.ServiceController 9.0.0
-  System.Text.Encodings.Web 10.0.2
+  System.Text.Encodings.Web 10.0.16
   System.Text.Encodings.Web 9.0.0
-  System.Text.Json 10.0.2
+  System.Text.Json 10.0.16
   System.Text.Json 9.0.0
   System.Threading.Tasks.Extensions 4.5.4
   System.ValueTuple 4.5.0
@@ -216,7 +216,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
   assembly, shipped unmodified (the release build obfuscates only the PVR
   assemblies), which the end user may replace with a compatible version.
   The complete corresponding source of the version distributed here is available
-  at https://github.com/leo25122/pvr-site/releases/download/v3.2.0/TKH.S7Plus.Net-0.6.1-source.zip
+  at https://github.com/leo25122/pvr-site/releases/download/v3.2.1/TKH.S7Plus.Net-0.6.1-source.zip
   and on written request through the existing Process Value Recorder support contact on
   the product site; no new contact address is introduced here.
 

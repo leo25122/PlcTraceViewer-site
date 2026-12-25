@@ -1,6 +1,6 @@
 # PVR – Process Value Recorder
 
-> PVR (Process Value Recorder) is Windows software that records the signals of Siemens S7 PLCs (S7-300, 400, 1200 and 1500) with the real read time of every sample and analyses them, live and from the recorded files. Its second program, PVR SCADA Server, is an always-on Windows service: it reads the PLCs around the clock, keeps their history, raises alarms and serves plant pages to any browser. Current version: 3.2.0.
+> PVR (Process Value Recorder) is Windows software that records the signals of Siemens S7 PLCs (S7-300, 400, 1200 and 1500) with the real read time of every sample and analyses them, live and from the recorded files. Its second program, PVR SCADA Server, is an always-on Windows service: it reads the PLCs around the clock, keeps their history, raises alarms and serves plant pages to any browser. Current version: 3.2.1.
 
 - Made by Leonardo Dogariu. PVR is an independent product: it is not affiliated with, sponsored or endorsed by Siemens AG.
 - One setup installs both programs on Windows 10 and 11 (64-bit); Process Value Recorder also has a setup for Windows 7 SP1.
@@ -16,7 +16,7 @@
 - [Server datasheet](https://www.processvaluerecorder.com/datasheet-scada.html): PVR SCADA Server datasheet: S7 and OPC UA lines, tags, pages and editor, history, trends, alarms, writes to the PLC, users, security, requirements and limits.
 - [Quick start](https://www.processvaluerecorder.com/quickstart.html): From installing to your first recorded file: connecting to the S7 PLC, signal names, choosing channels, checking the rate, recording and analysis.
 - [FAQ](https://www.processvaluerecorder.com/faq.html): Frequently asked questions about PVR licensing, requirements, installation, activation, use and support.
-- [What's new](https://www.processvaluerecorder.com/whats-new.html): What is new in PVR 3.2.0, for the program and for the server.
+- [What's new](https://www.processvaluerecorder.com/whats-new.html): What is new in PVR 3.2.1, for the program and for the server.
 
 ## Pagine in italiano
 
@@ -26,7 +26,7 @@
 - [Scheda tecnica del server](https://www.processvaluerecorder.com/it/datasheet-scada.html): Scheda tecnica di PVR SCADA Server: linee S7 e OPC UA, tag, pagine ed editor, storico, trend, allarmi, scritture nel PLC, utenti, sicurezza, requisiti e limiti.
 - [Guida rapida](https://www.processvaluerecorder.com/it/quickstart.html): Dalla prima installazione al primo file registrato: collegamento al PLC S7, nomi dei segnali, scelta dei canali, verifica della velocità, registrazione e analisi.
 - [FAQ](https://www.processvaluerecorder.com/it/faq.html): Domande frequenti su licenza, requisiti, installazione, attivazione, uso e supporto di PVR.
-- [Novità](https://www.processvaluerecorder.com/it/whats-new.html): Che cosa c'è di nuovo in PVR 3.2.0, per il programma e per il server.
+- [Novità](https://www.processvaluerecorder.com/it/whats-new.html): Che cosa c'è di nuovo in PVR 3.2.1, per il programma e per il server.
 
 ## Downloads and support
 
